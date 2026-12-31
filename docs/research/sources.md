@@ -51,6 +51,40 @@ pianos, cuckoo-clock bellows/whistles, and church-organ stop action — not tied
 to a single source consulted this session; cross-checked for consistency
 against the wind-system and pipe-acoustics sources above.
 
+## Known failure modes and lessons (forum/article commentary, public)
+All of these are publicly posted discussion/commentary, not the plans
+themselves — consulted specifically because Lewis paid for and could not use
+John Smith's plans, so the goal was to learn from *documented problems*, not
+from the plans' content.
+- John Smith, reply posted to Mechanical Music Digest, 2001-07-19 — the
+  designer's own comments on which dimensions are actually critical and his
+  compact-vs-traditional-proportion trade-off reasoning.
+  https://mmdigest.com/archives/Digests/200107/2001.07.19.02.html
+- "Review: John Smith 20-Note Busker Organ," Mechanical Music Digest,
+  2001-01-21 — a builder's detailed account of plan ambiguities, the
+  crankshaft/pressure-box clearance issue, gasket/weatherstripping failure,
+  and unspecified miter angles.
+  https://mmdigest.com/archives/Digests/200101/2001.01.21.05.html
+- "John Smith 20-Note Organ," Mechanical Music Digest, 1999-05-11 — an early
+  builder's account of balsa languid/lip failure and the subsequent plan
+  revision to hardwood.
+  https://mmdigest.com/archives/Digests/199905/1999.05.11.07.html
+- Melvyn Wright, "How to improve your John Smith organ," melright.com — common
+  bellows failure causes and the staged isolation test procedure (feeders,
+  reservoir, pressure box, pipes, each tested independently before the next
+  is connected).
+  http://www.melright.com/busker/jsart77.htm
+- Melvyn Wright, "The John Smith Busker Organ — Curing air leaks,"
+  melright.com — the ear-tube leak-finding technique, the "don't dunk bellows
+  in a bathtub" warning, and MDF/porous-board sealing guidance.
+  http://www.melright.com/busker/airleaks.htm
+- Busker Organ Forum (Tapatalk) threads: "Newbie about to build a John Smith
+  Senior 20," "My busker build in New Zealand," "David's topsy 3 progress and
+  miscellany," "Topsy 3 Pipe Tubing size" — modern (2024) builder logs
+  confirming the same bellows/spring/tubing-size issues persist, including a
+  direct report of insufficient air for simultaneous pipes.
+  https://www.tapatalk.com/groups/buskerorgan/
+
 ## IP and attribution policy — read before adding anything here
 
 Lewis paid for a set of commercial plans (John Smith's "Basic 20-Note" organ,
