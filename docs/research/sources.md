@@ -118,6 +118,17 @@ repo, going forward:
    educational pages, out-of-copyright historical texts, forum build logs
    posted as personal documentation) only.
 
+## Pipe tuning mechanisms (2026-12-31)
+- Craftsman Pipe Organs, "Tuning Devices by Pipe Type," "Wood Pipe Stopper and
+  Cap Faults," "Leathered Wooden Pipe Stoppers," "Bass and Treble Tuning
+  Devices" — tuning device taxonomy by pipe type, documented stopper/slide
+  drift failure modes and their causes (worn leather, not the movable design
+  itself), why large pipes' slides get clamped/taped.
+- Wikipedia, "Pipe organ tuning" — tuning tool/technique summary by pipe
+  construction type.
+- PJM Organs, "Flute Stops" — stopper leather service-life and drift symptoms
+  in practice.
+
 ## Program readers, MIDI hardware, and roll/paper sourcing (2026-12-31)
 - Brother/Graphtec/Siser/Vinyl Express roll-feed vinyl cutter manuals — per-load
   maximum feed length (~1–1.8m) and page-length/pre-feed settings, basis for

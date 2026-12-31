@@ -40,6 +40,13 @@ Updated as work actually lands — not a roadmap, a status.
       sourcing policy, preview-before-cut requirement, and manual-vs-
       automated hole-punch tooling tiers (`docs/design/05-program-readers-
       and-roll-options.md`).
+- [x] Design doc: pipe tuning mechanisms — chose a captive leadscrew
+      (screw-driven stopper/slide) as the default tuning mechanism for both
+      pipe types specifically because friction-only stoppers/slides are
+      documented to drift (and drift in a known, predictable direction) and
+      a constantly-vibrating hand-cranked instrument is a harder case than
+      the stationary organs that technique was documented on
+      (`docs/design/06-pipe-tuning-mechanisms.md`).
 
 ## Active
 
@@ -48,6 +55,10 @@ Updated as work actually lands — not a roadmap, a status.
 
 ## Not started
 
+- [ ] Update the pipe build stage and tuning jig docs to describe turning a
+      screw, not tapping/sliding a friction part, per
+      `docs/design/06-pipe-tuning-mechanisms.md`.
+- [ ] Add a "tuning mechanism" row to `03-materials-matrix.md`.
 - [ ] Three.js viewer (`viewer/`) — not yet scaffolded. Needs to include an
       in-browser MIDI/roll **preview player** (synthesize from each pipe's
       actual computed frequency) so a tune can be heard before any physical
