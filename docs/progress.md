@@ -146,6 +146,18 @@ Updated as work actually lands — not a roadmap, a status.
 
 ## Not started
 
+- [ ] Roll material/spool/box design: plastic roll stock (mylar/PETG, not
+      paper) as the standard rather than premium material, parametric spool
+      (end discs + core, sized to a minimum bend radius check) and roll-box
+      plans with engraved title/duration/scale labeling, and a duration-
+      budget UI in the composer (below) showing running roll length against
+      a target as songs are added — design written up in
+      `docs/design/05-program-readers-and-roll-options.md`, not yet built.
+- [ ] Website roll composer: pick public-domain songs (or upload a MIDI),
+      see running length against the roll's physical budget, preview the
+      whole arrangement in-browser (not just one pipe), then generate the
+      punch file + matching spool/box plans — the natural successor to the
+      existing single-pipe browser generator in `viewer/`, not yet built.
 - [ ] Full tune/roll preview player in the viewer (plays an entire
       sequence of notes with timing, not just one pipe at a time on
       click) — the "preview before cut" feature itself, per

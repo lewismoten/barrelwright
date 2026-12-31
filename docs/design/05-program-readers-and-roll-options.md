@@ -279,3 +279,91 @@ Two real tiers, matched to the materials-matrix pattern used everywhere else:
   `docs/design/00-overview-and-goals.md`: it's additive, not required to get
   a working organ, and shouldn't block the base kit's completion.
 
+## Roll material: plastic is standard, not an upgrade
+
+Commercial 20-note rolls are commonly punched on a **strong, waterproof
+plastic** stock specifically chosen not to tear or shrink in use (card and
+paper both do, over repeated winding and seasonal humidity swings) — this is
+standard practice for the format this project targets for compatibility,
+not a premium option. Equivalent accessible stock for this project:
+
+- **Trash/hardware tier**: drafting mylar/polyester film (available at any
+  art/drafting supply store, or reused from an old blueprint/overhead
+  transparency) — doesn't tear or shrink, cuts and punches cleanly with a
+  standard hole punch or craft knife.
+- **Makerspace tier**: thin (0.25–0.5mm) PETG or polyester sheet, laser-cut
+  or vinyl-cut — PETG in particular laser-cuts cleanly at this thickness
+  without the melted-edge stringing thicker acrylic can show.
+- Plain paper/card remains a valid **test-roll-only** material (cheaper for
+  something you'll punch, test, and discard repeatedly while debugging a
+  tracker bar) but isn't recommended for a roll meant to last.
+
+## Spools and the roll box: buildable, not just bundled
+
+A commercial roll purchase bundles a wound spool and a storage box with the
+music — this project needs to generate plans for both, not just the roll's
+hole pattern, so a builder isn't stuck sourcing a proprietary spool to play
+music they made or arranged themselves. Both are straightforward parametric
+parts, same config-driven approach as everything else:
+
+- **Spool**: two end discs (diameter = roll width + a flange margin, laser-
+  cut or 3D-printed, same drive-disc material options as
+  `03-materials-matrix.md`'s pulley/drive-disc row) joined by a core dowel
+  or tube sized to the tracker-bar take-up spindle. The core diameter sets
+  the minimum bend radius the roll material has to tolerate without
+  cracking — this is a real constraint for a stiffer plastic stock, and
+  worth checking against the chosen roll material's own minimum-bend-radius
+  spec before finalizing a core size, not just picking a size that looks
+  right.
+- **Roll box**: a simple open-ended sleeve or hinged-lid box, sized to the
+  wound spool's diameter (which depends on roll length — see the duration
+  budget below), generated using the same finger-joint/butt-joint choice as
+  the pressure box.
+- **Engraving on both**: title, duration, and note-count/scale compatibility
+  (e.g. "20-note / 140mm") engraved directly on the spool end disc and the
+  box lid — the same labeling problem a builder's own shelf of commercial
+  rolls already solves by printing this on the box, and worth doing for a
+  self-made roll for exactly the same reason (so a roll pulled off a shelf
+  months later doesn't need to be threaded just to find out what it is).
+
+## Designing within a duration budget (why commercial rolls charged by length)
+
+The commercial pricing pattern described to us — price scales with roll
+length/duration, a hard per-roll length ceiling, and the option to fit
+several short pieces or one long one in that budget — isn't a sales
+gimmick, it's a direct consequence of **physical roll length being the
+scarce resource**: a longer tune needs more roll material, a bigger spool,
+and a bigger box, and (per the vinyl-cutter research above) may cross the
+per-load cutting-length limit on some fabrication paths. This project's roll
+composer (below) should surface that same constraint directly — show the
+running duration/length total as songs are added, against a configurable
+target roll length — rather than letting a builder design a roll and
+discover afterward it doesn't physically fit their spool or cutter.
+
+## The website roll composer: design, preview, and punch, end to end
+
+This is the natural extension of the "preview before you cut" principle
+already established above, scaled up from one pipe's pitch to a whole
+arrangement:
+
+1. **Pick songs** from the public-domain accompaniment library (policy
+   above) or upload your own arrangement (a MIDI file, transposed/mapped to
+   the configured note scale).
+2. **See the running length** against the target roll's physical budget as
+   each song is added or removed — directly answering the "pick songs that
+   fit the duration" workflow described to us, just computed instead of
+   looked up on a price list.
+3. **Preview the whole arrangement**, not just one pipe's pitch, using the
+   same in-browser synthesis already planned for single-pipe preview —
+   every pipe's real computed frequency, played back in the roll's actual
+   note order and timing.
+4. **Generate the punch file** once it sounds right: the hole-pattern SVG/
+   template (manual-punch tier) or vinyl/laser cut file (makerspace tier)
+   from `03-materials-matrix.md`'s program-reader row, plus the matching
+   spool and box plans and their engraving, sized to the finished roll's
+   actual length.
+
+Not yet built — tracked in `docs/progress.md` as the natural successor to
+the single-pipe browser generator that already exists in `viewer/`.
+
+
