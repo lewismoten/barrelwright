@@ -139,6 +139,17 @@ repo, going forward:
   continuous-supply tradeoffs), applied here to the test-pressure rig rather
   than a blacksmith's forge.
 
+## Engraving, joints, and voicing registration (2026-12-31)
+- Helmholtz pitch notation (standard, public-domain musicological
+  convention) — basis for the dot-above/below-letter octave marking on each
+  pipe's foot engraving.
+- The laser-cut-box-generator convention of placing panel names/index marks
+  on a non-visible (inside) face, and standard finger-joint sizing rules
+  (odd finger count so both ends of an edge match; kerf compensation by
+  growing tabs/shrinking slots by kerf/2 per shoulder) — observed across
+  multiple independent, freely-available box generator tools, treated as
+  established common practice, not any one tool's proprietary method.
+
 ## Bent/mitered pipes (2026-12-31)
 - John W. Coltman, "Compensating for miter bends in cylindrical tubing,"
   *J. Acoust. Soc. Am.* 121(5), 2007 (letter) and the longer CCRMA-hosted

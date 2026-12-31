@@ -146,6 +146,23 @@ Updated as work actually lands — not a roadmap, a status.
 
 ## Not started
 
+- [ ] Fix: the SVG generator (Python and browser JS) currently emits
+      filled/solid rectangles instead of outline-only cut paths with
+      separate-colored engrave layers — a real defect flagged directly, not
+      a new feature. See `docs/design/08-engraving-joints-and-voicing-
+      registration.md`.
+- [ ] Engraving layers (note+octave dot notation on the foot, optional front
+      flourish, full ID on the back, inside-edge assembly index marks) —
+      design written up in `docs/design/08-engraving-joints-and-voicing-
+      registration.md`, not yet built.
+- [ ] Finger-joint ("castle wall" tab) panel geometry as a selectable
+      alternative to straight-cut panels, makerspace tier only — design
+      written up in the same doc, not yet built.
+- [ ] Languid-register rabbet, dedicated windway-gap shim part, and hose-
+      collar/angled-nozzle foot geometry — the concrete fixes for "how do I
+      get the lip to speak reliably and align the air feed," per the same
+      doc. Not yet built; the nozzle angle specifically is flagged as an
+      engineering guess to verify on the tuning jig, not a sourced number.
 - [ ] Roll material/spool/box design: plastic roll stock (mylar/PETG, not
       paper) as the standard rather than premium material, parametric spool
       (end discs + core, sized to a minimum bend radius check) and roll-box
