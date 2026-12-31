@@ -56,6 +56,22 @@ Updated as work actually lands — not a roadmap, a status.
       (trash: scavenged screw/bolt + wing nut or threaded wood dowel;
       hardware: hardware-store bolt/wing-nut + fixed blocks; makerspace:
       3D-printed leadscrew nut/carriage).
+- [x] Three.js viewer scaffolded (`viewer/`, static site, three.js +
+      OrbitControls via CDN import map, no build step) — loads
+      `generated/pipes/*/pipes.json` (dropdown over a generated manifest,
+      `viewer/generate_manifest.py`), renders each pipe as a box sized to
+      its real width/depth/total_length, orbit/pan/zoom works, and
+      clicking a pipe plays its `frequency_hz` as a WebAudio sine tone —
+      **actually loaded in a real browser this session and verified**:
+      all 3 example configs render with the correct pipe count and the
+      expected stopped→open step shape, config switching rebuilds the
+      scene correctly, and a clicked pipe's status line matches its real
+      `pipes.json` data (checked C5/MIDI 72, 523.251 Hz, open, 369.13mm).
+      Stage-visibility panel has one working toggle (Pipes) and four
+      explicitly-disabled TODO rows (pressure box, bellows/reservoir,
+      case/panels, crank/drive train) — no fake geometry for stages with
+      no generator yet. Only a single-pipe click preview so far, not a
+      full tune/roll player (that's still open, see below).
 
 ## Active
 
@@ -64,11 +80,12 @@ Updated as work actually lands — not a roadmap, a status.
 
 ## Not started
 
-- [ ] Three.js viewer (`viewer/`) — not yet scaffolded. Needs to include an
-      in-browser MIDI/roll **preview player** (synthesize from each pipe's
-      actual computed frequency) so a tune can be heard before any physical
-      file is generated — see `docs/design/05-program-readers-and-roll-
-      options.md`.
+- [ ] Full tune/roll preview player in the viewer (plays an entire
+      sequence of notes with timing, not just one pipe at a time on
+      click) — the "preview before cut" feature itself, per
+      `docs/design/05-program-readers-and-roll-options.md`. Depends on the
+      roll/barrel/MIDI program generator below existing first (there's no
+      program/sequence data to preview yet, only individual pipe pitches).
 - [ ] STL export for 3D-printed pipe/stopper parts (SVG only so far).
 - [ ] `tools/` script for reservoir/bellows sizing (currently a manual
       calculation described in `docs/research/03-wind-system-bellows-
