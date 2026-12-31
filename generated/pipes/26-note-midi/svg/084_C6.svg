@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="94.35000000000001mm" height="212.25mm" viewBox="0 0 94.35000000000001 212.25">
+<rect x="0.0" y="10" width="10.870000000000001" height="192.25" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="0.0" y="7" font-size="3" font-family="sans-serif">C6 (84) — front</text>
+<line x1="0.0" y1="199.68" x2="10.870000000000001" y2="199.68" stroke="blue" stroke-width="0.1" stroke-dasharray="2,1"/>
+<text x="1.0" y="198.68" font-size="2.2" font-family="sans-serif">cut-up 2.57mm</text>
+<line x1="0.0" y1="200.25" x2="10.870000000000001" y2="200.25" stroke="green" stroke-width="0.1" stroke-dasharray="1,1"/>
+<text x="1.0" y="204.25" font-size="1.8" font-family="sans-serif">windway gap — set with shim, see jigs/tuning-jig.md</text>
+<rect x="20.87" y="10" width="10.870000000000001" height="192.25" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="20.87" y="7" font-size="3" font-family="sans-serif">C6 (84) — back</text>
+<rect x="41.74" y="10" width="10.870000000000001" height="192.25" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="41.74" y="7" font-size="3" font-family="sans-serif">C6 (84) — left</text>
+<rect x="62.61" y="10" width="10.870000000000001" height="192.25" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="62.61" y="7" font-size="3" font-family="sans-serif">C6 (84) — right</text>
+<rect x="83.48" y="10" width="10.870000000000001" height="13.79" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="83.48" y="7" font-size="3" font-family="sans-serif">C6 (84) — foot</text>
+<rect x="87.02000000000001" y="18.0" width="3.79" height="3.79" fill="none" stroke="orange" stroke-width="0.1"/>
+<text x="84.48" y="16.0" font-size="2.2" font-family="sans-serif">feed bore 3.79mm</text>
+</svg>

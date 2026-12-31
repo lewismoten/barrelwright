@@ -1,0 +1,33 @@
+{
+  "name": "20-note laser-cut plywood",
+  "notes": [57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 89],
+  "scale": {
+    "base_width_mm": 70,
+    "halving_interval_semitones": 10,
+    "min_width_mm": 10,
+    "max_width_mm": 70,
+    "cutup_fraction": 0.25,
+    "foot_allowance_mm": 25,
+    "cap_overlap_mm": 15,
+    "voicing_margin": 0.06,
+    "stop_below_midi": 64
+  },
+  "wind": {
+    "pressure_mm_wc": 35,
+    "max_simultaneous_notes": 20
+  },
+  "materials": {
+    "pipe_body_treble": "makerspace",
+    "pipe_body_bass": "makerspace",
+    "bellows_gusset": "hardware",
+    "case_panels": "makerspace",
+    "pulleys": "makerspace",
+    "crankshaft": "hardware",
+    "connecting_rods": "makerspace"
+  },
+  "fabrication": {
+    "laser_kerf_mm": 0.15,
+    "panel_thickness_mm": 3,
+    "sheet_max_mm": [600, 400]
+  }
+}

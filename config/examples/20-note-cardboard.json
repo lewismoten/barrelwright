@@ -1,0 +1,28 @@
+{
+  "name": "20-note cardboard starter",
+  "notes": [57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 89],
+  "scale": {
+    "base_width_mm": 70,
+    "halving_interval_semitones": 10,
+    "min_width_mm": 10,
+    "max_width_mm": 70,
+    "cutup_fraction": 0.25,
+    "foot_allowance_mm": 25,
+    "cap_overlap_mm": 15,
+    "voicing_margin": 0.08,
+    "stop_below_midi": 64
+  },
+  "wind": {
+    "pressure_mm_wc": 30,
+    "max_simultaneous_notes": 20
+  },
+  "materials": {
+    "pipe_body_treble": "trash",
+    "pipe_body_bass": "trash",
+    "bellows_gusset": "trash",
+    "case_panels": "trash",
+    "pulleys": "trash",
+    "crankshaft": "hardware",
+    "connecting_rods": "trash"
+  }
+}

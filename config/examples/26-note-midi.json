@@ -1,0 +1,34 @@
+{
+  "name": "26-note MIDI-playable",
+  "notes": [55, 57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81, 83, 84, 86, 88, 89, 91, 93, 95, 96, 98],
+  "scale": {
+    "base_width_mm": 80,
+    "halving_interval_semitones": 10,
+    "min_width_mm": 9,
+    "max_width_mm": 80,
+    "cutup_fraction": 0.24,
+    "foot_allowance_mm": 25,
+    "cap_overlap_mm": 15,
+    "voicing_margin": 0.07,
+    "stop_below_midi": 67
+  },
+  "wind": {
+    "pressure_mm_wc": 35,
+    "max_simultaneous_notes": 26
+  },
+  "materials": {
+    "pipe_body_treble": "makerspace",
+    "pipe_body_bass": "makerspace",
+    "bellows_gusset": "hardware",
+    "case_panels": "makerspace",
+    "pulleys": "makerspace",
+    "crankshaft": "hardware",
+    "connecting_rods": "makerspace",
+    "midi_controller": "hardware"
+  },
+  "fabrication": {
+    "laser_kerf_mm": 0.15,
+    "panel_thickness_mm": 4,
+    "sheet_max_mm": [600, 400]
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312.12mm" height="327.24mm" viewBox="0 0 312.12 327.24">
+<rect x="0.0" y="10" width="43.019999999999996" height="307.24" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="0.0" y="7" font-size="3" font-family="sans-serif">E4 (64) — front</text>
+<line x1="0.0" y1="306.95" x2="43.019999999999996" y2="306.95" stroke="blue" stroke-width="0.1" stroke-dasharray="2,1"/>
+<text x="1.0" y="305.95" font-size="2.2" font-family="sans-serif">cut-up 10.29mm</text>
+<line x1="0.0" y1="315.24" x2="43.019999999999996" y2="315.24" stroke="green" stroke-width="0.1" stroke-dasharray="1,1"/>
+<text x="1.0" y="319.24" font-size="1.8" font-family="sans-serif">windway gap — set with shim, see jigs/tuning-jig.md</text>
+<rect x="53.019999999999996" y="10" width="43.019999999999996" height="307.24" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="53.019999999999996" y="7" font-size="3" font-family="sans-serif">E4 (64) — back</text>
+<rect x="106.03999999999999" y="10" width="43.019999999999996" height="307.24" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="106.03999999999999" y="7" font-size="3" font-family="sans-serif">E4 (64) — left</text>
+<rect x="159.06" y="10" width="43.019999999999996" height="307.24" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="159.06" y="7" font-size="3" font-family="sans-serif">E4 (64) — right</text>
+<rect x="212.07999999999998" y="10" width="43.019999999999996" height="17.64" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="212.07999999999998" y="7" font-size="3" font-family="sans-serif">E4 (64) — foot</text>
+<rect x="229.76999999999998" y="18.0" width="7.64" height="7.64" fill="none" stroke="orange" stroke-width="0.1"/>
+<text x="213.07999999999998" y="16.0" font-size="2.2" font-family="sans-serif">feed bore 7.64mm</text>
+<rect x="265.09999999999997" y="10" width="47.019999999999996" height="47.019999999999996" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="265.09999999999997" y="7" font-size="3" font-family="sans-serif">E4 (64) — cap</text>
+</svg>

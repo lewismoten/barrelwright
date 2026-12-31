@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lewismoten/barrelwright/config/schema/organ-config.schema.json",
+  "title": "Barrelwright organ configuration",
+  "type": "object",
+  "required": ["name", "notes", "scale"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable name for this build."
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 0, "maximum": 127 },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "MIDI note numbers this organ's pipes play. Any length, any selection."
+    },
+    "scale": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_width_mm", "halving_interval_semitones"],
+      "properties": {
+        "base_width_mm": {
+          "type": "number", "exclusiveMinimum": 0,
+          "description": "Internal width of the lowest-note pipe, in mm."
+        },
+        "halving_interval_semitones": {
+          "type": "number", "exclusiveMinimum": 0,
+          "description": "Semitones per halving of pipe width (steeper than the usual 12-13 semitone 'normal scale' to keep a hobby case compact)."
+        },
+        "min_width_mm": { "type": "number", "exclusiveMinimum": 0, "default": 10 },
+        "max_width_mm": { "type": "number", "exclusiveMinimum": 0, "default": 70 },
+        "cutup_fraction": {
+          "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1, "default": 0.25,
+          "description": "Mouth cut-up as a fraction of mouth width."
+        },
+        "foot_allowance_mm": { "type": "number", "minimum": 0, "default": 25 },
+        "cap_overlap_mm": { "type": "number", "minimum": 0, "default": 15 },
+        "voicing_margin": {
+          "type": "number", "minimum": 0, "default": 0.08,
+          "description": "Fractional extra length added before cutting, trimmed to pitch at tuning time."
+        },
+        "stop_below_midi": {
+          "type": ["integer", "null"], "default": null,
+          "description": "Notes below this MIDI number are built as stopped pipes; null means 'choose automatically' (lowest ~1/3 of the configured note list)."
+        }
+      }
+    },
+    "wind": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pressure_mm_wc": { "type": "number", "exclusiveMinimum": 0, "default": 30 },
+        "max_simultaneous_notes": { "type": ["integer", "null"], "default": null }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "description": "Part name -> tier. Unlisted parts default to 'hardware'.",
+      "additionalProperties": { "enum": ["trash", "hardware", "makerspace"] }
+    },
+    "fabrication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "laser_kerf_mm": { "type": "number", "minimum": 0, "default": 0.15 },
+        "panel_thickness_mm": { "type": "number", "exclusiveMinimum": 0, "default": 3 },
+        "sheet_max_mm": {
+          "type": "array", "items": { "type": "number", "exclusiveMinimum": 0 },
+          "minItems": 2, "maxItems": 2, "default": [600, 400]
+        }
+      }
+    }
+  }
+}

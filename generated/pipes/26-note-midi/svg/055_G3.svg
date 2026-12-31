@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="534.9000000000001mm" height="509.54999999999995mm" viewBox="0 0 534.9000000000001 509.54999999999995">
+<rect x="0.0" y="10" width="80.15" height="489.54999999999995" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="0.0" y="7" font-size="3" font-family="sans-serif">G3 (55) — front</text>
+<line x1="0.0" y1="480.34999999999997" x2="80.15" y2="480.34999999999997" stroke="blue" stroke-width="0.1" stroke-dasharray="2,1"/>
+<text x="1.0" y="479.34999999999997" font-size="2.2" font-family="sans-serif">cut-up 19.2mm</text>
+<line x1="0.0" y1="497.54999999999995" x2="80.15" y2="497.54999999999995" stroke="green" stroke-width="0.1" stroke-dasharray="1,1"/>
+<text x="1.0" y="501.54999999999995" font-size="1.8" font-family="sans-serif">windway gap — set with shim, see jigs/tuning-jig.md</text>
+<rect x="90.15" y="10" width="80.15" height="489.54999999999995" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="90.15" y="7" font-size="3" font-family="sans-serif">G3 (55) — back</text>
+<rect x="180.3" y="10" width="80.15" height="489.54999999999995" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="180.3" y="7" font-size="3" font-family="sans-serif">G3 (55) — left</text>
+<rect x="270.45000000000005" y="10" width="80.15" height="489.54999999999995" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="270.45000000000005" y="7" font-size="3" font-family="sans-serif">G3 (55) — right</text>
+<rect x="360.6" y="10" width="80.15" height="22.1" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="360.6" y="7" font-size="3" font-family="sans-serif">G3 (55) — foot</text>
+<rect x="394.625" y="18.0" width="12.1" height="12.1" fill="none" stroke="orange" stroke-width="0.1"/>
+<text x="361.6" y="16.0" font-size="2.2" font-family="sans-serif">feed bore 12.1mm</text>
+<rect x="450.75" y="10" width="84.15" height="84.15" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="450.75" y="7" font-size="3" font-family="sans-serif">G3 (55) — cap</text>
+</svg>

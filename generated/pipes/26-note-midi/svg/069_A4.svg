@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192.29999999999998mm" height="443.73mm" viewBox="0 0 192.29999999999998 443.73">
+<rect x="0.0" y="10" width="30.459999999999997" height="423.73" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="0.0" y="7" font-size="3" font-family="sans-serif">A4 (69) — front</text>
+<line x1="0.0" y1="426.45000000000005" x2="30.459999999999997" y2="426.45000000000005" stroke="blue" stroke-width="0.1" stroke-dasharray="2,1"/>
+<text x="1.0" y="425.45000000000005" font-size="2.2" font-family="sans-serif">cut-up 7.28mm</text>
+<line x1="0.0" y1="431.73" x2="30.459999999999997" y2="431.73" stroke="green" stroke-width="0.1" stroke-dasharray="1,1"/>
+<text x="1.0" y="435.73" font-size="1.8" font-family="sans-serif">windway gap — set with shim, see jigs/tuning-jig.md</text>
+<rect x="40.459999999999994" y="10" width="30.459999999999997" height="423.73" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="40.459999999999994" y="7" font-size="3" font-family="sans-serif">A4 (69) — back</text>
+<rect x="80.91999999999999" y="10" width="30.459999999999997" height="423.73" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="80.91999999999999" y="7" font-size="3" font-family="sans-serif">A4 (69) — left</text>
+<rect x="121.37999999999998" y="10" width="30.459999999999997" height="423.73" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="121.37999999999998" y="7" font-size="3" font-family="sans-serif">A4 (69) — right</text>
+<rect x="161.83999999999997" y="10" width="30.459999999999997" height="16.14" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="161.83999999999997" y="7" font-size="3" font-family="sans-serif">A4 (69) — foot</text>
+<rect x="173.99999999999997" y="18.0" width="6.14" height="6.14" fill="none" stroke="orange" stroke-width="0.1"/>
+<text x="162.83999999999997" y="16.0" font-size="2.2" font-family="sans-serif">feed bore 6.14mm</text>
+</svg>
