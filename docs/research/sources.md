@@ -51,6 +51,39 @@ pianos, cuckoo-clock bellows/whistles, and church-organ stop action — not tied
 to a single source consulted this session; cross-checked for consistency
 against the wind-system and pipe-acoustics sources above.
 
+## IP and attribution policy — read before adding anything here
+
+Lewis paid for a set of commercial plans (John Smith's "Basic 20-Note" organ,
+sold via Roll Cutter) and found them unusable. That means two things for this
+repo, going forward:
+
+1. **Nothing in this project is derived from, traces, or reproduces any
+   dimension, drawing, cut list, or part geometry from a paid/proprietary
+   plan set** — John Smith's, Höffle's book, or anyone else's. Everything
+   under `config/`, `tools/pipe_scale/`, `jigs/`, and `generated/` is built
+   from first-principles acoustics (Newton/Rayleigh pipe-resonance physics)
+   and generic, decades-old organ-building knowledge that's described in
+   professional/academic sources with no commercial plan attached
+   (Craftsman Pipe Organs' public educational pages, the Rucz et al. 2023
+   acoustics paper, Pasi Organs' published scale tables, general pipe-organ
+   wind-system references). None of those are selling a "build this exact
+   organ" product — they're explaining the underlying physics, which isn't
+   copyrightable regardless.
+2. **References to the John Smith organ, Höffle's organ, or the Nottinghack
+   laser-cut organ in `01-history-and-precedents.md` are historical
+   commentary only** — what a published journal article (COAA, a third-party
+   reviewer) said about a design exists, same as a book review describing a
+   novel's plot. We do not copy their drawings, their specific dimension
+   tables, or their part lists, and nothing in `tools/pipe_scale` or
+   `config/` was built by reading or reverse-engineering Lewis's purchased
+   plan set. If that's ever ambiguous for a specific claim, cut the claim
+   rather than keep it.
+3. Going forward, treat **any paid, printed, or "plans for sale" organ-
+   building product as off limits to consult at all** for this repo, even for
+   "just the general idea" — use free/open sources (academic papers,
+   educational pages, out-of-copyright historical texts, forum build logs
+   posted as personal documentation) only.
+
 ## Naming check (2026-12-31)
 Collision searches run before naming this repo: "Windwright" (taken, coding-
 education game, different field but same word-shape), "Grindwright" (taken,

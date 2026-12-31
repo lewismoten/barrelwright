@@ -12,7 +12,7 @@ in the program medium and the reader:
 |---|---|---|
 | Pinned wooden barrel | pins lift keys/levers as the barrel turns | classic barrel organ, cylinder music box |
 | Punched cardboard book (fan-folded) | pins/wire fingers through holes open valves | large fairground/dance organs |
-| Paper roll | a tracker bar (row of holes) reads the roll directly as the valve | player piano, and — critically — **the John Smith 20-note organ**, whose roll *is* the valve (no separate pneumatic pallet), per `01-history-and-precedents.md` |
+| Paper roll | a tracker bar (row of holes) reads the roll directly as the valve | player piano; some small hobby organs in this family use the roll itself as the valve, skipping a separate pneumatic pallet — a general, long-public-domain mechanical idea, per `01-history-and-precedents.md` |
 | MIDI file | a microcontroller reads timed note-on/off events and fires solenoid valves | modern retrofits of all of the above |
 
 Our build stages map directly onto this table: the **base kit uses a pinned

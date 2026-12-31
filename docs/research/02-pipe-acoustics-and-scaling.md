@@ -83,12 +83,13 @@ total_length = sounding_length           (from the pitch formula above)
               + voicing_margin            (default +8%, trimmable at tuning time — see jigs/tuning-jig.md)
 ```
 
-The **voicing margin** matters more than it looks: every hobby build log in
-our sources (Senger's John Smith build especially) adds 5–10% extra length and
-trims to pitch at assembly, because theoretical length always speaks slightly
-flat in practice (box-joint glue thickness, reed-free voicing quirks, actual
-air density on the day). `scale.py` bakes this in as a default and the tuning
-jig (`jigs/tuning-jig.md`) is specifically a cut-to-pitch fixture, not just a
+The **voicing margin** matters more than it looks: theoretical sounding length
+always speaks slightly flat in practice (glue-joint thickness, voicing quirks,
+the actual air density on build day), which is why pipe makers in general cut
+a flue pipe a bit long and trim it to pitch at assembly rather than cutting to
+the exact calculated length. `scale.py` bakes in a conservative default margin
+(+8%, configurable) for exactly that reason, and the tuning jig
+(`jigs/tuning-jig.md`) is specifically a cut-to-pitch fixture, not just a
 "does it make a sound" check.
 
 ## Open vs. stopped: the split point
