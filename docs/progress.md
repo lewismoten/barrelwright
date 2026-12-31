@@ -73,6 +73,16 @@ Updated as work actually lands — not a roadmap, a status.
       no generator yet. Only a single-pipe click preview so far, not a
       full tune/roll player (that's still open, see below).
 
+- [x] Design doc: bent/mitered pipes (30°/45°/60°/90°) for a compact case —
+      acoustic-shortening physics (adapted from a published acoustics
+      paper, clearly labeled as an approximation pending real-world
+      verification), two-shallow-bends-beat-one-sharp-bend as the default,
+      an internal deflector wedge at each miter, and rules keeping the
+      tuning mechanism and the mouth/foot/windway segment always outside
+      any bend, plus a demountable (not glued) miter joint so a bent pipe
+      still comes apart into straight, individually-removable segments
+      (`docs/design/07-bent-pipes-compact-footprint.md`).
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -105,6 +115,16 @@ Updated as work actually lands — not a roadmap, a status.
       collision-checked but not signed off).
 - [ ] A physical prototype of even one pipe, to validate the voicing margin
       and cut-up formula against a real build, not just the physics.
+- [ ] `tools/pipe_scale` bend support: per-note bend angle/position config,
+      the acoustic-shortening correction, and generated miter-joint panel
+      geometry — design written up in `docs/design/07-bent-pipes-compact-
+      footprint.md`, not yet built. The bend-shortening formula in that doc
+      is an explicitly labeled approximation (linear angle-scaling of a
+      figure measured for round tubing, applied to our square pipes) —
+      treat the first bent pipe actually built as a validation test of that
+      formula, not as confirmation it's already correct.
+- [ ] Pipe-rack and case-layout per-note footprint generation for bent
+      notes (straight-pipe rack only exists today).
 
 ## Deferred future sub-projects (not required for a working base kit)
 

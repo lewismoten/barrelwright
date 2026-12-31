@@ -18,6 +18,21 @@
   #hint { font-size: 11px; color: #9aa; margin-top: 8px; }
   #status { position: absolute; bottom: 8px; left: 10px; font-size: 12px; color: #9aa; z-index: 10; }
   canvas { display: block; }
+  #generator-panel {
+    position: relative; z-index: 5; background: #14151a; padding: 14px 18px 24px;
+    border-top: 1px solid #333;
+  }
+  #generator-panel h2 { font-size: 16px; margin: 0 0 6px; }
+  #generator-panel .experimental { font-size: 11px; color: #d9a441; font-weight: normal; }
+  #generator-panel .gen-sub { font-size: 12px; color: #9aa; max-width: 70ch; margin: 0 0 10px; }
+  .gen-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 10px; }
+  .gen-controls label { font-size: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 180px; }
+  .gen-controls select, .gen-controls input { font-size: 13px; padding: 4px; }
+  #gen-download { align-self: center; padding: 6px 14px; cursor: pointer; }
+  #gen-download:disabled { opacity: 0.5; cursor: default; }
+  #gen-summary { font-size: 12px; color: #cdd; margin-bottom: 8px; }
+  #gen-preview { background: #0d0e11; overflow: auto; max-height: 420px; border: 1px solid #333; }
+  #gen-preview svg { display: block; max-width: 100%; height: auto; }
 </style>
 </head>
 <body>
@@ -36,7 +51,35 @@
   <div id="hint">Drag to orbit, scroll to zoom, right-drag/two-finger to pan.
   Click a pipe to hear its computed pitch.</div>
 </div>
+
+<div id="generator-panel">
+  <h2>Live pipe SVG generator <span class="experimental">(experimental)</span></h2>
+  <p class="gen-sub">Config: <span id="gen-config-label">—</span>. Regenerates
+  instantly as you change any control below — this is the browser-based
+  "preview before you cut" path; <code>tools/pipe_scale/cli.py</code> is the
+  separate offline batch path for generating a whole rank at once.</p>
+  <div class="gen-controls">
+    <label>Note (from this config)
+      <select id="gen-note-select"></select>
+    </label>
+    <label>...or free MIDI number (overrides the dropdown)
+      <input type="number" id="gen-free-midi" placeholder="e.g. 60">
+    </label>
+    <label>Body material
+      <select id="gen-body-material"></select>
+    </label>
+    <label>Lip / languid edge material <em>(distinct from body material — see
+      docs/design/03-materials-matrix.md)</em>
+      <select id="gen-lip-material"></select>
+    </label>
+    <button id="gen-download" disabled>Download SVG</button>
+  </div>
+  <div id="gen-summary"></div>
+  <div id="gen-preview"></div>
+</div>
+
 <div id="status">Loading…</div>
+
 <script type="importmap">
 {
   "imports": {
@@ -45,6 +88,7 @@
   }
 }
 </script>
+<script type="module" src="generator.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

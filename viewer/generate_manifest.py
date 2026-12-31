@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PIPES_DIR = ROOT / "generated" / "pipes"
+CONFIG_DIR = ROOT / "config" / "examples"
 
 
 def main() -> int:
@@ -24,10 +25,19 @@ def main() -> int:
         if not pj.is_file():
             continue
         data = json.loads(pj.read_text())
+        # The live in-browser generator (generator.js) needs the *source*
+        # organ config (notes list + scale params), not just the computed
+        # pipes.json — matched by filename convention (same stem as the
+        # generated-output directory name).
+        config_json = None
+        candidate = CONFIG_DIR / f"{d.name}.json"
+        if candidate.is_file():
+            config_json = f"../config/examples/{d.name}.json"
         entries.append({
             "id": d.name,
             "label": data.get("organ_name", d.name),
             "pipes_json": f"../generated/pipes/{d.name}/pipes.json",
+            "config_json": config_json,
             "pipe_count": data.get("pipe_count"),
         })
 

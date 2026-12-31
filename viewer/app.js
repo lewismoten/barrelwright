@@ -9,6 +9,7 @@
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { setConfig as setGeneratorConfig } from "./generator.js";
 
 const statusEl = document.getElementById("status");
 const selectEl = document.getElementById("config-select");
@@ -158,6 +159,19 @@ async function selectConfig(entry) {
   } catch (err) {
     statusEl.textContent = `Failed to load ${entry.label}: ${err.message}`;
     console.error(err);
+  }
+
+  if (entry.config_json) {
+    try {
+      const res = await fetch(entry.config_json);
+      if (!res.ok) throw new Error(`${entry.config_json}: ${res.status}`);
+      const organConfig = await res.json();
+      setGeneratorConfig(organConfig, entry.label);
+    } catch (err) {
+      console.error("Live generator: failed to load source config", err);
+    }
+  } else {
+    console.warn(`No source config_json for ${entry.id} — live generator left unset.`);
   }
 }
 

@@ -118,6 +118,19 @@ repo, going forward:
    educational pages, out-of-copyright historical texts, forum build logs
    posted as personal documentation) only.
 
+## Bent/mitered pipes (2026-12-31)
+- John W. Coltman, "Compensating for miter bends in cylindrical tubing,"
+  *J. Acoust. Soc. Am.* 121(5), 2007 (letter) and the longer CCRMA-hosted
+  version "Acoustic properties of miter bends" — the acoustic-shortening
+  physics and compensation techniques this project's bend correction and
+  deflector design are adapted from.
+- Craftsman Pipe Organs, "Why Pipes Are Mitered" — general organ-building
+  context for why and how pipes get mitered.
+- Mechanical Music Digest, "Mitering Organ Pipes," 2000-01-11 — public forum
+  discussion of bend-angle choices in small hobby organs generally (not any
+  specific paid plan's content); the source for "two 45° bends beats one
+  90°" being a commonly discussed preference.
+
 ## Pipe tuning mechanisms (2026-12-31)
 - Craftsman Pipe Organs, "Tuning Devices by Pipe Type," "Wood Pipe Stopper and
   Cap Faults," "Leathered Wooden Pipe Stoppers," "Bass and Treble Tuning
