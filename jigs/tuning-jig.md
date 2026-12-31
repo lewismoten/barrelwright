@@ -13,8 +13,9 @@ anything else apart.
    same bore/connector the final hose-connections stage will use — so
    tuning happens at the same pressure the pipe will actually see in use,
    not an arbitrary test pressure.
-3. Hold the pipe vertical and accessible for trimming the open end (open
-   pipes) or adjusting the cap position (stopped pipes) between test blows.
+3. Hold the pipe vertical and accessible for **turning the tuning
+   leadscrew** (both pipe types, per `docs/design/06-pipe-tuning-mechanisms.md`)
+   between test blows — not for tapping or sliding a friction part.
 
 ## Build (any material tier)
 
@@ -32,8 +33,21 @@ anything else apart.
 
 See `docs/design/04-tuning-and-verification.md`'s pitch-verification section
 for the actual tuning steps. This jig exists purely to let you repeat "blow
-it, check pitch, trim a little, repeat" without the rest of the organ
-present.
+it, check pitch, turn the leadscrew a bit, repeat" without the rest of the
+organ present.
+
+**Turning the screw, not tapping or sliding**: per
+`docs/design/06-pipe-tuning-mechanisms.md`, every tier of this kit uses a
+captive leadscrew (bolt/wing-nut, threaded dowel, or a 3D-printed
+leadscrew nut/carriage — see `03-materials-matrix.md`'s "tuning mechanism"
+row) through a fixed nut/block to move the stopper (stopped pipes) or
+slide cover (open pipes). Before first voicing, turn the screw through its
+full travel by hand to confirm it moves freely with no binding — a screw
+that's hard to turn under air pressure invites the exact "how hard do I
+force this" judgment call this mechanism was chosen to avoid. Only the
+trash-tier friction-only fallback (no screw) is tapped/seated by hand, and
+only because it has no screw to turn; expect it to drift sharp over time
+and re-check more often, per `06-pipe-tuning-mechanisms.md`.
 
 ## Known-critical dimensions while trimming (from documented experience)
 

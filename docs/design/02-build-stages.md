@@ -18,9 +18,22 @@ Flat-panel rectangular boxes (4 side panels + foot block + cap for stopped
 pipes), dimensions from `tools/pipe_scale/scale.py`. Built and voiced
 **before** the pipe rack, bellows, or anything else — a pipe is the cheapest,
 fastest thing to get wrong and redo, so get it right in isolation first.
+
+**Tuning mechanism**: per `docs/design/06-pipe-tuning-mechanisms.md`, tuning
+is a **captive leadscrew**, not tapping or friction-sliding a part. A stopped
+pipe's stopper block rides a central threaded rod through a fixed nut;
+turning the rod moves the stopper in (sharper) or out (flatter), with the
+leather/felt wrap doing the air seal only — never the holding. An open pipe
+gets a sliding cover plate over a slot near the top of the front panel, on
+the same leadscrew principle, turning a screw to lengthen or shorten the
+effective top opening. See `03-materials-matrix.md`'s "tuning mechanism" row
+for the hardware at each tier; the trash-tier friction-only fallback is
+still documented there, with its known sharpening-drift direction, for
+builders who skip the screw.
 **Test jig**: `jigs/tuning-jig.md` — holds one pipe upright, feeds it from the
 pressure-test rig (`jigs/test-pressure-rig.md`) if the bellows don't exist
-yet, and gives a reference pitch to tune against.
+yet, gives a reference pitch to tune against, and exercises the leadscrew
+through its full travel before first voicing.
 
 ## 2. Pipe rack
 A notched rail (one notch per note, spaced from the same `notes` config
