@@ -1,9 +1,10 @@
 # Barrelwright *(working codename — not yet finalized)*
 
-An open, buildable **crank/barrel organ** you can assemble from a wheelchair-accessible
-parts list: cardboard and duct tape at the cheap end, laser-cut plywood or 3D-printed
-parts at the sturdy end, your choice per part. Designed to be built **in stages by
-more than one person at once**, verified at each stage with a simple jig or test
+An open, buildable **crank/barrel organ** you can assemble from an everyday
+parts list: cardboard and duct tape at the cheap end, laser-cut plywood or
+3D-printed parts at the sturdy end, your choice per part. Designed to be
+built **in stages by more than one person at once**, verified at each stage
+with a simple jig or test
 rig, and light enough to strap to your chest or wheel on a small cart.
 
 > Naming note: "Barrelwright" cleared a fast collision check (no same-field hit —
