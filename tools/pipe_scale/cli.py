@@ -16,7 +16,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # allow `from pipe_scale import ...`
 
 from pipe_scale.scale import ScaleConfig, compute_rank, rank_to_dicts, check_monotonic_cutup
-from pipe_scale.svg_export import pipe_panels_svg
+from pipe_scale.svg_export import (
+    pipe_panels_svg, windway_shim_svg, hose_collar_svg, EngraveOptions, JointOptions,
+)
 
 
 def validate_config(cfg: dict) -> list[str]:
@@ -47,6 +49,12 @@ def main() -> int:
     ap.add_argument("config", type=Path, help="Path to an organ-config JSON file")
     ap.add_argument("--out", type=Path, required=True, help="Output directory")
     ap.add_argument("--kerf", type=float, default=None, help="Override laser kerf (mm), default from config.fabrication")
+    ap.add_argument("--joint-style", choices=["straight", "finger"], default="straight",
+                    help="Panel-edge joint style; finger joints are makerspace-tier only")
+    ap.add_argument("--no-foot-note", action="store_true", help="Disable the foot Helmholtz note engraving")
+    ap.add_argument("--front-flourish", action="store_true", help="Enable the optional front decorative flourish")
+    ap.add_argument("--no-back-id", action="store_true", help="Disable the back full-ID engraving")
+    ap.add_argument("--no-joint-marks", action="store_true", help="Disable inside-edge joint index marks")
     args = ap.parse_args()
 
     cfg = json.loads(args.config.read_text())
@@ -95,12 +103,29 @@ def main() -> int:
     # per-pipe SVGs
     svg_dir = args.out / "svg"
     svg_dir.mkdir(exist_ok=True)
+    engrave = EngraveOptions(
+        foot_note=not args.no_foot_note,
+        front_flourish=args.front_flourish,
+        back_id=not args.no_back_id,
+        joint_marks=not args.no_joint_marks,
+    )
+    is_makerspace = any(v == "makerspace" for v in cfg.get("materials", {}).values())
+    joint_style = args.joint_style if (args.joint_style == "straight" or is_makerspace) else "straight"
+    material_thickness = cfg.get("fabrication", {}).get("material_thickness_mm", 3.0)
+    joints = JointOptions(style=joint_style, material_thickness_mm=material_thickness, kerf_mm=kerf)
+
+    parts_dir = args.out / "parts"
+    parts_dir.mkdir(exist_ok=True)
     for p in rank:
-        svg = pipe_panels_svg(p, kerf_mm=kerf)
+        svg = pipe_panels_svg(p, kerf_mm=kerf, engrave=engrave, joints=joints)
         (svg_dir / f"{p.midi_note:03d}_{p.note_name}.svg").write_text(svg)
+        (parts_dir / f"{p.midi_note:03d}_{p.note_name}_windway_shim.svg").write_text(windway_shim_svg(p))
+        (parts_dir / f"{p.midi_note:03d}_{p.note_name}_hose_collar.svg").write_text(hose_collar_svg(p))
 
     print(f"Wrote {len(rank)} pipes to {args.out}")
-    print(f"  pipes.json, cutlist.csv, svg/*.svg ({len(rank)} files)")
+    print(f"  pipes.json, cutlist.csv, svg/*.svg ({len(rank)} files), parts/*_windway_shim.svg + *_hose_collar.svg")
+    if joint_style == "finger" and not is_makerspace:
+        print("Note: finger joints requested but no part uses the makerspace material tier — falling back to straight cuts.")
     if warnings:
         print("Warnings:")
         for w in warnings:

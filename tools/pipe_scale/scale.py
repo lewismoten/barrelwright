@@ -30,6 +30,7 @@ class ScaleConfig:
     cap_overlap_mm: float = 15.0
     voicing_margin: float = 0.08
     stop_below_midi: int | None = None
+    languid_thickness_mm: float = 1.5  # see docs/design/08-...md item 1 (registration rabbet)
 
     @classmethod
     def from_dict(cls, d: dict) -> "ScaleConfig":
@@ -51,6 +52,8 @@ class PipeSpec:
     total_length_mm: float
     foot_bore_mm: float
     cap_or_open: str
+    languid_thickness_mm: float = 0.0
+    windway_gap_mm: float = 0.0
 
 
 _NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
@@ -81,6 +84,19 @@ def width_for_note(note: int, lowest_note: int, cfg: ScaleConfig) -> float:
     semitones_above_lowest = note - lowest_note
     raw = cfg.base_width_mm * (2.0 ** (-(semitones_above_lowest) / cfg.halving_interval_semitones))
     return clamp(raw, cfg.min_width_mm, cfg.max_width_mm)
+
+
+def windway_gap_for_pipe(width_mm: float, cutup_mm: float) -> float:
+    """
+    Windway gap, scaled from the pipe's own mouth width — a dedicated,
+    computed value rather than the traditional eyeballed shim (see
+    docs/design/08-engraving-joints-and-voicing-registration.md item 2).
+    This is a conservative engineering ratio (roughly 1/10th of cut-up),
+    not a value taken from any plan set; still subject to real voicing on
+    the tuning jig. Clamped to a sane, cuttable-from-cardboard range.
+    """
+    gap = cutup_mm * 0.10
+    return clamp(gap, 0.3, 3.0)
 
 
 def foot_bore_for_width(width_mm: float) -> float:
@@ -128,6 +144,8 @@ def compute_pipe(note: int, notes: list[int], cfg: ScaleConfig) -> PipeSpec:
         total_length_mm=round(total_length, 2),
         foot_bore_mm=round(foot_bore_for_width(width), 2),
         cap_or_open="stopped" if stopped else "open",
+        languid_thickness_mm=cfg.languid_thickness_mm,
+        windway_gap_mm=round(windway_gap_for_pipe(width, cutup), 2),
     )
 
 

@@ -7,6 +7,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 from pipe_scale.scale import (
     frequency_for_midi, midi_to_name, width_for_note, compute_pipe,
     compute_rank, check_monotonic_cutup, ScaleConfig, SPEED_OF_SOUND_MM_S,
+    windway_gap_for_pipe,
+)
+from pipe_scale.svg_export import (
+    helmholtz_dot_label, finger_count_for_edge, finger_edge_path, JointOptions,
+    pipe_panels_svg, EngraveOptions, windway_shim_svg, hose_collar_svg,
 )
 
 
@@ -63,6 +68,83 @@ def test_sounding_length_matches_pitch_formula():
     p = compute_pipe(69, [69], cfg)  # A4, open, 440Hz
     expected = SPEED_OF_SOUND_MM_S / (2 * 440.0) - 0.6 * p.width_mm
     assert abs(p.sounding_length_mm - expected) < 0.01
+
+
+# --- Engraving / joints / voicing registration (docs/design/08-...md) ------
+
+def test_svg_panels_are_outline_only_no_fill():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    svg = pipe_panels_svg(p)
+    assert 'fill="none"' in svg
+    # every <rect ...> (panel/cut geometry) must carry fill="none" — text
+    # labels legitimately have their own fill color, that's not the bug
+    import re
+    for rect_tag in re.findall(r"<rect [^>]*/>", svg):
+        assert 'fill="none"' in rect_tag, rect_tag
+
+
+def test_helmholtz_dot_label_reference_octave_has_no_dots():
+    assert helmholtz_dot_label("C4") == "C"
+    assert helmholtz_dot_label("C5") == "C\u0307"
+    assert helmholtz_dot_label("C6") == "C\u0307\u0307"
+    assert helmholtz_dot_label("C3") == "C\u0323"
+    assert helmholtz_dot_label("F#5") == "F\u0307#"
+
+
+def test_engrave_defaults_match_design_doc():
+    opts = EngraveOptions()
+    assert opts.foot_note is True
+    assert opts.front_flourish is False
+    assert opts.back_id is True
+    assert opts.joint_marks is True
+
+
+def test_engrave_toggles_change_svg_output():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    svg_default = pipe_panels_svg(p)
+    assert "MIDI 60" in svg_default  # back-ID on by default
+    svg_no_back = pipe_panels_svg(p, engrave=EngraveOptions(back_id=False))
+    assert "MIDI 60" not in svg_no_back
+    svg_flourish = pipe_panels_svg(p, engrave=EngraveOptions(front_flourish=True))
+    assert "polyline" in svg_flourish
+    svg_no_flourish = pipe_panels_svg(p)
+    assert "polyline" not in svg_no_flourish
+
+
+def test_finger_count_is_always_odd_and_at_least_three():
+    for edge_len in (20, 55.3, 120, 9):
+        count = finger_count_for_edge(edge_len, 3.0)
+        assert count % 2 == 1
+        assert count >= 3
+
+
+def test_finger_joint_kerf_compensation_grows_tabs_shrinks_slots():
+    joints = JointOptions(style="finger", material_thickness_mm=3.0, kerf_mm=0.2)
+    segs = finger_edge_path(30.0, joints)
+    base = 30.0 / finger_count_for_edge(30.0, 3.0)
+    for seg_len, is_tab in segs:
+        if is_tab:
+            assert seg_len > base
+        else:
+            assert seg_len < base
+
+
+def test_windway_gap_grows_with_cutup_and_is_clamped():
+    assert windway_gap_for_pipe(50, 1.0) == 0.3  # clamped to floor
+    assert abs(windway_gap_for_pipe(50, 20.0) - 2.0) < 1e-9
+    assert windway_gap_for_pipe(50, 100.0) == 3.0  # clamped to ceiling
+
+
+def test_windway_shim_and_hose_collar_svgs_reference_pipe_values():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    shim = windway_shim_svg(p)
+    assert f"gap {p.windway_gap_mm}mm" in shim
+    collar = hose_collar_svg(p)
+    assert f"bore {p.foot_bore_mm}mm" in collar
+    assert "STL exporter" in collar  # honestly flags the 3D-geometry gap
 
 
 if __name__ == "__main__":
