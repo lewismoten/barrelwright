@@ -211,6 +211,54 @@ geometry*, not a played sequence.
   note (C4/MIDI 60, stopped, matched to within Python-vs-JS rounding), and
   the download control fires correctly.
 
+## Browser-based tuner (built, `viewer/tuner.js`)
+
+A third in-browser "preview/verify before you cut or tune" surface: this
+one implements `docs/design/04-tuning-and-verification.md`'s pitch-
+verification procedure and `jigs/tuning-jig.md` directly in the viewer, so
+the "cheap electronic tuner" those docs already recommend doesn't need a
+separate phone app.
+
+- **Reference tone**: an explicit "Play reference tone" button (distinct
+  from the 3D view's click-to-hear preview, though both use the same
+  `audio_preview.js` oscillator) plays the currently selected target pipe's
+  `frequency_hz` for comparison. The "currently selected target pipe" is
+  shared (`viewer/target_pipe.js`) between the 3D view (click a pipe box)
+  and the generator panel (pick a note) — whichever you touched last is
+  what the tuner compares against.
+- **Live mic pitch detection**: gated behind an explicit "Start tuner /
+  enable microphone" button — no permission prompt on page load. Uses
+  `getUserMedia` → `AnalyserNode` → a dependency-free autocorrelation (ACF)
+  pitch detector (trim near-silence, find the first correlation dip then
+  the peak after it, parabolic-interpolate for sub-sample precision) — the
+  standard, widely-documented browser-tuner technique, general DSP
+  knowledge and not tied to any proprietary plan set (same attribution
+  stance as everywhere else in this repo, `docs/research/sources.md`).
+  Runs on a throttled `requestAnimationFrame` loop (every 3rd frame) since
+  the O(n²) autocorrelation isn't free at a 2048-sample FFT size.
+- **Display**: detected frequency in Hz, nearest equal-temperament note
+  name, and cents sharp/flat **from the selected target pipe's
+  `frequency_hz`** specifically (not just the nearest note) — plus a small
+  needle meter for a quick glance while trimming.
+- **Verified this session**:
+  - The ACF detector was tested standalone (Node, not just in-browser)
+    against synthetic sine waves spanning the pipe range (82–1047 Hz,
+    covering the lowest stopped pipe to a high treble pipe): detected
+    frequency was within **0.2% of true frequency in every case (≈0.2–3.1
+    cents depending on the test tone)** — accurate enough to guide trimming
+    well within a semitone, though a builder doing final fine voicing
+    should still trust small back-and-forth trim/retest passes over a
+    single reading, same as any cheap electronic tuner — and silence
+    correctly returns "no pitch detected."
+  - End-to-end in a real browser: target-sharing between the 3D view and
+    generator panel works, "Play reference tone" fires with no errors, and
+    the "Start tuner" button correctly requests `getUserMedia` and reports
+    a clean, specific error when no microphone hardware is present (the
+    sandboxed test browser has no virtual mic device — a real microphone
+    on a real machine is needed to exercise the live-mic path end-to-end,
+    which is expected and outside what an automated browser session can
+    provide; the detector itself is verified separately per above).
+
 ## Hole-cutting tooling
 
 Two real tiers, matched to the materials-matrix pattern used everywhere else:

@@ -47,6 +47,14 @@ Then open `http://localhost:8077/viewer/`.
   the lip-material cut-up adjustment, which is a labeled rough assumption,
   not a sourced constant). The Python CLI (`tools/pipe_scale/cli.py`) is
   unaffected and remains the batch/offline path for a whole rank at once.
+- A **browser-based tuner** (`viewer/tuner.js`): a "Play reference tone"
+  button plus a mic-based live pitch detector (dependency-free
+  autocorrelation on an `AnalyserNode` buffer), displaying detected Hz,
+  nearest note, and cents sharp/flat from whichever pipe you last selected
+  (3D view click or generator-panel note) — the in-browser version of the
+  "cheap electronic tuner" `docs/design/04-tuning-and-verification.md` and
+  `jigs/tuning-jig.md` already recommend. Mic access is only requested when
+  you click "Start tuner," never on page load.
 
 ## Regenerating the manifest
 

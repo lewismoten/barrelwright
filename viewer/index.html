@@ -34,6 +34,27 @@
   #gen-summary { font-size: 12px; color: #cdd; margin-bottom: 8px; }
   #gen-preview { background: #0d0e11; overflow: auto; max-height: 420px; border: 1px solid #333; }
   #gen-preview svg { display: block; max-width: 100%; height: auto; }
+  #tuner-panel {
+    position: relative; z-index: 5; background: #101114; padding: 14px 18px 24px;
+    border-top: 1px solid #333;
+  }
+  #tuner-panel h2 { font-size: 16px; margin: 0 0 6px; }
+  #tuner-panel .gen-sub { font-size: 12px; color: #9aa; max-width: 70ch; margin: 0 0 10px; }
+  .tuner-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .tuner-controls button { font-size: 13px; padding: 7px 14px; cursor: pointer; }
+  #tuner-target { font-size: 12px; color: #cdd; margin-bottom: 10px; }
+  #tuner-readout { display: flex; gap: 28px; align-items: baseline; margin-bottom: 10px; }
+  #tuner-readout .big { font-size: 28px; font-weight: 600; }
+  #tuner-readout .label { font-size: 11px; color: #9aa; display: block; }
+  #tuner-meter { position: relative; height: 24px; background: #0d0e11; border: 1px solid #333; margin-bottom: 8px; }
+  #tuner-meter::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #4e7d9e;
+  }
+  #tuner-needle {
+    position: absolute; left: 50%; top: 2px; bottom: 2px; width: 3px; background: #d9a441;
+    transition: transform 0.08s linear;
+  }
+  #tuner-status { font-size: 12px; color: #9aa; }
 </style>
 </head>
 <body>
@@ -82,6 +103,28 @@
   <div id="gen-preview"></div>
 </div>
 
+<div id="tuner-panel">
+  <h2>Tuner</h2>
+  <p class="gen-sub">Implements the pitch-verification procedure in
+  <code>docs/design/04-tuning-and-verification.md</code> and
+  <code>jigs/tuning-jig.md</code> — compare the real pipe (mic input) against
+  a reference pitch, trim a little, retest. Mic access is only requested
+  when you click "Start tuner" below, never on page load.</p>
+  <div id="tuner-target">Target: none selected yet — click a pipe in the 3D
+  view or pick a note in the generator panel above.</div>
+  <div class="tuner-controls">
+    <button id="tuner-play-ref">Play reference tone</button>
+    <button id="tuner-start">Start tuner / enable microphone</button>
+  </div>
+  <div id="tuner-readout">
+    <div><span class="label">Detected pitch</span><span class="big" id="tuner-freq">—</span></div>
+    <div><span class="label">Nearest note</span><span class="big" id="tuner-note">—</span></div>
+    <div><span class="label">Offset from target</span><span class="big" id="tuner-cents">—</span></div>
+  </div>
+  <div id="tuner-meter"><div id="tuner-needle"></div></div>
+  <div id="tuner-status">Idle — click "Start tuner" to begin.</div>
+</div>
+
 <script type="importmap">
 {
   "imports": {
@@ -91,6 +134,7 @@
 }
 </script>
 <script type="module" src="generator.js"></script>
+<script type="module" src="tuner.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -11,6 +11,7 @@
 
 import { computePipe } from "./pipe_scale.js";
 import { pipePanelsSvg, BODY_MATERIALS, LIP_MATERIALS } from "./svg_export.js";
+import { setCurrentTarget } from "./target_pipe.js";
 
 const noteSelect = document.getElementById("gen-note-select");
 const freeMidiInput = document.getElementById("gen-free-midi");
@@ -98,6 +99,13 @@ function regenerate() {
     `${pipe.note_name} (MIDI ${pipe.midi_note}, ${pipe.frequency_hz} Hz, ${pipe.cap_or_open}) — ` +
     `width ${pipe.width_mm}mm, cut-up ${pipe.cutup_mm}mm (lip factor x${lip.factor}), ` +
     `total length ${pipe.total_length_mm}mm, feed bore ${pipe.foot_bore_mm}mm.`;
+
+  setCurrentTarget({
+    frequency_hz: pipe.frequency_hz,
+    note_name: pipe.note_name,
+    midi_note: pipe.midi_note,
+    source: "generator panel",
+  });
 
   downloadBtn.disabled = false;
 }

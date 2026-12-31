@@ -106,6 +106,30 @@ Updated as work actually lands — not a roadmap, a status.
       any bend, plus a demountable (not glued) miter joint so a bent pipe
       still comes apart into straight, individually-removable segments
       (`docs/design/07-bent-pipes-compact-footprint.md`).
+- [x] Browser-based tuner (`viewer/tuner.js`, wired into
+      `viewer/index.html`, shared target via `viewer/target_pipe.js` and
+      the shared oscillator in `viewer/audio_preview.js`) — implements
+      `docs/design/04-tuning-and-verification.md`'s pitch-verification
+      procedure and `jigs/tuning-jig.md` as a browser tool: an explicit
+      "Play reference tone" button, plus a mic-based live pitch detector
+      (dependency-free autocorrelation/ACF on an `AnalyserNode` buffer,
+      throttled to every 3rd animation frame) showing detected Hz, nearest
+      note, and cents sharp/flat from the currently selected target pipe.
+      Mic access is gated behind an explicit "Start tuner" button, never
+      requested on page load. **Verified this session**: the ACF detector
+      tested standalone in Node against synthetic sine waves across the
+      pipe range (82–1047 Hz) was accurate to within 0.2% of true frequency
+      (≈0.2–3.1 cents) in every case, with silence correctly reported as
+      "no pitch detected"; end-to-end in a real browser, target-sharing
+      between the 3D view/generator panel works, "Play reference tone"
+      fires cleanly, and "Start tuner" correctly requests `getUserMedia`
+      and surfaces a clean, specific error when no mic hardware exists
+      (the sandboxed test browser has none — exercising the live-mic path
+      itself needs a real microphone on a real machine, which is expected
+      and outside what this session's automated browser could provide; the
+      detector's correctness is verified separately, above). Documented in
+      `docs/design/05-program-readers-and-roll-options.md`'s "Browser-based
+      tuner" section and `viewer/README.md`.
 - [x] Jig addition: water-sealed bucket "gasometer" tier for
       `jigs/test-pressure-rig.md`, the same principle as the ancient
       Hydraulis water organ (Hero of Alexandria) — pressure set purely by

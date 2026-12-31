@@ -10,6 +10,8 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { setConfig as setGeneratorConfig } from "./generator.js";
+import { playTone } from "./audio_preview.js";
+import { setCurrentTarget } from "./target_pipe.js";
 
 const statusEl = document.getElementById("status");
 const selectEl = document.getElementById("config-select");
@@ -68,23 +70,6 @@ pipesToggle.addEventListener("change", () => {
 
 // ---- audio preview: click a pipe, hear its computed frequency ----
 
-let audioCtx = null;
-function playTone(freqHz) {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = "sine";
-  osc.frequency.value = freqHz;
-  gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.25, audioCtx.currentTime + 0.02);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
-  osc.connect(gain).connect(audioCtx.destination);
-  osc.start();
-  osc.stop(audioCtx.currentTime + 0.52);
-}
-
 const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
@@ -97,6 +82,12 @@ renderer.domElement.addEventListener("click", (event) => {
   const pipe = hits[0].object.userData.pipe;
   if (!pipe) return;
   playTone(pipe.frequency_hz);
+  setCurrentTarget({
+    frequency_hz: pipe.frequency_hz,
+    note_name: pipe.note_name,
+    midi_note: pipe.midi_note,
+    source: "3D view",
+  });
   statusEl.textContent =
     `${pipe.note_name} (MIDI ${pipe.midi_note}) — ${pipe.frequency_hz} Hz, ` +
     `${pipe.cap_or_open}, total length ${pipe.total_length_mm} mm`;
