@@ -80,7 +80,8 @@ python3 -m http.server 8070
 
 ## License
 
-- Code (`tools/`, `viewer/`) — MIT, see `LICENSE`.
-- Hardware designs and docs (`docs/`, `config/`, `jigs/`, generated cut files) —
-  CERN-OHL-S v2 (share-alike hardware license, appropriate for physical designs
-  people will fabricate and modify). Both texts are in `LICENSE`.
+MIT, for everything in this repository — code, docs, configs, jigs, and
+generated output alike. See `LICENSE`. Chosen deliberately: anyone should be
+able to take any part of this, fix a problem they find, and share their fix,
+with no attribution or share-alike obligation to figure out first (see
+`docs/research/sources.md` for why that matters here specifically).

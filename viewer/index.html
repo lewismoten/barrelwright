@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Barrelwright viewer</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1d22; color: #eee; font-family: system-ui, sans-serif; }
+  #ui {
+    position: absolute; top: 0; left: 0; z-index: 10; padding: 10px 14px;
+    background: rgba(20,21,26,0.85); border-bottom-right-radius: 8px;
+    max-width: 320px;
+  }
+  #ui h1 { font-size: 15px; margin: 0 0 8px; }
+  #ui label { display: block; font-size: 13px; margin: 4px 0; }
+  #ui select { width: 100%; margin-bottom: 8px; }
+  #stage-toggles { border-top: 1px solid #444; margin-top: 8px; padding-top: 8px; }
+  #stage-toggles .todo { opacity: 0.45; }
+  #hint { font-size: 11px; color: #9aa; margin-top: 8px; }
+  #status { position: absolute; bottom: 8px; left: 10px; font-size: 12px; color: #9aa; z-index: 10; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<div id="ui">
+  <h1>Barrelwright viewer</h1>
+  <label for="config-select">Config
+    <select id="config-select"></select>
+  </label>
+  <div id="stage-toggles">
+    <label><input type="checkbox" id="stage-pipes" checked> Pipes (real geometry)</label>
+    <label class="todo"><input type="checkbox" disabled> Pressure box — TODO (no generator yet)</label>
+    <label class="todo"><input type="checkbox" disabled> Bellows / reservoir — TODO (no generator yet)</label>
+    <label class="todo"><input type="checkbox" disabled> Case / panels — TODO (no generator yet)</label>
+    <label class="todo"><input type="checkbox" disabled> Crank / drive train — TODO (no generator yet)</label>
+  </div>
+  <div id="hint">Drag to orbit, scroll to zoom, right-drag/two-finger to pan.
+  Click a pipe to hear its computed pitch.</div>
+</div>
+<div id="status">Loading…</div>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

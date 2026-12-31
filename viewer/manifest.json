@@ -1,0 +1,20 @@
+[
+  {
+    "id": "20-note-cardboard",
+    "label": "20-note cardboard starter",
+    "pipes_json": "../generated/pipes/20-note-cardboard/pipes.json",
+    "pipe_count": 20
+  },
+  {
+    "id": "20-note-laser-plywood",
+    "label": "20-note laser-cut plywood",
+    "pipes_json": "../generated/pipes/20-note-laser-plywood/pipes.json",
+    "pipe_count": 20
+  },
+  {
+    "id": "26-note-midi",
+    "label": "26-note MIDI-playable",
+    "pipes_json": "../generated/pipes/26-note-midi/pipes.json",
+    "pipe_count": 26
+  }
+]
