@@ -25,6 +25,64 @@ in `docs/design/02-build-stages.md` and `04-tuning-and-verification.md`.
 - Steady enough for reservoir hold-time tests and multi-note chord
   verification.
 
+### Steadiest tier: a water-sealed bucket "gasometer" — the same principle as the ancient water organ
+
+Two 5-gallon buckets (or a bucket inside a slightly larger tub), one
+upside-down and partly submerged in the other's water: this is a miniature
+**gasometer** — a water-sealed floating bell, the same device city gas works
+used for over a century to store gas at a steady pressure, and (more to the
+point for this project) **the same working principle as the Hydraulis, the
+ancient water organ described in Hero of Alexandria's *Pneumatics***: a
+hand pump forces air under an inverted vessel standing in water; the
+displaced water rises around it and its weight presses steadily on the
+trapped air, which is what actually feeds the pipes a smooth supply between
+pump strokes — not the pump directly. A modern hobbyist blog documents
+building almost exactly this to pressure-test a toy pipe organ: a bucket
+pushed down into a tub of water to trap air, a valve and hose straight to
+the organ, and "the little pipe organ made a lovely whistling noise" on the
+first try — good independent confirmation this works at our exact scale and
+pressure, not just at gasometer-industrial scale.
+
+**Why this is worth building instead of just using the aquarium-pump tier**:
+- **Pressure is set purely by weight ÷ area**, exactly the same formula
+  already used for a weighted reservoir top in
+  `docs/research/03-wind-system-bellows-reservoir.md` (`W ≈ 5.2 × A × P`) —
+  add or remove weight on the floating bucket (rocks, water bottles) to dial
+  in an exact target pressure, with no valve or pump speed to fuss over.
+- **It genuinely cannot overshoot pressure** the way a pump-fed surge tank
+  can if a restrictor is misjudged — the floating bucket simply can't push
+  harder than its own weight allows, which matters when pressure-testing a
+  cardboard-tier pressure box that has much less margin before it leaks or
+  deforms than a plywood one.
+- **It needs no pump at all for a single short test** — push the bucket down
+  by hand to trap and compress the air, open the valve, and you have a
+  steady-pressure air supply for as long as the bucket takes to fully rise
+  back up. For longer or repeated testing without re-pushing by hand, a
+  forum discussion of the same "water bellows" principle for a blacksmith's
+  forge describes running two such buckets in tandem (one sinking while the
+  other rises, linked by a lever or pulley) for continuous supply — worth
+  doing only if a single stage's test genuinely needs sustained duration,
+  not for a quick leak check.
+- **A completely hands-free, continuously self-refilling version exists**
+  too, again documented by the same hobbyist pipe-organ test: a length of
+  tubing with small holes, run through a stream of falling water (a
+  **trompe** — entraining air into falling water via Bernoulli's principle,
+  the same idea that powers old hydraulic air compressors), feeding air
+  automatically into the submerged bucket without any hand pump at all. This
+  is a fun, genuinely free-standing-fountain-powered option, not something
+  to build before the simpler push-the-bucket-by-hand version proves the
+  rest of the rig works — treat it as an optional upgrade, not the default.
+
+**How fast it "drains" (discharges) and why that matters**: the rate air
+escapes from the bucket as you draw it down depends on the outlet hose's
+bore relative to how fast the pipe(s) under test consume air — too narrow a
+hose and the trapped air empties slower than the pipes want it (the pipe
+sounds starved even though the bucket has plenty of air left); too wide and
+a short test uses up the trapped air faster than expected. Size the test
+rig's hose at least as generously as the bore table in
+`03-materials-matrix.md`'s air-tightness notes for whatever pipe you're
+testing, not smaller "to be safe."
+
 ## Required: a water-column pressure gauge (build this regardless of tier)
 
 A clear length of tubing (fish-tank airline is fine) taped vertically to a
@@ -55,6 +113,6 @@ tier.
 |---|---|
 | Pipe tuning | Trash tier is sufficient; connect via the tuning jig |
 | Feeder (bellows) isolation | Either tier, blocked outlet, hand-work the bellows itself — the rig isn't even needed here, the bellows is its own pressure source for this one test |
-| Reservoir hold-time | Hardware tier, feeding into the reservoir's inlet with the real feeders disconnected |
-| Pressure box leak test | Hardware tier, all pipe-feed holes taped shut |
-| Multi-note chord sag test | Hardware tier only — the trash tier isn't steady enough to trust a sag reading |
+| Reservoir hold-time | Hardware or bucket-gasometer tier, feeding into the reservoir's inlet with the real feeders disconnected |
+| Pressure box leak test | Hardware or bucket-gasometer tier, all pipe-feed holes taped shut |
+| Multi-note chord sag test | Bucket-gasometer tier preferred (steadiest, won't overshoot), hardware tier acceptable — the trash tier isn't steady enough to trust a sag reading |

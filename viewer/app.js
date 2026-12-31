@@ -14,26 +14,30 @@ import { setConfig as setGeneratorConfig } from "./generator.js";
 const statusEl = document.getElementById("status");
 const selectEl = document.getElementById("config-select");
 const pipesToggle = document.getElementById("stage-pipes");
+const paneEl = document.getElementById("viewer-pane");
 
 const MM_TO_M = 1 / 1000;
 
 // ---- renderer / scene / camera ----
+// Sized to #viewer-pane (a fixed-height box above the generator panel),
+// not the whole window, so the 3D view and the live-generator panel below
+// it don't fight over document height.
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1b1d22);
 
 const camera = new THREE.PerspectiveCamera(
   45,
-  window.innerWidth / window.innerHeight,
+  paneEl.clientWidth / paneEl.clientHeight,
   0.01,
   50
 );
 camera.position.set(0.6, 0.6, 1.2);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setSize(paneEl.clientWidth, paneEl.clientHeight);
 renderer.setPixelRatio(window.devicePixelRatio);
-document.body.appendChild(renderer.domElement);
+paneEl.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -48,9 +52,9 @@ const grid = new THREE.GridHelper(2, 20, 0x444444, 0x2a2a2e);
 scene.add(grid);
 
 window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.aspect = paneEl.clientWidth / paneEl.clientHeight;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(paneEl.clientWidth, paneEl.clientHeight);
 });
 
 // ---- pipe group ----

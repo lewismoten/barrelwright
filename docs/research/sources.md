@@ -118,6 +118,27 @@ repo, going forward:
    educational pages, out-of-copyright historical texts, forum build logs
    posted as personal documentation) only.
 
+## Water-sealed bucket test rig ("gasometer" / Hydraulis principle) (2026-12-31)
+- Project Gutenberg, *The Pneumatics of Hero of Alexandria* (translated from
+  the original Greek), section 76, "An Altar Organ blown by manual Labour" —
+  the ancient primary-source description of the Hydraulis's water-sealed
+  wind-steadying vessel.
+- Craftsman Pipe Organs, "How the Hydraulis Steadied Wind" — modern
+  explanation/synthesis of the Hydraulis's water-seal wind system and its
+  parallel to a weighted bellows reservoir.
+- Hackaday, "Building A Gasometer To Store Wood Gas And Other Bio-Fuels";
+  mechanisms.wiki, "Gasometer: how it works in 3D" — general gasometer
+  (water-sealed floating bell) construction and pressure-by-weight principle.
+- goldenpolliwog.neocities.org, "fause trompe on the pump" — a hobbyist blog
+  documenting a bucket pushed into a water tub to pressure-test a toy pipe
+  organ, plus a Bernoulli-entrainment "trompe" idea for self-refilling air
+  supply from falling water; direct confirmation this works at our exact
+  scale, independent of the historical/industrial sources above.
+- I Forge Iron forum, "water bellows" thread — practical construction notes
+  for a two-bucket tandem water-bellows system (valve/hose bore sizing,
+  continuous-supply tradeoffs), applied here to the test-pressure rig rather
+  than a blacksmith's forge.
+
 ## Bent/mitered pipes (2026-12-31)
 - John W. Coltman, "Compensating for miter bends in cylindrical tubing,"
   *J. Acoust. Soc. Am.* 121(5), 2007 (letter) and the longer CCRMA-hosted

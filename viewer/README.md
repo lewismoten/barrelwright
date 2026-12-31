@@ -36,6 +36,17 @@ Then open `http://localhost:8077/viewer/`.
   train) — those stages have no cut-file generator yet
   (`tools/pipe_scale` only emits pipes so far), so the viewer deliberately
   shows nothing for them rather than faking placeholder geometry.
+- A **live in-browser single-pipe SVG generator** (the "Live pipe SVG
+  generator" panel below the 3D view): pick a note, a body material, and a
+  separate lip/languid-edge material, and get an instantly-regenerated
+  cuttable SVG with a download button — no server round-trip. This ports
+  the physics/panel-layout logic to JS (`viewer/pipe_scale.js`,
+  `viewer/svg_export.js`) rather than reimplementing it; see
+  `docs/design/05-program-readers-and-roll-options.md`'s "Live in-browser
+  single-pipe SVG generator" section for the full reasoning (especially
+  the lip-material cut-up adjustment, which is a labeled rough assumption,
+  not a sourced constant). The Python CLI (`tools/pipe_scale/cli.py`) is
+  unaffected and remains the batch/offline path for a whole rank at once.
 
 ## Regenerating the manifest
 

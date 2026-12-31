@@ -72,6 +72,30 @@ Updated as work actually lands — not a roadmap, a status.
       case/panels, crank/drive train) — no fake geometry for stages with
       no generator yet. Only a single-pipe click preview so far, not a
       full tune/roll player (that's still open, see below).
+- [x] Live in-browser single-pipe SVG generator (`viewer/pipe_scale.js`,
+      `viewer/svg_export.js`, `viewer/generator.js`, wired into
+      `viewer/index.html`) — ported `tools/pipe_scale`'s physics and panel
+      layout to plain JS (no build step), added a note/body-material/
+      lip-material control panel that regenerates the SVG live with a
+      Blob-based download button, no server round-trip. Body material
+      (trash/hardware/makerspace) changes kerf + a documented joint
+      allowance (box-joint finger width = material thickness is a standard
+      rule of thumb, not project-specific); lip material (separate from
+      body — the languid/upper-lip edge) applies a clearly-labeled rough
+      cut-up adjustment (+0%/+7%/+15%), explicitly flagged as an engineering
+      assumption, not a sourced constant, still subject to real voicing via
+      the tuning jig. **Verified this session in a real browser**: note/
+      body/lip changes recompute the summary and SVG live, and JS-computed
+      values cross-checked against the Python physics for the same note
+      (C4/MIDI 60 stopped: width 56.86mm, cut-up 14.22mm at factor 1x
+      matching the Python cutlist's 14.21mm to within Python-vs-JS
+      rounding; panel width correctly grew to 60.01mm under the
+      makerspace/kerf+tab settings and 59.86mm under trash-tier settings);
+      download button's anchor-click path confirmed firing. Documented in
+      `docs/design/05-program-readers-and-roll-options.md`'s "Live
+      in-browser single-pipe SVG generator" section and `viewer/README.md`.
+      The Python CLI (`tools/pipe_scale/cli.py`) is unchanged and remains
+      the batch/offline path for a full rank at once.
 
 - [x] Design doc: bent/mitered pipes (30°/45°/60°/90°) for a compact case —
       acoustic-shortening physics (adapted from a published acoustics
@@ -82,6 +106,14 @@ Updated as work actually lands — not a roadmap, a status.
       any bend, plus a demountable (not glued) miter joint so a bent pipe
       still comes apart into straight, individually-removable segments
       (`docs/design/07-bent-pipes-compact-footprint.md`).
+- [x] Jig addition: water-sealed bucket "gasometer" tier for
+      `jigs/test-pressure-rig.md`, the same principle as the ancient
+      Hydraulis water organ (Hero of Alexandria) — pressure set purely by
+      weight ÷ area (same formula as the weighted-reservoir math), can't
+      overshoot pressure, needs no pump for a single test, with a
+      documented two-bucket-tandem option for sustained supply and an
+      optional Bernoulli "trompe" self-refilling variant. Cross-linked from
+      `docs/research/04-self-playing-organs-and-related-mechanisms.md`.
 
 ## Active
 

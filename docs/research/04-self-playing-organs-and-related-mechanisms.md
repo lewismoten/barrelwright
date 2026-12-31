@@ -40,6 +40,17 @@ base kit, so the fool-proof core doesn't inherit their part count and timing-
 alignment fuss. Tracked in `docs/design/02-build-stages.md` under "future
 stages," not in the default config.
 
+## The Hydraulis: an ancient precedent for our test-pressure rig
+
+Hero of Alexandria's *Pneumatics* describes the Hydraulis, an ancient water
+organ: a hand pump forces air under an inverted vessel standing in water,
+and the displaced water's weight presses steadily on the trapped air,
+smoothing the pump's pulses into steady wind for the pipes — the exact
+wind-smoothing role our reservoir plays, just using water pressure instead
+of a weighted lid. This genuinely ancient, well-documented technique is the
+real-world basis for the bucket-gasometer constant-pressure test rig in
+`jigs/test-pressure-rig.md`, not a novel trick invented for this project.
+
 ## Cuckoo clocks: proof bellows scale down cleanly
 
 A cuckoo clock's bellows are a useful small-scale validation case because

@@ -161,6 +161,56 @@ preview sounds right. This turns "guess and cut" into "listen, then cut,"
 directly answering the brief's own ask to "create your own and listen before
 creating the plans."
 
+## Live in-browser single-pipe SVG generator (built, `viewer/generator.js`)
+
+A second, narrower "preview before you cut" surface, built this session
+alongside the viewer: a panel in `viewer/index.html` that regenerates one
+pipe's cuttable SVG instantly in the browser as you change inputs, no
+server round-trip. This complements the tune/roll preview player above (not
+yet built) rather than replacing it — this tool previews *one pipe's cut
+geometry*, not a played sequence.
+
+- **Physics and panel layout are ported to JS**, not reimplemented from
+  scratch: `viewer/pipe_scale.js` mirrors `tools/pipe_scale/scale.py`'s
+  formulas exactly (frequency, width scale, open/stopped sounding length),
+  and `viewer/svg_export.js` mirrors `tools/pipe_scale/svg_export.py`'s
+  panel layout. The Python CLI remains the batch/offline path for
+  generating a whole rank of pipes at once; the browser tool is the
+  interactive single-pipe/experimentation path — keep both in sync if the
+  physics ever changes.
+- **Inputs**: which note (dropdown over the loaded config's note list, or a
+  free MIDI-number override), **body material** (trash/hardware/makerspace
+  tier, affecting panel thickness/kerf/joint allowance), and a **separate
+  lip/languid-edge material** selector (the edge where the air jet splits
+  to form the edge tone — distinct from body material, see
+  `docs/design/03-materials-matrix.md`'s pipe-cap/stopper and pipe-body
+  rows).
+- **Body material → kerf + joint allowance**: trash tier (hand-cut
+  cardboard) has no kerf to compensate but still needs a glued overlap tab;
+  hardware tier adds a rough hand/table-saw kerf allowance; makerspace tier
+  uses the config's `fabrication.laser_kerf_mm` plus a finger/box-joint tab
+  sized to material thickness (a standard box-joint rule of thumb — finger
+  width ≈ material thickness — not anything specific to this project).
+- **Lip material → cut-up adjustment**: a hardwood/crisp edge is treated as
+  the baseline (factor 1.0, uses the stock `cutup_fraction`-derived value
+  from `docs/research/02-pipe-acoustics-and-scaling.md` as-is); cork-faced
+  and folded-cardboard lips get a small documented bump (+7%/+15%) on the
+  reasoning that a softer/thicker edge needs more clearance for the air jet
+  to attach reliably before the edge disrupts it. **This factor is a
+  labeled engineering assumption, not a sourced constant** — no study was
+  found quantifying it precisely, so it's a clearly-flagged rough
+  adjustment in the physically sensible direction, not false precision.
+  Real pipes still need the tuning jig's cut-and-check voicing loop
+  (`jigs/tuning-jig.md`, `docs/design/04-tuning-and-verification.md`) to
+  correct for whatever material actually ends up in hand.
+- **Download**: a Blob + `URL.createObjectURL` download button, no server
+  round-trip.
+- Verified this session in a real browser: changing note/body/lip updates
+  the summary line and the rendered SVG panel dimensions live, computed
+  values cross-checked against the Python CLI's own output for the same
+  note (C4/MIDI 60, stopped, matched to within Python-vs-JS rounding), and
+  the download control fires correctly.
+
 ## Hole-cutting tooling
 
 Two real tiers, matched to the materials-matrix pattern used everywhere else:
