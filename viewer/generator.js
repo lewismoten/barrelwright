@@ -10,13 +10,18 @@
 // path for generating a whole rank of pipes at once.
 
 import { computePipe } from "./pipe_scale.js";
-import { pipePanelsSvg, BODY_MATERIALS, LIP_MATERIALS } from "./svg_export.js";
+import { pipePanelsSvg, BODY_MATERIALS, LIP_MATERIALS, windwayShimSvg, hoseCollarSvg } from "./svg_export.js";
 import { setCurrentTarget } from "./target_pipe.js";
 
 const noteSelect = document.getElementById("gen-note-select");
 const freeMidiInput = document.getElementById("gen-free-midi");
 const bodySelect = document.getElementById("gen-body-material");
 const lipSelect = document.getElementById("gen-lip-material");
+const jointSelect = document.getElementById("gen-joint-style");
+const engraveFootNote = document.getElementById("gen-engrave-foot-note");
+const engraveFlourish = document.getElementById("gen-engrave-flourish");
+const engraveBackId = document.getElementById("gen-engrave-back-id");
+const engraveJointMarks = document.getElementById("gen-engrave-joint-marks");
 const summaryEl = document.getElementById("gen-summary");
 const previewEl = document.getElementById("gen-preview");
 const downloadBtn = document.getElementById("gen-download");
@@ -86,7 +91,18 @@ function regenerate() {
   const pipe = computePipe(note, notes, cfg, adjustedCutup);
 
   const bodyKey = bodySelect.value || "trash";
-  const svg = pipePanelsSvg(pipe, bodyKey, lipKey);
+  const isMakerspace = bodyKey === "makerspace";
+  jointSelect.disabled = !isMakerspace;
+  if (!isMakerspace) jointSelect.value = "straight";
+
+  const engrave = {
+    footNote: engraveFootNote.checked,
+    frontFlourish: engraveFlourish.checked,
+    backId: engraveBackId.checked,
+    jointMarks: engraveJointMarks.checked,
+  };
+  const joints = { style: jointSelect.value || "straight" };
+  const svg = pipePanelsSvg(pipe, bodyKey, lipKey, engrave, joints);
 
   currentSvg = svg;
   currentFilename = `${String(pipe.midi_note).padStart(3, "0")}_${pipe.note_name}_${bodyKey}_${lipKey}.svg`;
@@ -98,7 +114,9 @@ function regenerate() {
   summaryEl.textContent =
     `${pipe.note_name} (MIDI ${pipe.midi_note}, ${pipe.frequency_hz} Hz, ${pipe.cap_or_open}) — ` +
     `width ${pipe.width_mm}mm, cut-up ${pipe.cutup_mm}mm (lip factor x${lip.factor}), ` +
-    `total length ${pipe.total_length_mm}mm, feed bore ${pipe.foot_bore_mm}mm.`;
+    `total length ${pipe.total_length_mm}mm, feed bore ${pipe.foot_bore_mm}mm, ` +
+    `windway gap ${pipe.windway_gap_mm}mm. Separate parts (windway shim, hose collar) ` +
+    `are generated alongside the main panel SVG when you download.`;
 
   setCurrentTarget({
     frequency_hz: pipe.frequency_hz,
@@ -107,13 +125,21 @@ function regenerate() {
     source: "generator panel",
   });
 
+  currentPipeForParts = pipe;
   downloadBtn.disabled = false;
 }
+
+let currentPipeForParts = null;
 
 noteSelect.addEventListener("change", regenerate);
 freeMidiInput.addEventListener("input", regenerate);
 bodySelect.addEventListener("change", regenerate);
 lipSelect.addEventListener("change", regenerate);
+jointSelect.addEventListener("change", regenerate);
+engraveFootNote.addEventListener("change", regenerate);
+engraveFlourish.addEventListener("change", regenerate);
+engraveBackId.addEventListener("change", regenerate);
+engraveJointMarks.addEventListener("change", regenerate);
 
 downloadBtn.addEventListener("click", () => {
   const blob = new Blob([currentSvg], { type: "image/svg+xml" });
@@ -125,4 +151,26 @@ downloadBtn.addEventListener("click", () => {
   a.click();
   a.remove();
   URL.revokeObjectURL(url);
+
+  if (currentPipeForParts) {
+    const shimBlob = new Blob([windwayShimSvg(currentPipeForParts)], { type: "image/svg+xml" });
+    const shimUrl = URL.createObjectURL(shimBlob);
+    const shimA = document.createElement("a");
+    shimA.href = shimUrl;
+    shimA.download = currentFilename.replace(".svg", "_windway_shim.svg");
+    document.body.appendChild(shimA);
+    shimA.click();
+    shimA.remove();
+    URL.revokeObjectURL(shimUrl);
+
+    const collarBlob = new Blob([hoseCollarSvg(currentPipeForParts)], { type: "image/svg+xml" });
+    const collarUrl = URL.createObjectURL(collarBlob);
+    const collarA = document.createElement("a");
+    collarA.href = collarUrl;
+    collarA.download = currentFilename.replace(".svg", "_hose_collar.svg");
+    document.body.appendChild(collarA);
+    collarA.click();
+    collarA.remove();
+    URL.revokeObjectURL(collarUrl);
+  }
 });

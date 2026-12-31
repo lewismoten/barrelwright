@@ -97,7 +97,21 @@
       docs/design/03-materials-matrix.md)</em>
       <select id="gen-lip-material"></select>
     </label>
-    <button id="gen-download" disabled>Download SVG</button>
+    <label>Joint style <em>(finger/box joint only applies at the makerspace
+      body-material tier — see docs/design/08-engraving-joints-and-voicing-
+      registration.md)</em>
+      <select id="gen-joint-style">
+        <option value="straight" selected>Straight (butt) cut</option>
+        <option value="finger">Finger / box joint (makerspace only)</option>
+      </select>
+    </label>
+    <button id="gen-download" disabled>Download SVG (+ shim + collar)</button>
+  </div>
+  <div class="gen-controls">
+    <label><input type="checkbox" id="gen-engrave-foot-note" checked> Foot: note+octave (Helmholtz dot notation)</label>
+    <label><input type="checkbox" id="gen-engrave-flourish"> Front: decorative flourish (optional, cosmetic)</label>
+    <label><input type="checkbox" id="gen-engrave-back-id" checked> Back: full ID (note/MIDI/frequency/open-or-stopped)</label>
+    <label><input type="checkbox" id="gen-engrave-joint-marks" checked> Inside edges: joint index marks (A/B/C/D)</label>
   </div>
   <div id="gen-summary"></div>
   <div id="gen-preview"></div>

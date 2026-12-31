@@ -53,6 +53,13 @@ export function footBoreForWidth(widthMm) {
   return clamp(bore, 3.0, 14.0);
 }
 
+export function windwayGapForPipe(widthMm, cutupMm) {
+  // Windway gap scaled from the pipe's own cut-up — see scale.py's
+  // windway_gap_for_pipe docstring (docs/design/08-...md item 2).
+  const gap = cutupMm * 0.10;
+  return clamp(gap, 0.3, 3.0);
+}
+
 /**
  * Compute one pipe's geometry. `cutupOverrideMm`, if given, replaces the
  * stock cutup_fraction-derived cut-up (used by generator.js's lip-material
@@ -100,6 +107,8 @@ export function computePipe(note, notes, cfg, cutupOverrideMm) {
     total_length_mm: round(totalLength, 2),
     foot_bore_mm: round(footBoreForWidth(width), 2),
     cap_or_open: stopped ? "stopped" : "open",
+    languid_thickness_mm: cfg.languid_thickness_mm ?? 1.5,
+    windway_gap_mm: round(windwayGapForPipe(width, cutup), 2),
   };
 }
 

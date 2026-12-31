@@ -139,6 +139,65 @@ Updated as work actually lands — not a roadmap, a status.
       optional Bernoulli "trompe" self-refilling variant. Cross-linked from
       `docs/research/04-self-playing-organs-and-related-mechanisms.md`.
 
+- [x] `docs/design/08-engraving-joints-and-voicing-registration.md`
+      implemented in both generators (`tools/pipe_scale/svg_export.py` +
+      `cli.py`, `viewer/svg_export.js` + `viewer/generator.js` +
+      `viewer/pipe_scale.js`):
+      - **"Solid boxes" bug investigated, not reproduced**: checked
+        `svg_export.py`'s `_rect` and `svg_export.js`'s `rect()` — both
+        already emit `fill="none"` with a red stroke for every panel, and
+        re-checked the already-committed `generated/pipes/*/svg/*.svg`
+        output plus a live browser render of `viewer/index.html`'s
+        generator panel (screenshot inspected directly): panels render as
+        outline-only rectangles, no filled boxes anywhere. No code change
+        was needed for the fix itself; added
+        `test_svg_panels_are_outline_only_no_fill` as a regression guard so
+        this can't silently break later.
+      - **Four engrave layers**, each toggleable (`EngraveOptions` in
+        Python, plain object + four checkboxes in the viewer UI), default
+        on/on/on/off exactly as specced: Helmholtz dot-notation note+octave
+        on the foot panel (combining-diacritic dots above/below the letter,
+        reference octave 4), optional decorative front flourish (off by
+        default), full ID (note/MIDI/frequency/open-or-stopped) on the
+        back, and inside-edge index letters (A/B/C/D) at all four
+        panel-to-panel joints.
+      - **Joint style**: straight (butt) cut, the default, or finger/box
+        joint (`JointOptions`/polyline tab geometry) — odd finger count per
+        edge (`finger_count_for_edge`), kerf/2 tab-grow + slot-shrink
+        compensation per shoulder. Finger joints only actually apply at the
+        makerspace material tier; `cli.py` falls back to straight and
+        prints a note if requested without a makerspace part, and the
+        viewer disables/resets the joint-style control for non-makerspace
+        body material.
+      - **Voicing registration**: a languid-register rabbet drawn on the
+        foot panel sized to a configurable `languid_thickness_mm`
+        (`ScaleConfig`/`cfg.languid_thickness_mm`, default 1.5mm); a new
+        `PipeSpec.windway_gap_mm` computed from the pipe's own cut-up
+        (`windway_gap_for_pipe`/`windwayGapForPipe`) backing a standalone
+        windway-gap-shim SVG part (`windway_shim_svg`/`windwayShimSvg`);
+        and a hose-collar SVG sized to the pipe's own `foot_bore_mm`
+        (`hose_collar_svg`/`hoseCollarSvg`) — **explicitly labeled a flat
+        profile/footprint only, in the generated SVG's own text and in
+        this note**, since real 3D nozzle geometry (the angled barb into
+        the foot chamber) needs an STL exporter, which does not exist in
+        this repo yet (see "STL export" below, still not started). The
+        viewer's download button now also downloads the matching
+        windway-shim and hose-collar SVGs alongside the main panel file;
+        the CLI writes them to a new `parts/` subdirectory.
+      - **Verified**: `python3 tools/pipe_scale/tests/test_scale.py` —
+        16/16 passing (8 new tests covering outline-only rects, Helmholtz
+        labels, engrave-option defaults/toggles, finger-joint count/kerf
+        compensation, windway-gap clamping, and the two new part SVGs).
+        Regenerated both the cardboard and laser-plywood example configs
+        with `cli.py` (straight and finger joint styles respectively) and
+        spot-checked the SVG markup by hand (rects/polylines/text as
+        expected, joint letters placed, rabbet box present). Loaded
+        `viewer/index.html` in a real browser, switched body material to
+        makerspace + joint style to finger, and visually confirmed (via
+        screenshot) finger-jointed outlines, the green languid rabbet, the
+        Helmholtz-dot foot label, and the green back-panel ID text — all
+        outline/line-only, no solid fills.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -146,23 +205,6 @@ Updated as work actually lands — not a roadmap, a status.
 
 ## Not started
 
-- [ ] Fix: the SVG generator (Python and browser JS) currently emits
-      filled/solid rectangles instead of outline-only cut paths with
-      separate-colored engrave layers — a real defect flagged directly, not
-      a new feature. See `docs/design/08-engraving-joints-and-voicing-
-      registration.md`.
-- [ ] Engraving layers (note+octave dot notation on the foot, optional front
-      flourish, full ID on the back, inside-edge assembly index marks) —
-      design written up in `docs/design/08-engraving-joints-and-voicing-
-      registration.md`, not yet built.
-- [ ] Finger-joint ("castle wall" tab) panel geometry as a selectable
-      alternative to straight-cut panels, makerspace tier only — design
-      written up in the same doc, not yet built.
-- [ ] Languid-register rabbet, dedicated windway-gap shim part, and hose-
-      collar/angled-nozzle foot geometry — the concrete fixes for "how do I
-      get the lip to speak reliably and align the air feed," per the same
-      doc. Not yet built; the nozzle angle specifically is flagged as an
-      engineering guess to verify on the tuning jig, not a sourced number.
 - [ ] Roll material/spool/box design: plastic roll stock (mylar/PETG, not
       paper) as the standard rather than premium material, parametric spool
       (end discs + core, sized to a minimum bend radius check) and roll-box
