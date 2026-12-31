@@ -62,6 +62,10 @@ describe for the real organ).
 Removable, with a clear inspection window. Window seal uses contact cement
 (not silicone — see research notes item 3 in the John Smith lessons file),
 window itself from any clear thrift/trash material (`03-materials-matrix.md`).
+A fully clear (acrylic/glass) pressure box, not just a windowed lid, is a
+supported build option in its own right — see
+`docs/design/05-program-readers-and-roll-options.md`'s "clear pressure box"
+section.
 **Test**: lid on, repeat the pressure-box leak test; confirm the lid gasket
 is mechanically retained (screwed/friction-channel), not glued, so it can be
 replaced later without adhesive residue.
@@ -144,7 +148,9 @@ cranking can change the reservoir's working point.
 Swaps the barrel/roll program reader for a microcontroller + solenoid valve
 manifold reading a MIDI file, per the "swappable program reader" design in
 `docs/research/04-self-playing-organs-and-related-mechanisms.md`. Does not
-touch the wind system, pipes, or case.
+touch the wind system, pipes, or case. Hardware options (Arduino/Pico +
+shift registers, optional Raspberry Pi Zero for SD card/Bluetooth) are
+detailed in `docs/design/05-program-readers-and-roll-options.md`.
 **Test**: with pipes disconnected, confirm each solenoid fires on its correct
 note and timing against a known test MIDI file before connecting pipes.
 

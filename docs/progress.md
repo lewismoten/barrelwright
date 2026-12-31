@@ -31,6 +31,16 @@ Updated as work actually lands — not a roadmap, a status.
       `generated/pipes/`** and spot-checked by hand (A3 stopped pipe's SVG
       geometry, cut-up line position, and feed-bore box all correct).
 
+- [x] Design doc: program-reader/roll options — paper-roll length limits and
+      sourcing, accordion-fold-booklet alternative, tracker-bar feed-through
+      sealing (why it doesn't need to be airtight), MIDI controller hardware
+      tiers (Arduino/Pico + shift registers, optional Pi Zero for SD/
+      Bluetooth), clear acrylic pressure box as a supported build option,
+      test-roll/booklet requirement, public-domain-only accompaniment
+      sourcing policy, preview-before-cut requirement, and manual-vs-
+      automated hole-punch tooling tiers (`docs/design/05-program-readers-
+      and-roll-options.md`).
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -38,7 +48,11 @@ Updated as work actually lands — not a roadmap, a status.
 
 ## Not started
 
-- [ ] Three.js viewer (`viewer/`) — not yet scaffolded.
+- [ ] Three.js viewer (`viewer/`) — not yet scaffolded. Needs to include an
+      in-browser MIDI/roll **preview player** (synthesize from each pipe's
+      actual computed frequency) so a tune can be heard before any physical
+      file is generated — see `docs/design/05-program-readers-and-roll-
+      options.md`.
 - [ ] STL export for 3D-printed pipe/stopper parts (SVG only so far).
 - [ ] `tools/` script for reservoir/bellows sizing (currently a manual
       calculation described in `docs/research/03-wind-system-bellows-
@@ -47,11 +61,26 @@ Updated as work actually lands — not a roadmap, a status.
       table — described in `docs/design/02-build-stages.md`, not yet built).
 - [ ] Crankshaft clearance-check script.
 - [ ] Roll/barrel/MIDI program generator (the "swappable program reader"
-      design is written up; no generator exists yet).
+      design is written up; no generator exists yet) — including the
+      standardized test-roll/booklet generator and the manual hole-punch
+      template, both specced in `docs/design/05-program-readers-and-roll-
+      options.md` but not yet built.
+- [ ] A curated set of public-domain example tunes with source+license
+      recorded per file (policy written, no files added yet — see
+      `docs/design/05-program-readers-and-roll-options.md`).
 - [ ] Name confirmation with Lewis ("Barrelwright" is a working codename,
       collision-checked but not signed off).
 - [ ] A physical prototype of even one pipe, to validate the voicing margin
       and cut-up formula against a real build, not just the physics.
+
+## Deferred future sub-projects (not required for a working base kit)
+
+- [ ] Semi-automated hole-punch add-on device (stepper feed + solenoid
+      punch) for full-length rolls/booklets — effectively a small CNC
+      machine in its own right; see `docs/design/05-program-readers-and-
+      roll-options.md`.
+- [ ] Percussion, conductor figure, stop-pull rank selector — see
+      `docs/design/00-overview-and-goals.md`'s non-goals section.
 
 ## Known open questions worth flagging before going further
 

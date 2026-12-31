@@ -118,6 +118,21 @@ repo, going forward:
    educational pages, out-of-copyright historical texts, forum build logs
    posted as personal documentation) only.
 
+## Program readers, MIDI hardware, and roll/paper sourcing (2026-12-31)
+- Brother/Graphtec/Siser/Vinyl Express roll-feed vinyl cutter manuals — per-load
+  maximum feed length (~1–1.8m) and page-length/pre-feed settings, basis for
+  the "splice or reload past ~1-2m" finding.
+- W.B. White, *Piano Playing Mechanisms* (1925), pianola.ca "Tracking Device:
+  Theory and Design," and player-care.com's player-piano rebuilding guide —
+  tracker-bar/pouch-valve design, confirming the seal that matters is at the
+  valve, not the paper-to-bar fit.
+- Raspberry Pi Forums ("How can i control 100 solenoids from a single
+  Raspberry Pi," "512 simultaneous output"), playerpianos.co.uk blog,
+  benpatterson.org "Piano" project log, itechguides.com's writeup of
+  GotGaMeR's Arduino solenoid piano rig — DIY solenoid-driver hardware
+  patterns (shift registers + transistor/driver ICs; Pi for storage/UI,
+  microcontroller for timing).
+
 ## Naming check (2026-12-31)
 Collision searches run before naming this repo: "Windwright" (taken, coding-
 education game, different field but same word-shape), "Grindwright" (taken,

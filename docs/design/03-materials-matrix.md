@@ -51,12 +51,13 @@ free/cheap," not weaker substitutes:
 | Connecting rods | Chopsticks, paint-stir sticks | Dowels + screw eyes | 3D-printed rods with printed ball/socket ends |
 | Hose connections | Drinking straws (treble), fish-tank airline tubing (mid/bass), friction-fit into a drilled/laser-cut hole | Vinyl aquarium tubing + hose clamps | 3D-printed barbed fittings sized exactly to each pipe's computed bore |
 | Clutch mechanism | A notched cardboard disc + a spring-loaded cotter pin (push-pull engage/disengage) | Hardware-store detent ball/spring plunger | 3D-printed cam/detent assembly |
-| Pressure box | Laminated corrugated board, taped seams | 1/2" plywood box, wood glue | Laser-cut finger-jointed plywood box |
+| Pressure box | Laminated corrugated board, taped seams | 1/2" plywood box, wood glue | Laser-cut finger-jointed plywood box, **or** a fully clear acrylic/thrift-glass box (see `05-program-readers-and-roll-options.md`) |
 | Pressure box lid/window | Cardboard lid + plastic food-lid window, contact cement seal | Plywood lid + acrylic offcut window | Laser-cut lid with a cut acrylic window pocket |
+| Program reader (roll/booklet) | Register/adding-machine tape roll or taped-together printer paper, hand-cut holes | Fan-folded cardstock booklet, home-printer-cut holes | Vinyl-cut roll (length-limited per load, see `05-...md`) or laser-cut fan-fold booklet |
+| MIDI controller (optional) | N/A — this stage needs real electronics regardless of material tier | Arduino/Pico + shift registers + transistor drivers (see `05-...md`) | 3D-printed valve-manifold housing, laser-cut mounting plate; optional Pi Zero for SD card/Bluetooth |
 | Base/case panels | Corrugated board panels, glued ribs for stiffness | 1/2" plywood | Laser-cut plywood with finger joints |
 | Straps (chest-worn) | Old belt(s) from a thrift store, or seatbelt webbing offcut | Hardware-store nylon webbing + buckles | (no upgrade needed — webbing is webbing; a 3D-printed or laser-cut buckle/hardware clip is the only makerspace-tier addition) |
 | Motor mount (optional) | Hose clamps + a wood block, for a reclaimed small gear-motor | Hardware-store motor mount bracket | 3D-printed mount matched to a specific motor's bolt pattern |
-| MIDI controller (optional) | N/A — this stage needs real electronics regardless of material tier | A microcontroller dev board + solenoid valves (off-the-shelf) | 3D-printed valve-manifold housing, laser-cut mounting plate |
 
 ## Air-tightness and bore-size notes that apply across every tier
 
