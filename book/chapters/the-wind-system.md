@@ -63,7 +63,7 @@ problem in the other.
   an over-enthusiastic cranker from blowing a seam or overblowing every
   pipe sharp.
 
-![A hinged bellows feeding a weighted reservoir with a relief valve](../images/fig-bellows-reservoir.png)
+![A hinged bellows feeding a weighted reservoir with a relief valve](../images/fig-bellows-reservoir.svg)
 
 ## The sizing problem, worked through the real generator
 

@@ -52,7 +52,7 @@ paid plan set.
   layout, not get squeezed in afterward. Commit to your program reader's
   footprint in configuration before cutting pressure-box panels.
 
-![A bellows feeding a weighted reservoir, valve and all](../images/fig-bellows-reservoir.png)
+![A bellows feeding a weighted reservoir, valve and all](../images/fig-bellows-reservoir.svg)
 
 ## Bellows and valve gasket material: a real trade-off, not a free choice
 

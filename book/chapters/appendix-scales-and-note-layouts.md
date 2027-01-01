@@ -2,7 +2,7 @@
 
 ## The standard Busker 20-note scale
 
-![A roll's hole pattern reflects the tracker's 20-note layout](../images/fig-roll-and-spool.png)
+![A roll's hole pattern reflects the tracker's 20-note layout](../images/fig-roll-and-spool.svg)
 
 The de-facto standard note layout for small hobbyist and busker crank
 organs since the mid-20th century, often associated with builders named

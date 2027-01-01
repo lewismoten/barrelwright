@@ -114,7 +114,7 @@ avoid. The trash-tier friction-only fallback (no screw) is seated by
 hand instead, and should be expected to drift sharp over time and
 re-checked more often than a screw-driven pipe.
 
-![A pipe in a simple jig, fed by a hand pump or bucket](../images/fig-tuning-jig.png)
+![A pipe in a simple jig, fed by a hand pump or bucket](../images/fig-tuning-jig.svg)
 
 ## The constant-pressure test rig
 

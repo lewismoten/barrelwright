@@ -42,7 +42,7 @@ is room to lift one straight out one-handed (the pipe rack's own test, see
 height is the tallest pipe's effective height plus 15mm of headroom for
 hose dressing above the pipe top.
 
-![Exploded view of the case: base, sides, front, back, pressure-box lid](../images/fig-case-exploded.png)
+![Exploded view of the case: base, sides, front, back, pressure-box lid](../images/fig-case-exploded.svg)
 
 ## A forward-looking hook for bent pipes
 

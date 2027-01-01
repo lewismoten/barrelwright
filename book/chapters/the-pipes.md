@@ -83,7 +83,7 @@ between two period authorities, not silently resolved one way, because
 neither historical number transfers cleanly to this project's own, even
 lower pressure target.
 
-![A pipe's windway and registered languid rabbet](../images/fig-windway-registration.png)
+![A pipe's windway and registered languid rabbet](../images/fig-windway-registration.svg)
 
 ## Putting it together: total cut length
 

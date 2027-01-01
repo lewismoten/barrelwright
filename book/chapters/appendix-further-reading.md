@@ -1,6 +1,6 @@
 # Appendix: Further Reading
 
-![The pipe anatomy this book's formulas describe throughout](../images/fig-pipe-anatomy.png)
+![The pipe anatomy this book's formulas describe throughout](../images/fig-pipe-anatomy.svg)
 
 Every source below is drawn directly from the project's own research
 citation trail (`docs/research/sources.md`), organized here by topic for

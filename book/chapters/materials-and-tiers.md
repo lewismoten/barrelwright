@@ -81,9 +81,9 @@ something else:
   plain straight butt joint instead, with index letters marking which
   edge goes where.
 
-![Straight butt joint vs. finger joint](../images/fig-finger-joint.png)
+![Straight butt joint vs. finger joint](../images/fig-finger-joint.svg)
 
-![A cardboard pipe body as one folded net](../images/fig-cardboard-net.png)
+![A cardboard pipe body as one folded net](../images/fig-cardboard-net.svg)
 
 - **Bellows gusset material** is the one part where the trade-off is
   least forgiving. Traditional leather is the best-documented and most

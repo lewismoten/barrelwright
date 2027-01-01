@@ -56,7 +56,7 @@ slightly recessed track and close-but-not-pinching clearance to the
 paper's actual thickness — the same requirement whether the program
 medium is a continuous roll or a folded booklet.
 
-![A roll wound on a spool, reading across a tracker bar](../images/fig-roll-and-spool.png)
+![A roll wound on a spool, reading across a tracker bar](../images/fig-roll-and-spool.svg)
 
 ## Roll geometry and the real generator
 

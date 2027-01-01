@@ -65,7 +65,7 @@ open and close the same air path to the same pipes. See
 *How a Barrel Organ Speaks* and *The Music* for how that swap actually
 works.
 
-![A roll wound on a spool reading across a tracker bar](../images/fig-roll-and-spool.png)
+![A roll wound on a spool reading across a tracker bar](../images/fig-roll-and-spool.svg)
 
 ## Church organs: the same pipe, at a larger scale
 

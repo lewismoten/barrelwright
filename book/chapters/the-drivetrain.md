@@ -41,7 +41,7 @@ barrel or roll.** No electronics, and it directly addresses the physics —
 an under-massed shaft with no reduction has no energy reservoir to draw
 from between crank strokes.
 
-![Hand crank, flywheel, and worm gear to the barrel drive](../images/fig-crank-flywheel.png)
+![Hand crank, flywheel, and worm gear to the barrel drive](../images/fig-crank-flywheel.svg)
 
 ## The sizing math, and why the honest numbers are heavier than expected
 

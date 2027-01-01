@@ -43,7 +43,7 @@ an open pipe of that pitch would require. See *The Pipes* for exactly
 where this project draws the line between stopped and open construction,
 and the real formulas behind pipe length, width, and mouth proportions.
 
-![Anatomy of a flue pipe, foot to cap](../images/fig-pipe-anatomy.png)
+![Anatomy of a flue pipe, foot to cap](../images/fig-pipe-anatomy.svg)
 
 ## Steady air, not just air
 
@@ -58,7 +58,7 @@ into continuous, even pressure, the same two-stage pattern every source
 on pipe-organ wind systems — hobby-scale and cathedral-scale alike —
 converges on independently.
 
-![A bellows feeding a weighted reservoir](../images/fig-bellows-reservoir.png)
+![A bellows feeding a weighted reservoir](../images/fig-bellows-reservoir.svg)
 
 ## A program, mechanically read
 
@@ -83,7 +83,7 @@ idea, reading a digital file instead of physical holes — can swap in
 without touching anything else in the instrument. See *The Music* for how
 all three actually work, and how a builder chooses between them.
 
-![A music roll's hole pattern passing a tracker bar](../images/fig-roll-and-spool.png)
+![A music roll's hole pattern passing a tracker bar](../images/fig-roll-and-spool.svg)
 
 ## One crank, three jobs at once
 

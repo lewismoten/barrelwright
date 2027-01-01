@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -50,6 +51,41 @@ def placeholder_block(alt_text: str, image_path: str) -> str:
     )
 
 
+_SVG_CACHE: dict[Path, Path | None] = {}
+
+
+def rasterize_svg(svg_path: Path) -> str | None:
+    """Convert an SVG figure to a PNG in book/build/images/ via
+    rsvg-convert, so pandoc+xelatex can embed it (pandoc's LaTeX PDF path
+    doesn't read SVG directly). Returns a path string relative to
+    book/build/ (where the combined Markdown lives), or None if no
+    converter is available -- callers fall back to the raw SVG path, which
+    still works fine for a Markdown/HTML read-through."""
+    cached = _SVG_CACHE.get(svg_path)
+    if cached is not None:
+        return str(cached) if cached else None
+    images_dir = BUILD_DIR / "images"
+    images_dir.mkdir(parents=True, exist_ok=True)
+    out_path = images_dir / (svg_path.stem + ".png")
+    if out_path.exists() and out_path.stat().st_mtime >= svg_path.stat().st_mtime:
+        _SVG_CACHE[svg_path] = out_path
+        return str(out_path.relative_to(BUILD_DIR))
+    if shutil.which("rsvg-convert") is None:
+        _SVG_CACHE[svg_path] = None
+        return None
+    result = subprocess.run(
+        ["rsvg-convert", "-w", "1200", str(svg_path), "-o", str(out_path)],
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        print(f"rsvg-convert failed for {svg_path}: {result.stderr}",
+              file=sys.stderr)
+        _SVG_CACHE[svg_path] = None
+        return None
+    _SVG_CACHE[svg_path] = out_path
+    return str(out_path.relative_to(BUILD_DIR))
+
+
 def resolve_chapter(markdown: str, chapter_dir: Path) -> str:
     """Replace image references to files that don't exist yet with a visible
     placeholder block, and rewrite existing-image paths to be relative to
@@ -61,8 +97,12 @@ def resolve_chapter(markdown: str, chapter_dir: Path) -> str:
             return match.group(0)
         candidate = (chapter_dir / rel_path).resolve()
         if candidate.exists():
-            # Keep a path pandoc can resolve from the combined file's
-            # location (book/build/).
+            if candidate.suffix.lower() == ".svg":
+                converted = rasterize_svg(candidate)
+                if converted is not None:
+                    return f"![{alt_text}]({converted})"
+                # No converter available (e.g. --md-only review): keep the
+                # SVG path as-is, it's still correct for a browser/editor.
             try:
                 rel_to_build = candidate.relative_to(REPO_ROOT)
             except ValueError:
@@ -119,12 +159,12 @@ def main() -> int:
         f"--metadata=author:{author}",
         "--pdf-engine=xelatex",
     ]
-    result = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
+    result = subprocess.run(cmd, cwd=BUILD_DIR, capture_output=True, text=True)
     if result.returncode != 0:
         print("pandoc failed, retrying without xelatex (no font dependency):",
               file=sys.stderr)
         cmd = [c for c in cmd if c != "--pdf-engine=xelatex"]
-        result = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
+        result = subprocess.run(cmd, cwd=BUILD_DIR, capture_output=True, text=True)
     print(result.stdout)
     print(result.stderr, file=sys.stderr)
     if result.returncode != 0:
