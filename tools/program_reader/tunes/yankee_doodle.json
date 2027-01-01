@@ -1,0 +1,18 @@
+{
+  "title": "Yankee Doodle",
+  "tempo_bpm": 120,
+  "source": "Traditional American/colonial-era tune, origin disputed but documented in print well before the US existed as a nation; no identifiable composer. Widely attributed melodic roots to 18th-century British/colonial fife tunes.",
+  "license": "Public domain. A centuries-old anonymous tune with no known living or identifiable author and no copyright term under any jurisdiction that could still apply. This project's note sequence below is its own plain transcription of the universally known melody (scale-degree pattern only), in C major with only natural notes, not copied from any single modern edition's engraving -- same caution as docs/design/05-program-readers-and-roll-options.md.",
+  "sources_checked": [
+    "https://www.loc.gov/item/ihas.200000027 (Library of Congress, 'Yankee Doodle' historical background)",
+    "https://en.wikipedia.org/wiki/Yankee_Doodle (documents pre-Revolutionary War origin, disputed authorship, no living composer)"
+  ],
+  "notes": [
+    {"midi": 62, "beats": 0.75}, {"midi": 64, "beats": 0.25}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 1},
+    {"midi": 64, "beats": 0.75}, {"midi": 62, "beats": 0.25}, {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 64, "beats": 0.75}, {"midi": 62, "beats": 0.25}, {"midi": 60, "beats": 2},
+    {"midi": 62, "beats": 0.75}, {"midi": 64, "beats": 0.25}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 1},
+    {"midi": 64, "beats": 0.75}, {"midi": 62, "beats": 0.25}, {"midi": 60, "beats": 1}, {"midi": 59, "beats": 1},
+    {"midi": 60, "beats": 4}
+  ]
+}

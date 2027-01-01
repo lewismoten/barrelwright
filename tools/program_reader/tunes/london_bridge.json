@@ -1,0 +1,18 @@
+{
+  "title": "London Bridge Is Falling Down",
+  "tempo_bpm": 120,
+  "source": "Traditional English nursery rhyme/singing game, rhymes documented since the 17th-18th century; no identifiable composer.",
+  "license": "Public domain: a centuries-old anonymous English nursery rhyme, no copyright term under any jurisdiction could still apply. This project's note sequence is its own transcription of the well-known melody's scale-degree pattern, in C major/natural notes.",
+  "sources_checked": [
+    "https://en.wikipedia.org/wiki/London_Bridge_Is_Falling_Down (documents rhyme versions recorded since at least the 17th-18th century, Roud Folk Song Index 502)"
+  ],
+  "notes": [
+    {"midi": 67, "beats": 1}, {"midi": 69, "beats": 1}, {"midi": 67, "beats": 1}, {"midi": 65, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 62, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 65, "beats": 2},
+    {"midi": 64, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 67, "beats": 1}, {"midi": 69, "beats": 1}, {"midi": 67, "beats": 1}, {"midi": 65, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 62, "beats": 1}, {"midi": 60, "beats": 3}
+  ]
+}

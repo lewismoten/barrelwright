@@ -1,0 +1,21 @@
+{
+  "title": "Frère Jacques",
+  "tempo_bpm": 110,
+  "source": "Traditional French folk round/nursery rhyme, documented in print since at least the 18th century; no identifiable composer.",
+  "license": "Public domain: a centuries-old anonymous French folk tune, no copyright term under any jurisdiction could still apply. This project's note sequence is its own transcription of the universally known round's scale-degree pattern, in C major/natural notes.",
+  "sources_checked": [
+    "https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques (documents traditional French origin, earliest known printing 18th century, anonymous)"
+  ],
+  "notes": [
+    {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 60, "beats": 1},
+    {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 60, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 64, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 67, "beats": 0.5}, {"midi": 69, "beats": 0.5}, {"midi": 67, "beats": 0.5}, {"midi": 65, "beats": 0.5},
+    {"midi": 64, "beats": 1}, {"midi": 60, "beats": 1},
+    {"midi": 67, "beats": 0.5}, {"midi": 69, "beats": 0.5}, {"midi": 67, "beats": 0.5}, {"midi": 65, "beats": 0.5},
+    {"midi": 64, "beats": 1}, {"midi": 60, "beats": 1},
+    {"midi": 60, "beats": 1}, {"midi": 55, "beats": 1}, {"midi": 60, "beats": 2},
+    {"midi": 60, "beats": 1}, {"midi": 55, "beats": 1}, {"midi": 60, "beats": 2}
+  ]
+}

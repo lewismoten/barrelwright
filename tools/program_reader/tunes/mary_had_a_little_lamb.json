@@ -1,0 +1,19 @@
+{
+  "title": "Mary Had a Little Lamb",
+  "tempo_bpm": 110,
+  "source": "Poem text by Sarah Josepha Hale (1830); tune commonly attributed in print to the same era's children's-song tradition, long treated as a traditional melody with no clearly documented single composer of the now-standard tune.",
+  "license": "Public domain: the poem dates to 1830 (Hale, d. 1879) and the tune is a long-standing, anonymous children's-song melody, both far past any US copyright term and before the 1929 cutoff. This project's note sequence is its own transcription of the universally known melody's scale-degree pattern, in C major/natural notes.",
+  "sources_checked": [
+    "https://en.wikipedia.org/wiki/Mary_Had_a_Little_Lamb (poem published 1830 by Sarah Josepha Hale; tune history and variants discussed)"
+  ],
+  "notes": [
+    {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 64, "beats": 2},
+    {"midi": 62, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 62, "beats": 2},
+    {"midi": 64, "beats": 1}, {"midi": 67, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1},
+    {"midi": 62, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 60, "beats": 4}
+  ]
+}

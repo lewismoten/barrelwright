@@ -1,0 +1,18 @@
+{
+  "title": "When the Saints Go Marching In",
+  "tempo_bpm": 116,
+  "source": "Traditional American gospel/spiritual, earliest clearly related print appearances from the 1890s-1920s (e.g. James M. Black/Katharine E. Purvis's similarly titled 1896 hymn, Edward Boatner's 1927 'Spirituals Triumphant' collection); the widely sung tune itself has no single identifiable composer and is treated as a traditional spiritual.",
+  "license": "Public domain: documented as a traditional spiritual circulating well before any 1929-or-later copyright could attach, with the closest specific print sources (1896, 1923, 1927) all pre-dating the US public-domain cutoff. This project's note sequence is its own transcription of the universally known melody's scale-degree pattern, in C major/natural notes.",
+  "sources_checked": [
+    "https://www.umcdiscipleship.org/articles/history-of-hymns-when-the-saints-go-marching-in (print variations 1896/1908/1923/1927, traditional spiritual)",
+    "https://www.songhall.org/profiles/when-the-saints-go-marching-in (1896 Black/Purvis related hymn, 1925 recording)"
+  ],
+  "notes": [
+    {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 64, "beats": 2},
+    {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 64, "beats": 2},
+    {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 67, "beats": 1},
+    {"midi": 65, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 62, "beats": 2},
+    {"midi": 64, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 64, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 67, "beats": 2}
+  ]
+}

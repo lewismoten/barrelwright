@@ -537,10 +537,65 @@ Updated as work actually lands — not a roadmap, a status.
       after the tab round-trip (no broken canvas sizing, no stuck/blank
       render). `viewer/README.md` updated to describe the tabbed layout.
 
+- [x] Accompaniment catalog: `accompaniments/catalog.json`, 22 real
+      public-domain carnival/circus/march/waltz/folk tunes with
+      title/composer/year/source URL/explicit license-PD-basis per entry
+      (not invented — every claim checked against Mutopia Project piece
+      pages or a reliable secondary history source, cited in
+      `docs/research/sources.md`). Schema note: this catalog is an
+      *index* over the existing `tools/program_reader/tunes/*.json`
+      shape (the sibling-built format, `{title,tempo_bpm,source,license,
+      sources_checked,notes:[{midi,beats}]}`) via a `tune_file` pointer —
+      it does not invent a second note-data format. 15 of the 22 entries
+      have a real transcription (6 parsed programmatically with `mido`
+      from downloaded Mutopia MIDI files — The Entertainer, Maple Leaf
+      Rag, The Stars and Stripes Forever, The Liberty Bell March, The
+      Washington Post, The Blue Danube Waltz main theme — plus 8 of this
+      project's own manual transcriptions of famous folk/traditional
+      tunes, plus the pre-existing Twinkle Twinkle entry); the other 7
+      are metadata/PD-basis-only with no transcription yet, honestly
+      flagged as such rather than padded with guessed notes. Raw source
+      MIDI for the 6 Mutopia pieces kept in `accompaniments/source_midi/`
+      (redistributed under their stated licenses, attributed in the
+      catalog) for the harmonic analysis below.
+- [x] Note-selection optimization analysis: `tools/note_optimization/
+      analyze.py` (melodic + harmonic/chord-tone coverage scoring,
+      pitch-class-based, parametrized scale size, default 20 to match
+      the Busker standard) with **26 unit tests on the scoring logic
+      itself using synthetic fixtures** (`tools/note_optimization/
+      tests/test_analyze.py`, all passing) — never tested against real
+      song data, per the task's own caution. Run against the real 15-tune
+      sample above (3,603 melodic note events, 3,667 real chords
+      extracted from both hands of the 6 Mutopia MIDI files): the
+      standard 20-note Busker scale covers **68.1% melodic / 44.9%
+      harmonic**; a same-size, same-register alternative built from the
+      sample's actual pitch-class frequencies covers **75.2% melodic /
+      49.9% harmonic** — a real but modest gain, concentrated almost
+      entirely in the two ragtime pieces (the folk-tune half of the
+      sample already scores 100% on the standard scale). Findings write-
+      up with full methodology, honest caveats (sample-specific, not a
+      universal musicological claim; 7 catalogued tunes excluded for
+      lacking real transcriptions), and the recommendation (offer the
+      optimized set as a clearly labeled ALTERNATIVE config, never a
+      replacement, because it breaks standard-roll/tracker-hardware
+      compatibility — the same compatibility value already established
+      for this project) in `docs/research/08-note-selection-
+      optimization.md`.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
   session with the items below.
+- [ ] Not yet built: `config/examples/20-note-optimized-ragtime.json` (the
+      alternative config the note-optimization analysis above
+      recommends) — the analysis and recommendation are done, the actual
+      example config file is not yet created.
+- [ ] Not yet transcribed: Turkey in the Straw, Entrance of the
+      Gladiators, Over the Waves, the Offenbach Can-Can, Old MacDonald
+      Had a Farm, Row Row Row Your Boat, Skip to My Lou, Old Folks at
+      Home — catalogued in `accompaniments/catalog.json` with verified
+      PD basis but no note data yet (honestly flagged there rather than
+      padded with guessed notes).
 
 ## Not started
 
@@ -563,10 +618,6 @@ Updated as work actually lands — not a roadmap, a status.
       designed or built) and a connecting-rod-length/hose-barb generator
       (needs bellows-stroke geometry from the wind-system stage wired in
       as an input).
-- [ ] A curated set of *several* public-domain example tunes (only one
-      exists so far — see the program-reader entry above; the sourcing
-      policy from `docs/design/05-program-readers-and-roll-options.md`
-      applies to any future additions the same way).
 - [ ] Name confirmation with Lewis ("Barrelwright" is a working codename,
       collision-checked but not signed off).
 - [ ] A physical prototype of even one pipe, to validate the voicing margin

@@ -1,0 +1,301 @@
+{
+  "title": "The Blue Danube Waltz (main theme)",
+  "tempo_bpm": 180,
+  "source": "Mutopia Project piece #519, Johann Strauss II, 'An der sch\u00f6nen blauen Donau' / 'The Blue Danube Waltz' Op. 314 (1867 theme excerpt), arranged by N. Kouremenos from the Werner Icking Music Archive.",
+  "license": "Composition public domain in the US: composed 1867, composer died 1899, decades before the 1929 US cutoff. Mutopia licenses this specific engraving under Creative Commons Attribution-ShareAlike 4.0 (not plain PD) -- same stance as Washington Post above: this project's note sequence is its own reading of the MIDI pitch/duration data, not a copy of the arranger's engraving/layout. Attribution: arrangement by N. Kouremenos, Mutopia Project.",
+  "sources_checked": [
+    "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=519",
+    "https://www.mutopiaproject.org/ftp/StraussJJ/O314/blue_danube/blue_danube.mid",
+    "This project's own extraction: the melody ('up'/'upper') track's real note-on/note-off pitch and duration data was parsed programmatically from the linked Mutopia MIDI file with mido (no manual re-entry, no fabricated/guessed pitches) -- see tools/note_optimization/analyze.py."
+  ],
+  "notes": [
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 64,
+      "beats": 1.0
+    },
+    {
+      "midi": 67,
+      "beats": 1.0
+    },
+    {
+      "midi": 67,
+      "beats": 2.0
+    },
+    {
+      "midi": 79,
+      "beats": 1.0
+    },
+    {
+      "midi": 79,
+      "beats": 2.0
+    },
+    {
+      "midi": 76,
+      "beats": 1.0
+    },
+    {
+      "midi": 76,
+      "beats": 2.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 64,
+      "beats": 1.0
+    },
+    {
+      "midi": 67,
+      "beats": 1.0
+    },
+    {
+      "midi": 67,
+      "beats": 2.0
+    },
+    {
+      "midi": 79,
+      "beats": 1.0
+    },
+    {
+      "midi": 79,
+      "beats": 2.0
+    },
+    {
+      "midi": 77,
+      "beats": 1.0
+    },
+    {
+      "midi": 77,
+      "beats": 2.0
+    },
+    {
+      "midi": 59,
+      "beats": 1.0
+    },
+    {
+      "midi": 59,
+      "beats": 1.0
+    },
+    {
+      "midi": 62,
+      "beats": 1.0
+    },
+    {
+      "midi": 69,
+      "beats": 1.0
+    },
+    {
+      "midi": 69,
+      "beats": 2.0
+    },
+    {
+      "midi": 81,
+      "beats": 1.0
+    },
+    {
+      "midi": 81,
+      "beats": 2.0
+    },
+    {
+      "midi": 77,
+      "beats": 1.0
+    },
+    {
+      "midi": 77,
+      "beats": 2.0
+    },
+    {
+      "midi": 59,
+      "beats": 1.0
+    },
+    {
+      "midi": 59,
+      "beats": 1.0
+    },
+    {
+      "midi": 62,
+      "beats": 1.0
+    },
+    {
+      "midi": 69,
+      "beats": 1.0
+    },
+    {
+      "midi": 69,
+      "beats": 2.0
+    },
+    {
+      "midi": 81,
+      "beats": 1.0
+    },
+    {
+      "midi": 81,
+      "beats": 2.0
+    },
+    {
+      "midi": 76,
+      "beats": 1.0
+    },
+    {
+      "midi": 76,
+      "beats": 2.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 64,
+      "beats": 1.0
+    },
+    {
+      "midi": 67,
+      "beats": 1.0
+    },
+    {
+      "midi": 72,
+      "beats": 2.0
+    },
+    {
+      "midi": 84,
+      "beats": 1.0
+    },
+    {
+      "midi": 84,
+      "beats": 2.0
+    },
+    {
+      "midi": 79,
+      "beats": 1.0
+    },
+    {
+      "midi": 79,
+      "beats": 2.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.0
+    },
+    {
+      "midi": 64,
+      "beats": 1.0
+    },
+    {
+      "midi": 67,
+      "beats": 1.0
+    },
+    {
+      "midi": 72,
+      "beats": 2.0
+    },
+    {
+      "midi": 84,
+      "beats": 1.0
+    },
+    {
+      "midi": 84,
+      "beats": 2.0
+    },
+    {
+      "midi": 81,
+      "beats": 1.0
+    },
+    {
+      "midi": 81,
+      "beats": 2.0
+    },
+    {
+      "midi": 62,
+      "beats": 1.0
+    },
+    {
+      "midi": 62,
+      "beats": 1.0
+    },
+    {
+      "midi": 65,
+      "beats": 1.0
+    },
+    {
+      "midi": 69,
+      "beats": 1.0
+    },
+    {
+      "midi": 69,
+      "beats": 4.0
+    },
+    {
+      "midi": 66,
+      "beats": 1.0
+    },
+    {
+      "midi": 67,
+      "beats": 1.0
+    },
+    {
+      "midi": 76,
+      "beats": 4.0
+    },
+    {
+      "midi": 72,
+      "beats": 1.0
+    },
+    {
+      "midi": 64,
+      "beats": 1.0
+    },
+    {
+      "midi": 64,
+      "beats": 2.0
+    },
+    {
+      "midi": 62,
+      "beats": 1.0
+    },
+    {
+      "midi": 69,
+      "beats": 2.0
+    },
+    {
+      "midi": 67,
+      "beats": 1.0
+    },
+    {
+      "midi": 60,
+      "beats": 1.5
+    },
+    {
+      "midi": 72,
+      "beats": 0.5
+    },
+    {
+      "midi": 72,
+      "beats": 1.0
+    },
+    {
+      "midi": 72,
+      "beats": 1.0
+    }
+  ]
+}

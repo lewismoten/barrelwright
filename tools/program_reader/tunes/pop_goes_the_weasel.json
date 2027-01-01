@@ -1,0 +1,17 @@
+{
+  "title": "Pop! Goes the Weasel",
+  "tempo_bpm": 140,
+  "source": "English/American traditional tune, documented as a country dance melody and singing game by the mid-19th century (English origin, popular in both England and the US from the 1850s).",
+  "license": "Public domain: a traditional, anonymous tune well over a century old with no identifiable living composer. This project's note sequence is its own transcription of the universally known melody's scale-degree pattern, in C major/natural notes.",
+  "sources_checked": [
+    "https://en.wikipedia.org/wiki/Pop!_Goes_the_Weasel (documents mid-19th-century English country-dance origin, Roud Folk Song Index 5249)"
+  ],
+  "notes": [
+    {"midi": 60, "beats": 0.5}, {"midi": 64, "beats": 0.5}, {"midi": 67, "beats": 0.5}, {"midi": 64, "beats": 0.5},
+    {"midi": 60, "beats": 0.5}, {"midi": 64, "beats": 0.5}, {"midi": 67, "beats": 1},
+    {"midi": 60, "beats": 0.5}, {"midi": 64, "beats": 0.5}, {"midi": 67, "beats": 0.5}, {"midi": 72, "beats": 0.5},
+    {"midi": 69, "beats": 1}, {"midi": 72, "beats": 1},
+    {"midi": 71, "beats": 0.5}, {"midi": 69, "beats": 0.5}, {"midi": 67, "beats": 0.5}, {"midi": 65, "beats": 0.5},
+    {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 60, "beats": 1}
+  ]
+}

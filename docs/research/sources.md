@@ -370,6 +370,91 @@ repo, going forward:
   variant historically used for the three bass notes, later revised back
   to 4mm with a slotted hole) for the same John Smith/Busker format.
 
+## Accompaniment catalog + note-selection optimization analysis (2026-12-31/2027-01-01)
+Sources for `accompaniments/catalog.json`'s 22 catalogued tunes and
+`docs/research/08-note-selection-optimization.md`'s analysis, beyond the
+sourcing policy already established in `docs/design/05-...md`:
+
+### Real, downloaded public-domain source MIDI (6 tunes, `accompaniments/source_midi/`)
+- Mutopia Project, piece #263, "The Entertainer," Scott Joplin (c. 1902) —
+  Copyright: Public Domain. https://mutopiaproject.org/cgibin/piece-info.cgi?id=263
+- Mutopia Project, piece #23, "Maple Leaf Rag," Scott Joplin (c. 1899) —
+  Copyright: Public Domain. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=23
+- Mutopia Project, piece #626, "The Stars and Stripes Forever," John
+  Philip Sousa (1896, pub. 1897) — Copyright: Public Domain.
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=626
+- Mutopia Project, piece #625, "The Liberty Bell March," John Philip
+  Sousa (1893) — Copyright: Public Domain.
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=625
+- Mutopia Project, piece #1321, "The Washington Post," John Philip Sousa
+  (composed 1889) — composition PD by age/pre-1929 publication; this
+  specific Mutopia engraving is tagged CC BY-SA 3.0 (not their usual PD
+  tag), attributed accordingly in `accompaniments/catalog.json`.
+  https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1321
+- Mutopia Project, piece #519, "The Blue Danube Waltz (main theme),"
+  Johann Strauss II (1867), arr. N. Kouremenos — composition PD by
+  age/pre-1929 publication; this engraving is tagged CC BY-SA 4.0,
+  attributed accordingly. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=519
+- These 6 MIDI files were downloaded directly and their note-on/off
+  pitch+duration data parsed programmatically with `mido` (no manual
+  re-entry) to build both `tools/program_reader/tunes/*.json` (melody
+  line only) and the real chord data used in
+  `docs/research/08-note-selection-optimization.md` (both hands,
+  combined by tick, via `tools/note_optimization/analyze.py`'s
+  `load_real_chords_from_midi`).
+
+### This project's own manual transcriptions (8 folk/traditional tunes)
+Each transcribed as the well-known melody's plain scale-degree pattern
+(not copied from any single modern edition's engraving), per the same
+caution already applied to the existing Twinkle Twinkle entry:
+- "Yankee Doodle" — https://en.wikipedia.org/wiki/Yankee_Doodle
+  (documents disputed, always-anonymous colonial-era origin)
+- "Oh! Susanna," Stephen Foster, 1848 —
+  https://www.loc.gov/item/ihas.100010407 ,
+  https://library.pitt.edu/foster-songs
+- "Camptown Races," Stephen Foster, 1850 —
+  https://en.wikipedia.org/wiki/Camptown_Races
+- "Pop! Goes the Weasel" — https://en.wikipedia.org/wiki/Pop!_Goes_the_Weasel
+  (mid-19th-century English country-dance tune, Roud 5249)
+- "Frère Jacques" — https://en.wikipedia.org/wiki/Fr%C3%A8re_Jacques
+  (traditional French round, in print since at least the 18th century)
+- "London Bridge Is Falling Down" —
+  https://en.wikipedia.org/wiki/London_Bridge_Is_Falling_Down
+  (Roud 502, recorded since at least the 17th-18th century)
+- "Mary Had a Little Lamb" — https://en.wikipedia.org/wiki/Mary_Had_a_Little_Lamb
+  (poem 1830, Sarah Josepha Hale; tune a long-standing anonymous melody)
+- "When the Saints Go Marching In" —
+  https://www.umcdiscipleship.org/articles/history-of-hymns-when-the-saints-go-marching-in ,
+  https://www.songhall.org/profiles/when-the-saints-go-marching-in
+  (traditional spiritual, documented print variants 1896/1908/1923/1927)
+
+### Catalogued but not yet transcribed (7 tunes, metadata-only entries, PD basis only)
+- "Turkey in the Straw" — https://en.wikipedia.org/wiki/Turkey_in_the_Straw
+  (melody traced to "Zip Coon," first published c. 1834)
+- "Entrance of the Gladiators," Op. 68, Julius Fučík (1897, pub. 1899) —
+  https://musopen.org/music/42868-entrance-of-the-gladiators-op-68
+- "Over the Waves" ("Sobre las Olas"), Juventino Rosas (1888) —
+  https://wsmamusic.org/files/2025/07/Suggested-Repertoire-for-String-Events-Sheet1-4.pdf
+- "Can-Can" (Infernal Galop, from *Orpheus in the Underworld*), Jacques
+  Offenbach (1858) — same source as Over the Waves above.
+- "Old MacDonald Had a Farm" —
+  https://en.wikipedia.org/wiki/Old_MacDonald_Had_a_Farm
+  (standardized form first printed 1917 as "Ohio"/"Old Macdougal" in
+  *Tommy's Tunes*, earlier variants traced to the 1700s-1880s)
+- "Row, Row, Row Your Boat" —
+  https://en.wikipedia.org/wiki/Row_Row_Row_Your_Boat
+  (tune printed 1881, credited Eliphalet Oram Lyte, d. 1913; words 1852)
+- "Skip to My Lou" — https://en.wikipedia.org/wiki/Skip_To_My_Lou
+  (earliest documented print 1911, L.D. Ames, Journal of American
+  Folklore; recorded commercially 1927)
+- "Old Folks at Home" ("Swanee River"), Stephen Foster, 1851 —
+  https://guides.loc.gov/stephen-foster
+
+### Note-selection optimization analysis tooling
+- `mido` (pure-Python MIDI library, MIT license, PyPI) — used to parse
+  the 6 downloaded Mutopia MIDI files programmatically; no song data was
+  entered or guessed by hand for those 6 pieces.
+
 ### Example tune: "Twinkle, Twinkle, Little Star" / "Ah! vous dirai-je, maman"
 Public-domain status verified before adding `tools/program_reader/tunes/
 twinkle_twinkle_little_star.json`, per the sourcing policy in

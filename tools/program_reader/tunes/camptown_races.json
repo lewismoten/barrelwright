@@ -1,0 +1,19 @@
+{
+  "title": "Camptown Races (\"Gwine to Run All Night\")",
+  "tempo_bpm": 130,
+  "source": "Stephen Foster, 'Camptown Races' (published February 1850), introduced by Christy's Minstrels.",
+  "license": "Public domain: published 1850, Foster died 1864, decades before the 1929 US cutoff. This project's note sequence is its own transcription of the well-known chorus melody's scale-degree pattern, in C major/natural notes.",
+  "sources_checked": [
+    "https://en.wikipedia.org/wiki/Camptown_Races (infobox: written/published 1850, composer Stephen Foster)",
+    "https://library.pitt.edu/foster-songs (lists 'Camptown Races, De Gwine to Run All Night (1850) words and music by Foster')"
+  ],
+  "notes": [
+    {"midi": 67, "beats": 0.5}, {"midi": 65, "beats": 0.5}, {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 60, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 67, "beats": 0.5}, {"midi": 65, "beats": 0.5}, {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 64, "beats": 2},
+    {"midi": 67, "beats": 0.5}, {"midi": 69, "beats": 0.5}, {"midi": 67, "beats": 1}, {"midi": 65, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1},
+    {"midi": 60, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 60, "beats": 1}
+  ]
+}
