@@ -1,0 +1,23 @@
+{
+  "title": "The Barrelwright Manual",
+  "subtitle": "An Open, Illustrated Guide to Building a Barrel Organ",
+  "author": "The Barrelwright Project (MIT-licensed, community-contributed)",
+  "note": "Order lives HERE, not in filenames — insert a new chapter anywhere by adding an entry to this array. Filenames use descriptive slugs, not numeric prefixes, specifically so reordering never means renaming files.",
+  "chapters": [
+    { "id": "front-matter", "file": "chapters/front-matter.md" },
+    { "id": "preface", "file": "chapters/preface.md" },
+    { "id": "history-and-precedents", "file": "chapters/history-and-precedents.md" },
+    { "id": "how-a-barrel-organ-speaks", "file": "chapters/how-a-barrel-organ-speaks.md" },
+    { "id": "materials-and-tiers", "file": "chapters/materials-and-tiers.md" },
+    { "id": "the-pipes", "file": "chapters/the-pipes.md" },
+    { "id": "the-wind-system", "file": "chapters/the-wind-system.md" },
+    { "id": "the-drivetrain", "file": "chapters/the-drivetrain.md" },
+    { "id": "the-case-and-base", "file": "chapters/the-case-and-base.md" },
+    { "id": "the-music", "file": "chapters/the-music.md" },
+    { "id": "tuning-and-verification", "file": "chapters/tuning-and-verification.md" },
+    { "id": "builder-success-factors", "file": "chapters/builder-success-factors.md" },
+    { "id": "appendix-scales-and-note-layouts", "file": "chapters/appendix-scales-and-note-layouts.md" },
+    { "id": "appendix-further-reading", "file": "chapters/appendix-further-reading.md" },
+    { "id": "index", "file": "chapters/index.md" }
+  ]
+}
