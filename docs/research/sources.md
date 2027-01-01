@@ -189,6 +189,129 @@ repo, going forward:
   patterns (shift registers + transistor/driver ICs; Pi for storage/UI,
   microcontroller for timing).
 
+## Crank/drivetrain and speed regulation (2026-12-31)
+- Wikipedia, "Barrel organ" — documents the standard crank→bellows→worm-
+  gear→barrel mechanism, specifically that a worm gear on the crankshaft
+  turns the barrel slowly. https://en.wikipedia.org/wiki/Barrel_organ
+- "Dutch street organs are book-operated, pumped by a hand crank on a large
+  fly-wheel" and the auxiliary-motor/flywheel-belt note, Carousel Organ
+  Association of America (COAA) journal, Stanford-hosted PDF.
+  https://stacks.stanford.edu/file/druid:tq416pk1411/jan_feb-05.pdf
+- Mechanical Music Digest, "Hand-Cranked Organs — Practical Considerations"
+  thread, 1998.10.05.11 — builder's plain-language explanation of flywheel
+  energy buffering paired with gear-ratio choice.
+  https://mmdigest.com/archives/Digests/199810/1998.10.05.11.html
+- Maikstrings glossary, "Barrel organ" — documents the even-cranking-speed
+  failure mode directly (cranking too fast/slow changes tempo and pitch).
+  https://maikstrings.com/glossary/barrel-organ.html
+- US Patent 648,193 (1900), "Speed-Governor" — a centrifugal/flyball
+  governor patented specifically for street-pianos and barrel-organs,
+  documented here as the real upgrade path beyond flywheel+gearing.
+  https://patents.google.com/patent/US648193A/en
+- Flywheel sizing formulas (coefficient of speed fluctuation, ΔE=Iω²Cs,
+  solid-disc/rim-hoop inertia, hoop stress), cross-checked across multiple
+  independent, free mechanical-engineering educational sources: mechguru.com
+  ("Flywheel Design Calculation – Simplified"), Engineers Edge ("Flywheel
+  Mass Size Design Equation and Calculator"), 1stop.tools ("Flywheel Sizing
+  Calculator"), mechsimulator.com ("Flywheel Energy Storage — Kinetic Energy
+  & Moment of Inertia"), uncodemy.com ("Flywheel Energy and Size
+  Calculator"). Standard torsion-shaft sizing formula (τ=16T/πd³) is
+  likewise generic solid-mechanics, not organ-specific.
+- Stroboscope/marked-disc RPM verification (the build-stage test/jig):
+  Tembrica, "Measure RPM Online — Strobe Tachometer" (camera-marker,
+  printable stroboscope disc, and phone-gyroscope modes);
+  "RPM Meter: Stroboscope" and "Strobe Light – RPM Meter" (Google Play
+  apps implementing the same camera/strobe-freeze principle); Reddit
+  r/audiophile thread confirming an iPhone slow-motion camera against a
+  printed stroboscope disc matches a commercial KAB Speedstrobe reference;
+  YouTube, "Make your own LED Stroboscope (for a safety system)" — a
+  from-scratch 555-timer/microcontroller stroboscope build, confirming the
+  general, non-proprietary nature of the technique.
+  https://timbrica.com/en/tachometer ,
+  https://play.google.com/store/apps/details?id=tachometer.rpmmeter.stroboscope.strobelight.rotationspeed.contactlesstachometer ,
+  https://play.google.com/store/apps/details?id=zsmapps.rpm.meter.tachometer.flashlight ,
+  https://reddit.com/r/audiophile/comments/jr4sf6/using_the_iphone_camera_as_a_strobe_for_measuring ,
+  https://youtube.com/watch?v=XuZuNwRnBFQ
+
+## Builder success factors: beginner failure points, bellows materials,
+## restoration-community crossover, household QC, build order (2026-12-31)
+- H. C. Beckman, "John Smith Universal (20-26) Organ," COAA journal #31 —
+  stiffener-too-close-to-fold-edge bellows mistake, the shallow-saw-kerf
+  drilling-alignment trick for the tracker bar.
+  https://coaa.us/index_archive/Issues_31_to_40/John%20Smith%20Universal%20(20-26)%20Organ,%20H%20C%20Beckman_%20_31.pdf
+- Howard Wyman, "Building a Wurlitzer 105 Band Organ," COAA journal #5-6-7 —
+  reasoning for building test pipes before the case/bellows, mouth-blown
+  first test, a wind chest doubling as a test box, single-pipe vs.
+  in-concert sound.
+  https://coaa.us/index_archive/Issues_1_to_10/Building%20a%20Wurlitzer%20105%20Band%20Organ%20-%20Parts%20I-3%20Howard%20Wyman_%20_5-6-7.pdf
+- Burl Updyke, "Build Your Own Band Organ," COAA journal #48 — digital
+  caliper/feeler-gauge-set recommendation, manometer/Magnehelic gauge
+  options, "don't expect to be impressed by a single pipe," pressure-box
+  sealing tips.
+  https://www.coaa.us/index_archive/Issues_41_to_50/Build%20Your%20Own%20Band%20Organ,%20Burl%20Updyke%20_48%20Wurlitzer%20105%20type.pdf
+- Busker Organ Forum (Tapatalk) threads: "First toot" (windy-pipe-debris
+  diagnosis, balsa-vs-hardwood durability), "How realistic is my plan? Need
+  help" ("build 3 or 4 pipes first, test, then build all"; caution against
+  improvising mid-build), "John Smith Busker - questions before starting the
+  build" (voicing-box-before-windchest advice, valve footprint before box
+  layout), "Bellows/Blackout Cloth" (don't cheapen out on bellows material
+  for a first organ), "John Smith 20er tracker bar" (abandoned from-scratch
+  tracker design due to inaccessible internal valves).
+  https://tapatalk.com/groups/buskerorgan/first-toot-t776.html ,
+  https://tapatalk.com/groups/buskerorgan/how-realistic-is-my-plan-need-help-t1105-s20.html ,
+  https://tapatalk.com/groups/buskerorgan/john-smith-busker-questions-before-starting-the-bu-t1051.html ,
+  https://tapatalk.com/groups/buskerorgan/bellows-blackout-cloth-t962.html ,
+  https://tapatalk.com/groups/buskerorgan/john-smith-20er-tracker-bar-t1028.html
+- Craftsman Pipe Organs, "Gasket Material Substitutions," "Why a Pipe Organ
+  Develops Dead Notes," "Pipe Voicing" (via martinottpipeorgan.com mirror of
+  the same voicing-symptom framework) — leather-vs-cloth gasket ranking,
+  dead-note scoping-before-diagnosis method, symptom→cause→fix voicing
+  table.
+  https://craftsmanpipeorgans.com/organ-building-materials/gasket-materials-in-restorations ,
+  https://www.craftsmanpipeorgans.com/services/repair-emergency/diagnosis/pipe-organ-develops-dead-notes
+- martinottpipeorgan.com, "Pipe voicing: how organ builders shape pipe
+  tone" and "Organ pipe mouth parts explained" — symptom/cause/fix table and
+  the "listen in order" (speech, steadiness, tone, rank consistency)
+  checklist.
+  https://martinottpipeorgan.com/pipe-voicing ,
+  https://martinottpipeorgan.com/organ-pipe-mouth-parts-explained
+- The Organ Forum (organforum.com), "Bellows Leather" and "Bellows cloth"
+  threads — leather grades per bellows part (rib/gusset/valve), hide/fish
+  glue for reversible joints, synthetic-cloth durability warning.
+  https://organforum.com/forums/forum/organ-building-repair-restoration/pipe-organs-aa/39736-bellows-leather ,
+  https://organforum.com/forums/forum/organ-building-repair-restoration/pipe-organs-aa/34164-bellows-cloth
+- pipeorgan.org, "Rubber Cloth Study – Report" (reed-organ restoration
+  materials-science project) — rubber cloth as a working leather substitute
+  over decades, PVC-cement-fume incompatibility with modern rubber cloth's
+  coating.
+  https://pipeorgan.org/wp-content/uploads/2022/10/Rubber-Cloth-Study-%E2%80%93-Report.pdf
+- player-care.com, "Rebuilding Standard Valves," "Pouches and Sealing" —
+  valve-leather porosity/sealant trade-off (soft and slightly porous beats
+  over-sealed and stiff), bleed-sizing philosophy.
+  https://player-care.com/standard_valves.html ,
+  https://player-care.com/pouches-and-sealing.html
+- dawkes.co.uk, "Tool Spotlight: Testing Feeler Holder" — household-material
+  feeler-gauge practice (mylar, cellophane, cassette tape, cigarette paper)
+  adapted here to playing cards/loyalty cards as a known-thickness DIY
+  feeler gauge.
+  https://dawkes.co.uk/sound-room/tool-spotlight-testing-feeler-holder-fd35
+- Hunker, "How To Make Leak-Detection Soap"; Drive On Wood forum, "Best
+  recipe for air leak solution" — household soap-bubble leak-test recipe and
+  application technique, as a second/complementary method to the existing
+  ear-tube technique.
+  https://www.hunker.com/13417536/how-to-make-leak-detection-soap/ ,
+  https://forum.driveonwood.com/t/best-recipe-for-air-leak-solution/1958
+- techbloat.com, "Homebrew pipe organ" — independent, non-plan-specific
+  confirmation of validate-small-then-scale build order (one octave of pipes
+  on a temporary wind supply, then a small test chest, before the full rank
+  and case).
+  https://www.techbloat.com/homebrew-pipe-organ.html
+- orguesquimperois.free.fr, "HOW TO BUILD A CRANK ORGAN" (freely published
+  personal-site construction manual, general build-order guidance only, no
+  dimensions consulted) — build order placing pipes/blower/blower-activation
+  before tuning.
+  http://orguesquimperois.free.fr/organ%20construction%20manual.pdf
+
 ## Naming check (2026-12-31)
 Collision searches run before naming this repo: "Windwright" (taken, coding-
 education game, different field but same word-shape), "Grindwright" (taken,
