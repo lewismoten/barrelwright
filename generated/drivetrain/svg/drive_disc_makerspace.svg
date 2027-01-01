@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380.0mm" height="380.0mm" viewBox="0 0 380.0 380.0">
+<circle cx="190.0" cy="190.0" r="180.0" fill="none" stroke="red" stroke-width="0.2"/>
+<circle cx="190.0" cy="190.0" r="4.0" fill="none" stroke="red" stroke-width="0.2"/>
+<text x="190.0" y="8.0" font-size="3" font-family="sans-serif" fill="black" text-anchor="middle">drive disc — makerspace tier — r=180.0mm</text>
+<line x1="190.0" y1="10.0" x2="190.0" y2="42.400000000000006" stroke="black" stroke-width="0.6"/>
+<text x="192.0" y="49.599999999999994" font-size="2.2" font-family="sans-serif" fill="black">RPM mark</text>
+<circle cx="190.0" cy="190.0" r="62.99999999999999" fill="none" stroke="red" stroke-width="0.2"/>
+<polygon points="253.0,202.6 253.0,177.4 334.0,177.4 334.0,202.6" fill="none" stroke="red" stroke-width="0.2"/>
+<polygon points="197.48475854030275,253.81017465571898 221.4513827509406,246.02294639747032 246.48175929531135,323.0585242173778 222.5151350846735,330.84575247562645" fill="none" stroke="red" stroke-width="0.2"/>
+<polygon points="131.62583517549317,216.83685676530146 146.43802353326348,237.22408502355015 80.90764698889275,284.8346904592405 66.09545863112241,264.4474622009918" fill="none" stroke="red" stroke-width="0.2"/>
+<polygon points="146.43802353326345,142.77591497644985 131.62583517549314,163.16314323469854 66.0954586311224,115.55253779900822 80.90764698889271,95.16530954075954" fill="none" stroke="red" stroke-width="0.2"/>
+<polygon points="221.4513827509406,133.97705360252965 197.48475854030275,126.18982534428099 222.5151350846735,49.15424752437354 246.48175929531135,56.94147578262221" fill="none" stroke="red" stroke-width="0.2"/>
+<text x="190.0" y="194.0" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">laser-cut plywood disc, rim-weighted by relief pattern</text>
+</svg>

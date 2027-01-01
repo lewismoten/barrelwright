@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380.0mm" height="380.0mm" viewBox="0 0 380.0 380.0">
+<circle cx="190.0" cy="190.0" r="180.0" fill="none" stroke="red" stroke-width="0.2"/>
+<circle cx="190.0" cy="190.0" r="4.0" fill="none" stroke="red" stroke-width="0.2"/>
+<text x="190.0" y="8.0" font-size="3" font-family="sans-serif" fill="black" text-anchor="middle">drive disc — trash tier — r=180.0mm</text>
+<line x1="190.0" y1="10.0" x2="190.0" y2="42.400000000000006" stroke="black" stroke-width="0.6"/>
+<text x="192.0" y="49.599999999999994" font-size="2.2" font-family="sans-serif" fill="black">RPM mark</text>
+<circle cx="190.0" cy="190.0" r="158.4" fill="none" stroke="green" stroke-width="0.2" stroke-dasharray="2,1"/>
+<text x="190.0" y="352.4" font-size="2.2" font-family="sans-serif" fill="darkgreen" text-anchor="middle">glue washers/weights along this ring (rim-weighted flywheel)</text>
+<circle cx="271.0" cy="190.0" r="14.4" fill="none" stroke="blue" stroke-width="0.2" stroke-dasharray="1,1"/>
+<circle cx="190.0" cy="271.0" r="14.4" fill="none" stroke="blue" stroke-width="0.2" stroke-dasharray="1,1"/>
+<circle cx="109.0" cy="190.0" r="14.4" fill="none" stroke="blue" stroke-width="0.2" stroke-dasharray="1,1"/>
+<circle cx="189.99999999999997" cy="109.0" r="14.4" fill="none" stroke="blue" stroke-width="0.2" stroke-dasharray="1,1"/>
+<text x="190.0" y="194.0" font-size="2.2" font-family="sans-serif" fill="black" text-anchor="middle">scavenged CD/lid/coffee-can-lid blank</text>
+</svg>

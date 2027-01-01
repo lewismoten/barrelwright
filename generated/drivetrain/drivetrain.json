@@ -1,0 +1,37 @@
+{
+  "config": {
+    "crank_rpm_min": 40.0,
+    "crank_rpm_max": 80.0,
+    "hand_torque_nm": 1.5,
+    "torque_fluctuation_fraction": 0.2,
+    "target_cents_wobble": 60.0,
+    "flywheel_radius_m": 0.18,
+    "flywheel_style": "rim",
+    "rim_material_density_kg_m3": 7850.0,
+    "crank_material_allow_shear_pa": 40000000.0,
+    "crank_safety_factor": 3.0,
+    "barrel_target_rpm": 4.0,
+    "worm_starts": 1,
+    "clutch_mu": 0.35,
+    "clutch_mean_radius_m": 0.03,
+    "clutch_friction_surfaces": 1,
+    "clutch_safety_factor": 1.5
+  },
+  "spec": {
+    "crank_rpm_mean": 60.0,
+    "crank_omega_mean_rad_s": 6.2832,
+    "target_cs": 0.07053,
+    "energy_fluctuation_j": 1.885,
+    "required_flywheel_inertia_kg_m2": 0.676968,
+    "flywheel_mass_kg": 20.894,
+    "flywheel_stored_energy_j": 13.363,
+    "flywheel_rim_speed_m_s": 1.131,
+    "flywheel_hoop_stress_pa": 10040.9,
+    "crankshaft_diameter_m": 0.00831,
+    "crankshaft_diameter_mm": 8.31,
+    "gear_ratio": 15.0,
+    "worm_wheel_teeth": 15,
+    "clutch_required_normal_force_n": 14.286,
+    "clutch_torque_capacity_nm": 0.15
+  }
+}

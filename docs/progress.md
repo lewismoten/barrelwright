@@ -337,6 +337,62 @@ Updated as work actually lands — not a roadmap, a status.
       editing this session; the viewer's TODO rows for these stages are
       unchanged and still accurate (no generator was wired in).
 
+- [x] Crank/drivetrain research + generator
+      (`docs/research/06-crank-drivetrain-and-speed-regulation.md`,
+      `tools/drivetrain/`) — researched how real hand-cranked barrel/street
+      organs actually hold tempo despite uneven cranking (not invented):
+      Wikipedia's barrel-organ mechanism description (worm gear on the
+      crankshaft turning the barrel slowly), a COAA/Stanford-hosted journal
+      article on Dutch street organs ("pumped by a hand crank on a large
+      fly-wheel"), a 1998 Mechanical Music Digest builder thread explaining
+      flywheel energy-buffering paired with gear-ratio choice in plain
+      language, and US Patent 648,193 (1900) for a centrifugal/flyball
+      speed-governor patented specifically for street-pianos and barrel-
+      organs — documented here as the real upgrade path beyond flywheel+
+      gearing, not built. Chose **flywheel on the crankshaft + fixed gear/
+      pulley reduction to the barrel** as the default mechanism, matching
+      all three non-patent sources. `tools/drivetrain/sizing.py` implements
+      real formulas, not arbitrary numbers: rotational inertia/energy
+      storage (`I=½mr²` disc, `I≈mr²` rim/hoop, `E=½Iω²`), flywheel sizing
+      against a coefficient-of-speed-fluctuation target
+      (`I=ΔE/(ω²·Cs)`, cross-checked against multiple independent free
+      mechanical-engineering educational sources), a pitch-wobble-to-Cs
+      conversion via the standard cents formula, standard torsion-shaft
+      sizing for the crankshaft diameter (`d=(16·T·SF/(π·τ_allow))^(1/3)`),
+      worm-gear-ratio/tooth-count and friction-disc-clutch-capacity
+      formulas. **Verified this session**: `tools/drivetrain/tests/
+      test_sizing.py` — 31/31 checks passing, including the known physical
+      relationships (rim flywheel needs exactly half a solid disc's mass
+      for the same inertia/radius; tighter Cs and higher energy
+      fluctuation both raise required inertia; higher mean speed lowers
+      it; diameter scales with allowable-shear^(-1/3); clutch capacity
+      equals target torque × safety factor; the cents↔Cs conversion hits
+      the exact one-octave case). `tools/drivetrain/cli.py` actually run
+      against the default config (`generated/drivetrain/drivetrain.json` +
+      6 real SVGs: drive-disc and crank-handle at trash/hardware/
+      makerspace tiers, each disc carrying a stroboscope RPM-check mark).
+      The default-config run surfaced a genuine, documented design
+      trade-off (written up honestly in
+      `docs/design/10-drivetrain-generator.md` rather than hidden behind a
+      flattering default): at hand-crank power/speed, tight speed
+      uniformity from flywheel mass alone requires either a heavy or a
+      large-radius flywheel (defaults land around 21kg at an 18cm rim
+      radius for a deliberately loose 60-cent tolerance) — a builder
+      wanting tighter control without that mass penalty should use the
+      documented centrifugal-governor upgrade path instead of over-
+      building the flywheel. Build-stage test/jig (verify the crankshaft/
+      barrel turns at the right steady rate before any pipes are
+      connected) is a phone-camera stroboscope/marked-disc RPM check,
+      using free documented techniques (Tembrica's web tachometer tool,
+      "RPM Meter: Stroboscope"/"Strobe Light – RPM Meter" phone apps, a
+      Reddit thread confirming iPhone slow-motion accuracy against a
+      commercial strobe reference) rather than an invented method — not
+      yet run against real hardware (no physical prototype exists).
+      **Not built this session**: the centrifugal governor part itself
+      (design-doc-documented only), a connecting-rod-length/hose-barb
+      generator (would need bellows-stroke geometry from the wind-system
+      stage as an input — flagged as a real follow-on, not done here).
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -363,7 +419,11 @@ Updated as work actually lands — not a roadmap, a status.
       roll/barrel/MIDI program generator below existing first (there's no
       program/sequence data to preview yet, only individual pipe pitches).
 - [ ] STL export for 3D-printed pipe/stopper parts (SVG only so far).
-- [ ] Crankshaft clearance-check script.
+- [ ] Centrifugal/flyball speed-governor part (documented upgrade path in
+      `docs/design/10-drivetrain-generator.md`/US Patent 648,193, not
+      designed or built) and a connecting-rod-length/hose-barb generator
+      (needs bellows-stroke geometry from the wind-system stage wired in
+      as an input).
 - [ ] Roll/barrel/MIDI program generator (the "swappable program reader"
       design is written up; no generator exists yet) — including the
       standardized test-roll/booklet generator and the manual hole-punch
