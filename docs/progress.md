@@ -288,6 +288,55 @@ Updated as work actually lands — not a roadmap, a status.
       not-yet-built crankshaft stage). Documented in
       `docs/design/11-case-and-base-generator.md`.
 
+- [x] Wind-system generator (`tools/wind_system/sizing.py` + `svg_export.py`
+      + `cli.py`) — the bellows/reservoir/pressure-box sizing script that
+      was previously just a manual calculation in
+      `docs/research/03-wind-system-bellows-reservoir.md`. Real fluid-
+      dynamics sizing, not guessed dimensions: per-pipe flow rate from a
+      Bernoulli jet velocity through the pipe's own windway opening (reusing
+      `mouth_width_mm`/`windway_gap_mm` straight from `tools/pipe_scale`,
+      not a second bore model), worst-case-chord selection that picks the
+      N highest-flow (i.e. deepest/largest-bore) pipes rather than any N
+      pipes, bellows displacement-per-stroke and reservoir buffer-volume
+      formulas derived from a feeder-phase/revolution-period model (both
+      `crank_rpm` and `feeder_count` are exposed, labeled assumptions, not
+      hardcoded), plus the research doc's reservoir-resonance and weighted-
+      top-load formulas as sanity checks/derived outputs. **Verified this
+      session**: `tools/wind_system/tests/test_sizing.py` — 18/18 passing,
+      including the exact sanity checks the task asked for (doubling the
+      windway gap or mouth width exactly doubles per-pipe flow; 5 identical
+      simultaneous pipes need exactly 5x the reservoir buffer of 1; a
+      slower crank needs a bigger per-stroke displacement but a smaller
+      reservoir needs a faster one — both directions checked) plus a full
+      run against the real `20-note-cardboard` example config. SVG
+      generator (`tools/wind_system/svg_export.py`) produces real cuttable
+      flat-pattern cut files at all three material tiers (trash: layered
+      cardboard + cloth-hinge gusset; hardware: plywood + rubberized-cloth/
+      vinyl gusset; makerspace: laser-cut plywood/acrylic + rubber/silicone
+      bladder option) — **`tools/wind_system/tests/test_svg_export.py`,
+      8/8 passing**, covering layout scaling with sizing inputs and SVG
+      content (board/gusset/valve labels, relief-valve + weight figures,
+      per-pipe feed-hole labels). CLI run against all 3 example configs,
+      output committed under `generated/wind_system/<config>/` (cardboard
+      and MIDI configs at the trash tier, laser-plywood config at the
+      makerspace tier) — spot-checked by loading the generated SVGs in a
+      real browser (screenshot-verified: bellows top/bottom boards + inlet
+      valve + trapezoidal gusset with fold lines; reservoir's six panels
+      including the lid's relief-valve marker; pressure box's six panels
+      with per-note feed holes and the inspection window), not just
+      checked as text. Documented in full in
+      `docs/design/09-wind-system-generator.md`, including a step-by-step
+      test/jig procedure that ties the generated `wind_sizing.json` numbers
+      directly to `jigs/test-pressure-rig.md`'s manometer/gasometer
+      methods as the real pass/fail acceptance test for an assembled
+      bellows+reservoir. **Not done this session** (explicitly out of
+      scope per the task's own priority order): wiring real bellows/
+      reservoir/pressure-box geometry into `viewer/app.js`'s disabled
+      stage-toggle checkboxes — lowest priority in the task brief and
+      skipped to avoid touching a file sibling agents were concurrently
+      editing this session; the viewer's TODO rows for these stages are
+      unchanged and still accurate (no generator was wired in).
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -314,9 +363,6 @@ Updated as work actually lands — not a roadmap, a status.
       roll/barrel/MIDI program generator below existing first (there's no
       program/sequence data to preview yet, only individual pipe pitches).
 - [ ] STL export for 3D-printed pipe/stopper parts (SVG only so far).
-- [ ] `tools/` script for reservoir/bellows sizing (currently a manual
-      calculation described in `docs/research/03-wind-system-bellows-
-      reservoir.md`, not yet a script).
 - [ ] Crankshaft clearance-check script.
 - [ ] Roll/barrel/MIDI program generator (the "swappable program reader"
       design is written up; no generator exists yet) — including the
