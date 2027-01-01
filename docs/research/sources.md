@@ -312,6 +312,40 @@ repo, going forward:
   before tuning.
   http://orguesquimperois.free.fr/organ%20construction%20manual.pdf
 
+## Case/base structural sizing and busker-organ carry rigs (2026-12-31)
+- theplywood.com, "Best Plywood Thickness for Shelves: 1/2 vs 5/8 vs 3/4
+  Inch" — plywood shelf span-vs-thickness chart summarizing APA (The
+  Engineered Wood Association) PDS-2020 minimum design-stiffness values and
+  the common cabinetry sag limit (span/240); basis for this project's
+  adapted 40:1 span:thickness "needs a center brace" threshold for case
+  panels in `docs/design/11-case-and-base-generator.md` (a general-practice
+  shelf-span number, explicitly adapted and not a case-specific engineering
+  calculation — flagged as such in that doc).
+  https://theplywood.com/best-plywood-thickness-for-shelves
+- Dean Organ Builders, "Street Organs, Barrel Organs, Monkey Organs, Busker
+  Organs, Hand Cranked Organs" — describes a hand-turned roll-playing
+  busker organ as light, compact, and carried by shoulder strap; direct
+  confirmation strap-carry is an established, not novel, form factor for
+  this class of instrument.
+  https://deanorganbuilders.co.uk/street_organs1.htm
+- Tim Wagner, "A Wagon for 'Finster'," *Carousel Organ Association of
+  America* journal (COAA), issue #43 — documents a commercial 20-note
+  "bauchorgel" (belly organ) at 12 pounds with a leather neck strap and
+  side crank for mobility, plus the author's own cart-frame build (2x4
+  lumber frame, 1/4in plywood cap, screwed rather than glued fasteners "in
+  case disassembly was needed") — cited only for the documented weight
+  figure and the screwed-not-glued construction choice, not copied as a
+  plan.
+  https://coaa.us/index_archive/Issues_41_to_50/A%20Wagon%20for%20''Finster''_%20Tim%20Wagner,%20_43%20crank%20organ.pdf
+- Melvyn Wright, "The John Smith Busker Organ — Box cart," melright.com —
+  documents a combination storage/transport case-and-cart: external
+  framing, raised base panel, lawn-mower wheels on a steel rod axle
+  retained with washers and hitch-pin clips, and a removable handle held by
+  bolt-and-plywood hand-screws threaded into T-nuts — consulted for the
+  bolted/pinned (not glued) disassembly pattern, same public-commentary
+  basis as the other melright.com citations already in this file.
+  http://melright.com/busker/jsart67.htm
+
 ## Naming check (2026-12-31)
 Collision searches run before naming this repo: "Windwright" (taken, coding-
 education game, different field but same word-shape), "Grindwright" (taken,
