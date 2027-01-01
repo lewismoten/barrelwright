@@ -578,3 +578,18 @@ including explicit honesty caveats (openings are illustrative only, not
 acoustically tested; pipe marks use a placeholder scale ID and a
 deliberately incomplete example; case ornaments are a composition study,
 not a drilling guide).
+
+## Book technical-diagram figures (2027-01-01)
+The 8 technical diagrams requested in GitHub issue #1 (`fig-pipe-anatomy`,
+`fig-windway-registration`, `fig-finger-joint`, `fig-cardboard-net`,
+`fig-bellows-reservoir`, `fig-crank-flywheel`, `fig-case-exploded`,
+`fig-roll-and-spool`, `fig-tuning-jig`) were delivered by Lewis as
+`book/images/fig-*.svg`. Per Lewis's own correction: these were
+**generated directly as SVG markup** (procedurally authored vector paths
+and cross-hatch patterns, the same general technique as `book/print-room/`),
+**not** produced by an AI raster image generator and traced to vector.
+`book/images/NEEDED-IMAGES.md`/`.csv` originally described a
+prompt-to-raster-generator workflow; that text describes only the visual
+target, not the production method actually used for these files — updated
+2027-01-01 to say so plainly. Lewis noted he is doing a further revision
+pass on these SVGs as of this entry.

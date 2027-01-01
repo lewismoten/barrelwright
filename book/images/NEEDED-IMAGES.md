@@ -11,21 +11,34 @@ rows below (`fig-title-plate`, `fig-chapter-opener`) are now marked
 **covered** by that toolkit instead of needing an AI-generated raster
 image — see `NEEDED-IMAGES.csv`'s `status`/`toolkit_asset` columns.
 
+**Update (later same day):** all 8 remaining technical diagrams below have
+also been delivered — as `book/images/fig-*.svg` — and are marked
+**delivered** in `NEEDED-IMAGES.csv`. Provenance note: these were
+**generated directly as SVG markup** (procedurally authored vector paths,
+matching the same general approach as the print-room toolkit), not
+produced by an AI raster image generator and then traced to vector. The
+prompts below describe the look that was targeted, not the production
+method actually used — keep that distinction in mind if you reuse this
+list for a future figure.
+
 What the toolkit does **not** provide — its own README says so directly —
 are labeled mechanical/technical diagrams (a pipe's cross-section, a
-bellows cutaway, an exploded case view). The remaining eight figures below
-are still genuinely needed, styled to match the engraved line-drawing
-plates common in organ-building literature of the 1870s–1910s (Audsley's
-*The Art of Organ-Building*, 1905, is the visual reference point —
-black-and-white, fine cross-hatched shading, labeled leader lines, no
-color, no modern rendering). Each entry below matches a row in
-`NEEDED-IMAGES.csv` — same id, same prompt text, just readable without a
-spreadsheet.
+bellows cutaway, an exploded case view). The 8 figures below were the
+genuinely-needed technical diagrams the toolkit doesn't cover, styled to
+match the engraved line-drawing plates common in organ-building literature
+of the 1870s–1910s (Audsley's *The Art of Organ-Building*, 1905, is the
+visual reference point — black-and-white, fine cross-hatched shading,
+labeled leader lines, no color, no modern rendering). Each entry below
+matches a row in `NEEDED-IMAGES.csv` — same id, same prompt text, just
+readable without a spreadsheet.
 
-Send the prompt text to an image generator (ChatGPT's image tool does this
-style well), save the result as `book/images/<id>.png`, and the book build
-will pick it up automatically in place of the `[MISSING FIGURE]`
-placeholder — no other change needed.
+If you need a new figure beyond this list, either approach works: paste
+the prompt text into an image generator and save a raster result as
+`book/images/<id>.png`, or author SVG markup directly (procedurally or by
+hand) and save it as `book/images/<id>.svg` — the book build handles
+either extension the same way (`book/build.py` rasterizes `.svg` via
+`rsvg-convert` for the PDF pass; both render fine in a browser read of the
+plain Markdown).
 
 ---
 
