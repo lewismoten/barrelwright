@@ -13,6 +13,19 @@ For material options per stage, see `03-materials-matrix.md`. "Generated
 file" below means `tools/pipe_scale` (pipes today; other stages' generators
 are tracked in `docs/progress.md` as not yet built).
 
+**Recommended validation-first order (added, doesn't change the stage list
+below)**: before starting stage 1 "for real," cut and voice one or two
+throwaway pipes — or a small handful spanning the pitch range for more
+confidence — fed by mouth or a simple improvised hand bellows/the
+pressure-test rig, and confirm they speak promptly and hold pitch. Multiple
+independent builder accounts converge on this as the highest-value early
+validation step, since pipe voicing is both the hardest, most by-ear skill in
+the whole project and the cheapest single part to get wrong and redo — see
+`docs/research/07-builder-success-factors.md` section 5 for the full
+reasoning and sources. This is a zero-commitment pass, not a new permanent
+stage; the real stage-1 pipe build (below) still happens first among the
+permanent stages, same as before.
+
 ## 1. Pipes
 Flat-panel rectangular boxes (4 side panels + foot block + cap for stopped
 pipes), dimensions from `tools/pipe_scale/scale.py`. Built and voiced

@@ -198,6 +198,36 @@ Updated as work actually lands — not a roadmap, a status.
         Helmholtz-dot foot label, and the green back-panel ID text — all
         outline/line-only, no solid fills.
 
+- [x] Research: builder success factors beyond the existing failure-modes
+      file — beginner failure points from other COAA journal builder logs
+      and Busker Organ Forum threads not already quoted (bellows-stiffener
+      placement, windway-debris as the real cause of "windy" pipes, a
+      shallow-saw-kerf drilling-alignment trick, why a solo test pipe sounds
+      underwhelming, resist-improvising-mid-build advice); a closer look at
+      bellows/valve gasket material (leather vs. rubberized cloth vs.
+      synthetic cloth, sourceability/repairability/adhesive-compatibility
+      tradeoffs) aimed at the still-unstarted wind-system generator work;
+      what the much larger pipe-organ and player-piano restoration
+      communities' public troubleshooting material adds (dead-note
+      scoping-before-diagnosis, a symptom→cause→fix voicing table, a
+      "listen in order" rank-check heuristic, and a valve-porosity
+      trade-off that corrects a naive "always maximize airtightness"
+      assumption); a set of free household-tool QC checks per stage
+      (playing-card/loyalty-card feeler gauges, a cheap digital caliper,
+      windway-debris blow-test, soap-bubble leak test as a second method
+      alongside the existing ear-tube technique); and a build-order
+      finding, backed by five independent sources, that a first-time
+      builder should voice at least one throwaway pipe on a simple/improvised
+      wind supply **before** starting the real stage-1 pipe build, since
+      voicing is simultaneously the hardest by-ear skill in the project and
+      the cheapest part to get wrong and redo
+      (`docs/research/07-builder-success-factors.md`). Cross-referenced and
+      added a "recommended validation-first order" note to
+      `docs/design/02-build-stages.md`'s overview (no change to the
+      permanent stage ordering itself). All claims cited in
+      `docs/research/sources.md`'s new "Builder success factors" section,
+      free/public sources only, consistent with the existing IP policy.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
