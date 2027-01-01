@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1129.05mm" height="396.34999999999997mm" viewBox="0 0 1129.05 396.34999999999997">
+<rect x="0.0" y="15" width="366.34999999999997" height="366.34999999999997" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="0.0" y="11" font-size="2.6" font-family="sans-serif" fill="black">Top board (366.2x366.2mm, 4.0mm makerspace)</text>
+<line x1="0.0" y1="15" x2="366.34999999999997" y2="15" stroke="green" stroke-width="0.15" stroke-dasharray="2,1"/>
+<text x="1.0" y="13" font-size="2.0" font-family="sans-serif" fill="darkgreen">hinge edge</text>
+<rect x="381.34999999999997" y="15" width="366.34999999999997" height="366.34999999999997" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="381.34999999999997" y="11" font-size="2.6" font-family="sans-serif" fill="black">Bottom board (366.2x366.2mm, 4.0mm makerspace)</text>
+<line x1="381.34999999999997" y1="15" x2="747.6999999999999" y2="15" stroke="green" stroke-width="0.15" stroke-dasharray="2,1"/>
+<text x="382.34999999999997" y="13" font-size="2.0" font-family="sans-serif" fill="darkgreen">hinge edge</text>
+<circle cx="564.525" cy="198.17499999999998" r="29.296" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="564.525" y="231.47099999999998" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">inlet valve (flap check valve, per materials matrix)</text>
+<polyline points="762.6999999999999,15 1129.05,15 1111.05,84.9714227381436 780.6999999999999,84.9714227381436 762.6999999999999,15" fill="none" stroke="red" stroke-width="0.15"/>
+<line x1="767.1999999999999" y1="32.4928556845359" x2="1124.55" y2="32.4928556845359" stroke="blue" stroke-width="0.15" stroke-dasharray="1,1"/>
+<line x1="771.6999999999999" y1="49.9857113690718" x2="1120.05" y2="49.9857113690718" stroke="blue" stroke-width="0.15" stroke-dasharray="1,1"/>
+<line x1="776.1999999999999" y1="67.4785670536077" x2="1115.55" y2="67.4785670536077" stroke="blue" stroke-width="0.15" stroke-dasharray="1,1"/>
+<text x="762.6999999999999" y="11" font-size="2.4" font-family="sans-serif" fill="black">Gusset (unrolled, approx trapezoid) — makerspace tier: makerspace: laser-cut plywood/acrylic + rubber/silicone bladder option</text>
+<text x="762.6999999999999" y="14" font-size="1.9" font-family="sans-serif" fill="black">fold lines = blue dashed; cloth hinge underneath, airtight layer (tape/rubberized cloth/bladder) over it</text>
+<text x="2" y="394.34999999999997" font-size="2.2" font-family="sans-serif" fill="black">Displacement/stroke: 8.05 L at stroke height 60.0mm. Kerf 0.15mm.</text>
+</svg>

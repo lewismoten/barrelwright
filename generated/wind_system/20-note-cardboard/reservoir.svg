@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1592.1999999999998mm" height="245.3mm" viewBox="0 0 1592.1999999999998 245.3">
+<rect x="0.0" y="20" width="280.4" height="200.3" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="0.0" y="16" font-size="2.6" font-family="sans-serif" fill="black">bottom (280.4x200.3mm)</text>
+<rect x="292.4" y="20" width="280.4" height="150.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="292.4" y="16" font-size="2.6" font-family="sans-serif" fill="black">front (280.4x150.0mm)</text>
+<rect x="584.8" y="20" width="280.4" height="150.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="584.8" y="16" font-size="2.6" font-family="sans-serif" fill="black">back (280.4x150.0mm)</text>
+<rect x="877.1999999999999" y="20" width="200.3" height="150.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="877.1999999999999" y="16" font-size="2.6" font-family="sans-serif" fill="black">left (200.3x150.0mm)</text>
+<rect x="1089.5" y="20" width="200.3" height="150.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="1089.5" y="16" font-size="2.6" font-family="sans-serif" fill="black">right (200.3x150.0mm)</text>
+<rect x="1301.8" y="20" width="290.4" height="210.3" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="1301.8" y="16" font-size="2.6" font-family="sans-serif" fill="black">lid (290.4x210.3mm)</text>
+<line x1="1301.8" y1="20" x2="1592.1999999999998" y2="20" stroke="green" stroke-width="0.15" stroke-dasharray="2,1"/>
+<text x="1302.8" y="18" font-size="2.0" font-family="sans-serif" fill="darkgreen">hinge edge</text>
+<circle cx="1519.6" cy="83.09" r="11.216" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="1519.6" y="98.306" font-size="1.8" font-family="sans-serif" fill="black" text-anchor="middle">relief/spill valve (spring-loaded, required — see 03-wind-system-...md)</text>
+<text x="1303.8" y="235.3" font-size="2.0" font-family="sans-serif" fill="black">weighted-top trim load (sprung default + trim): ~1.685 kg over this footprint, per W ~= 5.2*A*P</text>
+<text x="2" y="235.3" font-size="2.2" font-family="sans-serif" fill="black">Material tier: trash — trash/thrift: layered cardboard + cloth hinge + duct-tape seal</text>
+<text x="2" y="239.3" font-size="2.2" font-family="sans-serif" fill="black">Working height 150.0mm, buffer volume 8.42 L, kerf 0.0mm.</text>
+<text x="2" y="243.3" font-size="1.9" font-family="sans-serif" fill="black">Box joints/seams: glue + mechanically-retained lid gasket, not glued (see 03-materials-matrix.md air-tightness notes).</text>
+</svg>

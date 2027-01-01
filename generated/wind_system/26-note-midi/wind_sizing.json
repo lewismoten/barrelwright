@@ -1,0 +1,237 @@
+{
+  "organ_name": "26-note MIDI-playable",
+  "pressure_mm_wc": 35,
+  "max_simultaneous_notes": 26,
+  "pipe_count": 26,
+  "worst_case_chord_pipe_count": 26,
+  "worst_case_chord_midi_notes": [
+    55,
+    57,
+    59,
+    60,
+    62,
+    64,
+    65,
+    67,
+    69,
+    71,
+    72,
+    74,
+    76,
+    77,
+    79,
+    81,
+    83,
+    84,
+    86,
+    88,
+    89,
+    91,
+    93,
+    95,
+    96,
+    98
+  ],
+  "per_pipe_flow_lpm": [
+    {
+      "midi_note": 55,
+      "note_name": "G3",
+      "mouth_width_mm": 80,
+      "windway_gap_mm": 1.92,
+      "flow_lpm": 220.425
+    },
+    {
+      "midi_note": 57,
+      "note_name": "A3",
+      "mouth_width_mm": 69.64,
+      "windway_gap_mm": 1.67,
+      "flow_lpm": 166.896
+    },
+    {
+      "midi_note": 59,
+      "note_name": "B3",
+      "mouth_width_mm": 60.63,
+      "windway_gap_mm": 1.46,
+      "flow_lpm": 127.031
+    },
+    {
+      "midi_note": 60,
+      "note_name": "C4",
+      "mouth_width_mm": 56.57,
+      "windway_gap_mm": 1.36,
+      "flow_lpm": 110.407
+    },
+    {
+      "midi_note": 62,
+      "note_name": "D4",
+      "mouth_width_mm": 49.25,
+      "windway_gap_mm": 1.18,
+      "flow_lpm": 83.398
+    },
+    {
+      "midi_note": 64,
+      "note_name": "E4",
+      "mouth_width_mm": 42.87,
+      "windway_gap_mm": 1.03,
+      "flow_lpm": 63.367
+    },
+    {
+      "midi_note": 65,
+      "note_name": "F4",
+      "mouth_width_mm": 40.0,
+      "windway_gap_mm": 0.96,
+      "flow_lpm": 55.106
+    },
+    {
+      "midi_note": 67,
+      "note_name": "G4",
+      "mouth_width_mm": 34.82,
+      "windway_gap_mm": 0.84,
+      "flow_lpm": 41.974
+    },
+    {
+      "midi_note": 69,
+      "note_name": "A4",
+      "mouth_width_mm": 30.31,
+      "windway_gap_mm": 0.73,
+      "flow_lpm": 31.753
+    },
+    {
+      "midi_note": 71,
+      "note_name": "B4",
+      "mouth_width_mm": 26.39,
+      "windway_gap_mm": 0.63,
+      "flow_lpm": 23.859
+    },
+    {
+      "midi_note": 72,
+      "note_name": "C5",
+      "mouth_width_mm": 24.62,
+      "windway_gap_mm": 0.59,
+      "flow_lpm": 20.845
+    },
+    {
+      "midi_note": 74,
+      "note_name": "D5",
+      "mouth_width_mm": 21.44,
+      "windway_gap_mm": 0.51,
+      "flow_lpm": 15.692
+    },
+    {
+      "midi_note": 76,
+      "note_name": "E5",
+      "mouth_width_mm": 18.66,
+      "windway_gap_mm": 0.45,
+      "flow_lpm": 12.05
+    },
+    {
+      "midi_note": 77,
+      "note_name": "F5",
+      "mouth_width_mm": 17.41,
+      "windway_gap_mm": 0.42,
+      "flow_lpm": 10.493
+    },
+    {
+      "midi_note": 79,
+      "note_name": "G5",
+      "mouth_width_mm": 15.16,
+      "windway_gap_mm": 0.36,
+      "flow_lpm": 7.832
+    },
+    {
+      "midi_note": 81,
+      "note_name": "A5",
+      "mouth_width_mm": 13.2,
+      "windway_gap_mm": 0.32,
+      "flow_lpm": 6.062
+    },
+    {
+      "midi_note": 83,
+      "note_name": "B5",
+      "mouth_width_mm": 11.49,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 4.947
+    },
+    {
+      "midi_note": 84,
+      "note_name": "C6",
+      "mouth_width_mm": 10.72,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 4.615
+    },
+    {
+      "midi_note": 86,
+      "note_name": "D6",
+      "mouth_width_mm": 9.33,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 4.017
+    },
+    {
+      "midi_note": 88,
+      "note_name": "E6",
+      "mouth_width_mm": 9,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 3.875
+    },
+    {
+      "midi_note": 89,
+      "note_name": "F6",
+      "mouth_width_mm": 9,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 3.875
+    },
+    {
+      "midi_note": 91,
+      "note_name": "G6",
+      "mouth_width_mm": 9,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 3.875
+    },
+    {
+      "midi_note": 93,
+      "note_name": "A6",
+      "mouth_width_mm": 9,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 3.875
+    },
+    {
+      "midi_note": 95,
+      "note_name": "B6",
+      "mouth_width_mm": 9,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 3.875
+    },
+    {
+      "midi_note": 96,
+      "note_name": "C7",
+      "mouth_width_mm": 9,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 3.875
+    },
+    {
+      "midi_note": 98,
+      "note_name": "D7",
+      "mouth_width_mm": 9,
+      "windway_gap_mm": 0.3,
+      "flow_lpm": 3.875
+    }
+  ],
+  "total_chord_flow_m3_s": 0.017298179192041945,
+  "total_chord_flow_lpm": 1037.89,
+  "bellows": {
+    "crank_rpm": 60.0,
+    "feeder_count": 2,
+    "stroke_period_s": 1.0,
+    "margin": 1.15,
+    "displacement_per_stroke_liters": 9.946
+  },
+  "reservoir": {
+    "crank_rpm": 60.0,
+    "feeder_count": 2,
+    "gap_seconds": 0.5,
+    "margin": 1.3,
+    "buffer_volume_liters": 11.244
+  },
+  "resonance_hz_at_working_height": 25.97,
+  "warnings": []
+}

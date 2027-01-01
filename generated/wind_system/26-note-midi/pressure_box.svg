@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3689.0mm" height="155.0mm" viewBox="0 0 3689.0 155.0">
+<rect x="0.0" y="20" width="857.5" height="92.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="0.0" y="16" font-size="2.6" font-family="sans-serif" fill="black">bottom (857.5x92.0mm)</text>
+<rect x="872.5" y="20" width="857.5" height="120.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="872.5" y="16" font-size="2.6" font-family="sans-serif" fill="black">front (857.5x120.0mm)</text>
+<rect x="1261.25" y="50.0" width="80.0" height="60.0" fill="none" stroke="cyan" stroke-width="0.15"/>
+<text x="1301.25" y="115.0" font-size="1.8" font-family="sans-serif" fill="black" text-anchor="middle">inspection window (acrylic/plastic-lid, contact-cement seal, retained gasket lid)</text>
+<rect x="1745.0" y="20" width="857.5" height="120.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="1745.0" y="16" font-size="2.6" font-family="sans-serif" fill="black">back (857.5x120.0mm)</text>
+<rect x="2617.5" y="20" width="92.0" height="120.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="2617.5" y="16" font-size="2.6" font-family="sans-serif" fill="black">left (92.0x120.0mm)</text>
+<rect x="2724.5" y="20" width="92.0" height="120.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="2724.5" y="16" font-size="2.6" font-family="sans-serif" fill="black">right (92.0x120.0mm)</text>
+<rect x="2831.5" y="20" width="857.5" height="92.0" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="2831.5" y="16" font-size="2.6" font-family="sans-serif" fill="black">top (857.5x92.0mm)</text>
+<circle cx="2877.5" cy="66.0" r="6.05" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="2877.5" y="76.05" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">G3</text>
+<circle cx="2958.32" cy="66.0" r="5.43" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="2958.32" y="75.43" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">A3</text>
+<circle cx="3029.455" cy="66.0" r="4.89" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3029.455" y="74.89" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">B3</text>
+<circle cx="3094.055" cy="66.0" r="4.645" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3094.055" y="74.645" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">C4</text>
+<circle cx="3152.965" cy="66.0" r="4.205" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3152.965" y="74.205" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">D4</text>
+<circle cx="3205.025" cy="66.0" r="3.82" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3205.025" y="73.82" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">E4</text>
+<circle cx="3252.46" cy="66.0" r="3.65" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3252.46" y="73.65" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">F4</text>
+<circle cx="3295.87" cy="66.0" r="3.34" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3295.87" y="73.34" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">G4</text>
+<circle cx="3334.4350000000004" cy="66.0" r="3.07" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3334.4350000000004" y="73.07" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">A4</text>
+<circle cx="3368.7850000000003" cy="66.0" r="2.835" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3368.7850000000003" y="72.835" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">B4</text>
+<circle cx="3400.29" cy="66.0" r="2.725" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3400.29" y="72.725" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">C5</text>
+<circle cx="3429.3199999999997" cy="66.0" r="2.535" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3429.3199999999997" y="72.535" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">D5</text>
+<circle cx="3455.37" cy="66.0" r="2.37" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3455.37" y="72.37" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">E5</text>
+<circle cx="3479.4049999999997" cy="66.0" r="2.295" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3479.4049999999997" y="72.295" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">F5</text>
+<circle cx="3501.6899999999996" cy="66.0" r="2.16" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3501.6899999999996" y="72.16" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">G5</text>
+<circle cx="3521.8699999999994" cy="66.0" r="2.04" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3521.8699999999994" y="72.04" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">A5</text>
+<circle cx="3540.2149999999992" cy="66.0" r="1.94" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3540.2149999999992" y="71.94" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">B5</text>
+<circle cx="3557.3199999999993" cy="66.0" r="1.895" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3557.3199999999993" y="71.895" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">C6</text>
+<circle cx="3573.344999999999" cy="66.0" r="1.81" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3573.344999999999" y="71.81" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">D6</text>
+<circle cx="3588.509999999999" cy="66.0" r="1.79" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3588.509999999999" y="71.79" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">E6</text>
+<circle cx="3603.509999999999" cy="66.0" r="1.79" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3603.509999999999" y="71.79" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">F6</text>
+<circle cx="3618.509999999999" cy="66.0" r="1.79" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3618.509999999999" y="71.79" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">G6</text>
+<circle cx="3633.509999999999" cy="66.0" r="1.79" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3633.509999999999" y="71.79" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">A6</text>
+<circle cx="3648.509999999999" cy="66.0" r="1.79" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3648.509999999999" y="71.79" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">B6</text>
+<circle cx="3663.509999999999" cy="66.0" r="1.79" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3663.509999999999" y="71.79" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">C7</text>
+<circle cx="3678.509999999999" cy="66.0" r="1.79" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="3678.509999999999" y="71.79" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">D7</text>
+<text x="2" y="145.0" font-size="2.2" font-family="sans-serif" fill="black">Material tier: trash — trash/thrift: layered cardboard + cloth hinge + duct-tape seal</text>
+<text x="2" y="149.0" font-size="2.2" font-family="sans-serif" fill="black">Sized for 26 pipes, footprint 857.5x92.0mm, interior height 120.0mm, kerf 0.0mm.</text>
+<text x="2" y="153.0" font-size="1.9" font-family="sans-serif" fill="black">Each feed hole bored to that note's own computed foot_bore_mm from pipes.json.</text>
+</svg>

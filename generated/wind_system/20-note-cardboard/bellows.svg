@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1087.1999999999998mm" height="382.4mm" viewBox="0 0 1087.1999999999998 382.4">
+<rect x="0.0" y="15" width="352.4" height="352.4" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="0.0" y="11" font-size="2.6" font-family="sans-serif" fill="black">Top board (352.4x352.4mm, 1.2mm trash)</text>
+<line x1="0.0" y1="15" x2="352.4" y2="15" stroke="green" stroke-width="0.15" stroke-dasharray="2,1"/>
+<text x="1.0" y="13" font-size="2.0" font-family="sans-serif" fill="darkgreen">hinge edge</text>
+<rect x="367.4" y="15" width="352.4" height="352.4" fill="none" stroke="red" stroke-width="0.15"/>
+<text x="367.4" y="11" font-size="2.6" font-family="sans-serif" fill="black">Bottom board (352.4x352.4mm, 1.2mm trash)</text>
+<line x1="367.4" y1="15" x2="719.8" y2="15" stroke="green" stroke-width="0.15" stroke-dasharray="2,1"/>
+<text x="368.4" y="13" font-size="2.0" font-family="sans-serif" fill="darkgreen">hinge edge</text>
+<circle cx="543.5999999999999" cy="191.2" r="28.192" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="543.5999999999999" y="223.392" font-size="2.0" font-family="sans-serif" fill="black" text-anchor="middle">inlet valve (flap check valve, per materials matrix)</text>
+<polyline points="734.8,15 1087.1999999999998,15 1069.1999999999998,84.9714227381436 752.8,84.9714227381436 734.8,15" fill="none" stroke="red" stroke-width="0.15"/>
+<line x1="739.3" y1="32.4928556845359" x2="1082.6999999999998" y2="32.4928556845359" stroke="blue" stroke-width="0.15" stroke-dasharray="1,1"/>
+<line x1="743.8" y1="49.9857113690718" x2="1078.1999999999998" y2="49.9857113690718" stroke="blue" stroke-width="0.15" stroke-dasharray="1,1"/>
+<line x1="748.3" y1="67.4785670536077" x2="1073.6999999999998" y2="67.4785670536077" stroke="blue" stroke-width="0.15" stroke-dasharray="1,1"/>
+<text x="734.8" y="11" font-size="2.4" font-family="sans-serif" fill="black">Gusset (unrolled, approx trapezoid) — trash tier: trash/thrift: layered cardboard + cloth hinge + duct-tape seal</text>
+<text x="734.8" y="14" font-size="1.9" font-family="sans-serif" fill="black">fold lines = blue dashed; cloth hinge underneath, airtight layer (tape/rubberized cloth/bladder) over it</text>
+<text x="2" y="380.4" font-size="2.2" font-family="sans-serif" fill="black">Displacement/stroke: 7.45 L at stroke height 60.0mm. Kerf 0.0mm.</text>
+</svg>
