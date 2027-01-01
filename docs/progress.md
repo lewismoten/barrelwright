@@ -228,6 +228,66 @@ Updated as work actually lands — not a roadmap, a status.
       `docs/research/sources.md`'s new "Builder success factors" section,
       free/public sources only, consistent with the existing IP policy.
 
+- [x] Case/panels/base generator (`tools/case_layout/layout.py` + `cli.py`
+      + `svg_export.py`) — computes the pipe-bay layout from a real
+      `pipes.json`, grouping contiguous stopped/open runs into a **stepped**
+      bay (each run gets its own height allowance) specifically as the
+      answer to the stopped→open sounding-length-step open question logged
+      below: run against all 3 example configs' generated `pipes.json`
+      files, the resulting `height_step_mm` was 113.99mm (20-note-cardboard,
+      hardware/trash tiers), 111.47mm (20-note-laser-plywood, makerspace
+      tier), and 22.52mm (26-note-midi) — confirmed non-zero and
+      tier-appropriate, not flattened away. Panel set: base, 2 sides,
+      front, back, plus a separate pressure-box lid (the pressure-box bay
+      itself is a documented placeholder footprint — that generator doesn't
+      exist yet). A structural center-brace check adapts a 40:1
+      span:thickness ratio from general plywood shelf-span practice (cited
+      in `docs/design/11-case-and-base-generator.md` and
+      `docs/research/sources.md`, explicitly flagged as adapted general
+      guidance, not a case-specific calculation) — every example config's
+      width-spanning panels (base/front/back) correctly trip this at every
+      tier for an 850-1000mm-wide case, which the doc explains is expected
+      and names the fix (a center divider/rib). Joint/engrave geometry is
+      **reused directly from** `tools/pipe_scale/svg_export.py` (finger-
+      joint tab math, index-letter convention), not reimplemented, per the
+      task's "consistent builder experience" requirement. An optional
+      motor-mount plate generates only on request, filename-suffixed
+      `_OPTIONAL`, and verified (test + a real generated SVG) to never
+      change the required case dimensions. **Verified this session**: 22/22
+      unit tests passing (`tools/case_layout/tests/test_layout.py` —
+      covers bend-driven height reduction via a forward-looking
+      `bend_angle_deg`/`bend_position_mm` pipe-dict field ahead of
+      `tools/pipe_scale`'s not-yet-built bend support, stepped-bay
+      grouping, bay growth with pipe count and pipe size, the brace
+      threshold, motor-mount additivity, and the two dry-fit checks below);
+      CLI actually run against all 3 example configs' real `pipes.json` at
+      trash/hardware/makerspace tiers (`generated/case/`), output
+      hand-spot-checked (finger-joint polyline present at the makerspace
+      tier, screw-pilot-mark circles at the hardware tier, brace-warning
+      text and dashed centerline on every oversized panel, the motor-mount
+      SVG's `_OPTIONAL` label). Dry-fit jig per
+      `docs/design/02-build-stages.md` stage 13's own test:
+      `verify_square` (standard equal-diagonals carpentry check) and
+      `verify_pipe_bay_fits_all` (walks every real pipe, flags any that
+      doesn't fit its assigned bay region, by name and by how much) —
+      both unit-tested including a deliberately-oversized-pipe regression
+      case. Strap-carry vs small-cart base **design choice only** (both
+      share the same case per `docs/design/02-build-stages.md` stage 14;
+      no mounting-point geometry added to the generator yet), backed by
+      three real busker/barrel-organ references newly added to
+      `docs/research/sources.md` (Dean Organ Builders' strap-carried busker
+      organ, COAA #43's 12lb bauchorgel with neck strap + screwed-not-glued
+      cart frame, melright.com's bolted/pinned box-cart). **Explicitly
+      deferred, not forgotten**: viewer wiring for this stage (a sibling
+      agent was editing `viewer/app.js` concurrently this session, so this
+      task's scope stayed in `tools/`, `docs/`, `generated/` per the task
+      brief — `viewer/index.html` already has a "case/panels" TODO stage
+      row waiting for this), real pressure-box dimensions (placeholder
+      until that generator exists), the strap/cart-mount generator itself
+      (stage 14), and crank-side clearance integration (depends on the
+      not-yet-built crankshaft stage). Documented in
+      `docs/design/11-case-and-base-generator.md`.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -257,8 +317,6 @@ Updated as work actually lands — not a roadmap, a status.
 - [ ] `tools/` script for reservoir/bellows sizing (currently a manual
       calculation described in `docs/research/03-wind-system-bellows-
       reservoir.md`, not yet a script).
-- [ ] Case/panel layout generator (width/clearance computed from the pipe
-      table — described in `docs/design/02-build-stages.md`, not yet built).
 - [ ] Crankshaft clearance-check script.
 - [ ] Roll/barrel/MIDI program generator (the "swappable program reader"
       design is written up; no generator exists yet) — including the
