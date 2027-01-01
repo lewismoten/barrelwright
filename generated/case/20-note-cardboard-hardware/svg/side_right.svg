@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164.0mm" height="628.76mm" viewBox="0 0 164.0 628.76">
+<rect x="10.0" y="10.0" width="144.0" height="608.76" fill="none" stroke="red" stroke-width="0.1"/>
+<circle cx="25.0" cy="25.0" r="1.5" fill="none" stroke="orange" stroke-width="0.1"/>
+<circle cx="139.0" cy="25.0" r="1.5" fill="none" stroke="orange" stroke-width="0.1"/>
+<circle cx="25.0" cy="603.76" r="1.5" fill="none" stroke="orange" stroke-width="0.1"/>
+<circle cx="139.0" cy="603.76" r="1.5" fill="none" stroke="orange" stroke-width="0.1"/>
+<text x="10.0" y="7.0" font-size="3" font-family="sans-serif" fill="black">side_right — 144mm x 609mm, 12.0mm stock</text>
+<line x1="82.0" y1="10.0" x2="82.0" y2="618.76" stroke="green" stroke-width="0.1" stroke-dasharray="2,1"/>
+<text x="83.0" y="314.38" font-size="2.0" font-family="sans-serif" fill="darkgreen">CENTER BRACE REQUIRED — span 609mm / thickness 12.0mm = 50.7:1, over the 40:1 adapted-from-shelf-span-practice limit — add a center brace/divider</text>
+<text x="2" y="626.76" font-size="1.8" font-family="sans-serif" fill="black">Joint style: straight, tier: hardware</text>
+</svg>

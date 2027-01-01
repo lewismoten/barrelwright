@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="40mm" viewBox="0 0 80 40">
+<text x="2" y="6" font-size="2.2" font-family="sans-serif" fill="black">Case corner index marks (mirror when engraving on the inside face):</text>
+<text x="5" y="20" font-size="6" font-family="sans-serif" fill="brown">E</text>
+<text x="5" y="28" font-size="1.8" font-family="sans-serif" fill="black">base-left</text>
+<text x="23" y="20" font-size="6" font-family="sans-serif" fill="brown">F</text>
+<text x="23" y="28" font-size="1.8" font-family="sans-serif" fill="black">left-front</text>
+<text x="41" y="20" font-size="6" font-family="sans-serif" fill="brown">G</text>
+<text x="41" y="28" font-size="1.8" font-family="sans-serif" fill="black">front-right</text>
+<text x="59" y="20" font-size="6" font-family="sans-serif" fill="brown">H</text>
+<text x="59" y="28" font-size="1.8" font-family="sans-serif" fill="black">right-base</text>
+</svg>

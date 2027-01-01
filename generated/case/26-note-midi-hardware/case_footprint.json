@@ -1,0 +1,114 @@
+{
+  "tier": "hardware",
+  "case_width_mm": 1001.51,
+  "case_depth_mm": 144.0,
+  "case_height_mm": 540.65,
+  "pipe_bay": {
+    "total_width_mm": 845.51,
+    "max_depth_mm": 92.0,
+    "max_height_mm": 516.65,
+    "height_step_mm": 22.52,
+    "regions": [
+      {
+        "stopped": true,
+        "pipe_names": [
+          "G3",
+          "A3",
+          "B3",
+          "C4",
+          "D4",
+          "E4",
+          "F4"
+        ],
+        "width_mm": 434.96,
+        "depth_mm": 92.0,
+        "height_mm": 516.65
+      },
+      {
+        "stopped": false,
+        "pipe_names": [
+          "G4",
+          "A4",
+          "B4",
+          "C5",
+          "D5",
+          "E5",
+          "F5",
+          "G5",
+          "A5",
+          "B5",
+          "C6",
+          "D6",
+          "E6",
+          "F6",
+          "G6",
+          "A6",
+          "B6",
+          "C7",
+          "D7"
+        ],
+        "width_mm": 404.55,
+        "depth_mm": 46.82,
+        "height_mm": 494.13
+      }
+    ]
+  },
+  "pressure_box_bay": {
+    "width_mm": 150.0,
+    "depth_mm": 120.0,
+    "height_mm": 80.0,
+    "is_placeholder": true,
+    "note": "Placeholder \u2014 the pressure-box generator doesn't exist yet, see docs/progress.md"
+  },
+  "panels": [
+    {
+      "name": "base",
+      "width_mm": 1001.51,
+      "height_mm": 144.0,
+      "thickness_mm": 12.0,
+      "needs_brace": true,
+      "brace_reason": "span 1002mm / thickness 12.0mm = 83.5:1, over the 40:1 adapted-from-shelf-span-practice limit \u2014 add a center brace/divider"
+    },
+    {
+      "name": "side_left",
+      "width_mm": 144.0,
+      "height_mm": 540.65,
+      "thickness_mm": 12.0,
+      "needs_brace": true,
+      "brace_reason": "span 541mm / thickness 12.0mm = 45.1:1, over the 40:1 adapted-from-shelf-span-practice limit \u2014 add a center brace/divider"
+    },
+    {
+      "name": "side_right",
+      "width_mm": 144.0,
+      "height_mm": 540.65,
+      "thickness_mm": 12.0,
+      "needs_brace": true,
+      "brace_reason": "span 541mm / thickness 12.0mm = 45.1:1, over the 40:1 adapted-from-shelf-span-practice limit \u2014 add a center brace/divider"
+    },
+    {
+      "name": "front",
+      "width_mm": 1001.51,
+      "height_mm": 540.65,
+      "thickness_mm": 12.0,
+      "needs_brace": true,
+      "brace_reason": "span 1002mm / thickness 12.0mm = 83.5:1, over the 40:1 adapted-from-shelf-span-practice limit \u2014 add a center brace/divider"
+    },
+    {
+      "name": "back",
+      "width_mm": 1001.51,
+      "height_mm": 540.65,
+      "thickness_mm": 12.0,
+      "needs_brace": true,
+      "brace_reason": "span 1002mm / thickness 12.0mm = 83.5:1, over the 40:1 adapted-from-shelf-span-practice limit \u2014 add a center brace/divider"
+    },
+    {
+      "name": "pressure_box_lid",
+      "width_mm": 150.0,
+      "height_mm": 120.0,
+      "thickness_mm": 12.0,
+      "needs_brace": false,
+      "brace_reason": "span:thickness 12.5:1, within the 40:1 limit"
+    }
+  ],
+  "motor_mount": null
+}

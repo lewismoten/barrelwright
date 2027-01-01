@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="148.0mm" height="612.76mm" viewBox="0 0 148.0 612.76">
+<rect x="10.0" y="10.0" width="128.0" height="592.76" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="10.0" y="7.0" font-size="3" font-family="sans-serif" fill="black">side_left — 128mm x 593mm, 4.0mm stock</text>
+<line x1="74.0" y1="10.0" x2="74.0" y2="602.76" stroke="green" stroke-width="0.1" stroke-dasharray="2,1"/>
+<text x="75.0" y="306.38" font-size="2.0" font-family="sans-serif" fill="darkgreen">CENTER BRACE REQUIRED — span 593mm / thickness 4.0mm = 148.2:1, over the 40:1 adapted-from-shelf-span-practice limit — add a center brace/divider</text>
+<text x="2" y="610.76" font-size="1.8" font-family="sans-serif" fill="black">Joint style: straight, tier: trash</text>
+</svg>
