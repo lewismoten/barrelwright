@@ -582,6 +582,55 @@ Updated as work actually lands — not a roadmap, a status.
       for this project) in `docs/research/08-note-selection-
       optimization.md`.
 
+- [x] Research: mined 4 public-domain (pre-1929) organ-building books from
+      archive.org's "Organ (Musical instrument) — Construction" subject
+      list Lewis found — George Ashdown Audsley's *The Art of Organ-
+      Building* (1905, `gri_33125010939367`) and *The Organ of the
+      Twentieth Century* (1919, `organoftwentieth00auds`), John W.
+      Hinton's *Practical Organ-Building* (1881, `practicalorganbu00dick_0`),
+      and Edwards' *Organs and Organ Building* (1881,
+      `organsorganbuild00edwa`) — by downloading each `_djvu.txt` OCR
+      transcript (12,600–54,000 lines each) and grepping for voicing/
+      wind-chest/bellows/reservoir/mouth/cut-up/nicking keywords rather
+      than reading cover to cover, per the task's guidance. Every claim
+      tied to a specific book+identifier+URL+line-number in the new
+      `docs/research/09-historical-organ-building-literature.md`, with an
+      explicit OCR-quality caveat section and every number either
+      cross-checked against a second passage/our own `scale.py` physics or
+      flagged as too OCR-garbled to trust precisely (a by-division
+      wind-pressure table, one digit in a quoted period formula). Checked
+      archive.org for an Audsley companion volume under a different
+      identifier (`creator:"Audsley, George Ashdown"` search) — none
+      exists; it's a single-item scan. Real findings, not just trivia:
+      independent period confirmation of our existing 1/4 mouth cut-up
+      default and sprung (not weighted) reservoir choice; a genuinely new,
+      not-yet-built wind-regulation technique (the concussion-bellows, a
+      small spring-loaded auxiliary bellows tapped into the wind-trunk
+      near the pipes to damp fast chord-attack pressure transients faster
+      than the main reservoir can); a named six-factor voicing checklist
+      (our generator already computes 5 of 6 — "character of notching" is
+      the one we don't model); concrete loud/soft pipe-speech
+      troubleshooting (plug the foot-hole if too loud; check the throat/
+      stopper if too soft); and one flagged discrepancy left unresolved
+      (Dickson's 1/3 cut-up for very-low-pressure wind vs. Audsley's 1/4
+      standard — recorded as an open question, not silently picked a
+      winner). **Patched 4 existing docs with cross-references** rather
+      than leaving findings buried in the research file:
+      `docs/design/08-engraving-joints-and-voicing-registration.md`
+      (nicking + a derivable languid-thickness rule, both flagged as not
+      yet implemented), `docs/research/03-wind-system-bellows-reservoir.md`
+      and `docs/design/09-wind-system-generator.md` (the concussion-bellows
+      as a documented, sourced, not-yet-built upgrade path; Robertson's
+      weighted-vs-sprung argument as corroboration), and
+      `docs/research/05-known-failure-modes-and-lessons.md` (the two new
+      troubleshooting branches). `docs/research/sources.md` updated with
+      full citations including which of the 61 subject-list books were
+      deliberately *not* mined this session (and why) for whoever
+      continues this. **No formula, ratio, or config default was changed**
+      based on this research — every finding is either corroboration of an
+      already-independently-derived value, a documented-but-unbuilt future
+      option, or explicitly flagged as too uncertain/out-of-scale to use.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next

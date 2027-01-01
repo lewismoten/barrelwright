@@ -78,6 +78,35 @@ mechanism problem:
   target, reservoir height should stay clear of frequencies near any of the
   organ's own pipe fundamentals, or a struck chord can audibly "pump."
 
+## Historical cross-check: concussion-bellows and weighted-vs-sprung reservoir
+
+George Ashdown Audsley's *The Art of Organ-Building* (1905) — a genuinely
+public-domain primary source, see `docs/research/09-historical-organ-
+building-literature.md` §3 — adds two things worth recording here:
+
+- **The concussion-bellows**: a small auxiliary bellows, pre-tensioned by
+  springs to half-expansion, tapped directly into the wind-trunk between
+  the reservoir and the pipes, specifically to damp *sudden transient*
+  pressure sag/surge (exactly our "chord attack" scenario) faster than the
+  main reservoir's own larger mass/travel can react. Documented, 19th-
+  century, attributed to "Mr. Bishop, Organ Builder, of London." **This is
+  a real candidate addition to `tools/wind_system/` — not built this
+  session** (the source gives the mechanism and placement but no sizing
+  formula for the auxiliary bellows' own spring rate/volume; Audsley
+  himself says it needs case-by-case tuning, not a closed-form size) — see
+  the cross-reference in `docs/design/09-wind-system-generator.md`.
+- **Independent historical confirmation of the sprung-top choice below**:
+  Audsley quotes F. E. Robertson's *Practical Treatise on Organ-Building*
+  making the same "weights lag, springs respond instantaneously" argument
+  this doc already makes from modern sources, with a period worked example
+  (a reservoir supplying "the full organ for 10 seconds" at a 12-inch
+  fall, where a struck chord's top-board has to descend faster than a
+  weight alone can follow, so "the pressure falls" until the spring — not
+  the inertia of a weight — catches up). This doesn't change our design
+  choice (already sprung); it's corroborating evidence the choice matches
+  a documented period engineering argument, not just modern hobbyist
+  practice.
+
 ## Bellows construction
 
 Weighted/sprung wedge bellows are a hinged-board-and-gusset design regardless

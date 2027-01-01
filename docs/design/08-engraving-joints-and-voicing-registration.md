@@ -125,6 +125,34 @@ can produce but a hand saw can't:
    choice to verify by ear on the tuning jig, not a guaranteed-correct
    number.
 
+## Nicking — a real voicing technique this project doesn't implement yet
+
+Historical sources (John W. Hinton, *Practical Organ-Building*, 1881 —
+`docs/research/09-historical-organ-building-literature.md` §1) describe
+**nicking**: a row of small sawtooth notches cut into the languid's
+straight edge (metal pipes) or the block's upper edge (wooden pipes),
+which smooths the wind sheet as it leaves the windway and meets the upper
+lip. Too little nicking and an unvoiced pipe "chirp[s] or whistle[s]
+before its note"; too much and you get "a huskiness or buzzing." Listed
+there alongside scale, mouth height, foot-hole diameter, windway width,
+and wind pressure as one of six factors period voicers treated as
+load-bearing for tone — our generator currently computes the other five
+per pipe but has no nicking feature at all (no notch geometry on the
+languid-register rabbet or the windway shim). **Not implemented this
+session** — flagged here as a real, citable gap, and a plausible future
+addition to the languid-register rabbet (a row of small notches along its
+leading edge) once there's a physical pipe to voice-test the effect on.
+
+## Languid thickness — a derivable rule we currently hard-code
+
+The same source gives a concrete ratio: a languid's front-edge thickness
+should be about 1/4 of the mouth's own cut-up height (`09-historical-...
+md` §2). Today, `languid_thickness_mm` (`ScaleConfig`) is a single flat
+default (1.5mm) applied to every pipe in the rank regardless of its size.
+A future revision could derive it per-pipe from that pipe's own computed
+cut-up instead — flagged as a concrete, sourced improvement, not yet
+implemented (no test coverage change made this session).
+
 None of this replaces the actual tuning/voicing procedure in
 `docs/design/04-tuning-and-verification.md` — a pipe built with every one
 of these registration features still needs to be tuned and voiced on the

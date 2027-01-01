@@ -293,3 +293,16 @@ checked against.
   example configs' computed pipe geometry, not yet checked against a real
   built bellows/reservoir (tracked in `docs/progress.md`; the test/jig
   procedure above is exactly the step that would close that gap).
+- **Concussion-bellows not modeled.** A documented period technique
+  (George Ashdown Audsley, *The Art of Organ-Building*, 1905 — see
+  `docs/research/09-historical-organ-building-literature.md` §3a and
+  `docs/research/03-wind-system-bellows-reservoir.md`'s new cross-check
+  section) is a small auxiliary spring-loaded bellows tapped into the
+  wind-trunk close to the pipes, reacting faster than the main reservoir to
+  a sudden chord-attack transient. This generator only sizes/draws the
+  feeder + main reservoir + pressure box; a concussion-bellows is a real,
+  sourced upgrade path for a build that still "pumps" audibly on a fast
+  chord even after the reservoir-buffer sizing above checks out — not
+  implemented because the source gives no closed-form sizing rule for it
+  (period builders tuned it empirically per instrument), so there's nothing
+  to port into `sizing.py` yet, only the mechanism and its placement.

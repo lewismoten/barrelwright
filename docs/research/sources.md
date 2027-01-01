@@ -484,6 +484,64 @@ twinkle_twinkle_little_star.json`, per the sourcing policy in
   public-domain tune can carry its own separate copyright even when the
   tune's age can't.
 
+## Historical (pre-1929, public-domain) organ-building literature (2026-12-31)
+
+Lewis found that archive.org hosts 61 books under the subject "Organ
+(Musical instrument) — Construction"
+(https://archive.org/search?query=subject%3A%22Organ+%28Musical+instrument%29+--+Construction%22).
+Full OCR text is fetchable directly via
+`https://archive.org/download/<identifier>/<identifier>_djvu.txt`; the
+full list via
+`https://archive.org/advancedsearch.php?q=subject%3A%22Organ%20(Musical%20instrument)%20--%20Construction%22&fl[]=identifier&fl[]=title&fl[]=year&rows=61&output=json`.
+Four books, all published 1881–1919 (well before the 1929 US public-domain
+bright line), were mined this session; full writeup with every claim tied
+to a specific line number in `docs/research/09-historical-organ-building-
+literature.md`.
+
+- George Ashdown Audsley, *The Art of Organ-Building* (1905), identifier
+  `gri_33125010939367`. https://archive.org/details/gri_33125010939367/ —
+  six-factor voicing model corroboration (languid-thickness ratio, 1/4
+  cut-up standard), the concussion-bellows (lines 45184–45237), F. E.
+  Robertson's weighted-vs-sprung-reservoir argument (lines 44617–44624),
+  the direct/inverted-rib mechanism dispute (lines 44656–44673). Checked
+  for a companion volume under a different identifier
+  (`creator:"Audsley, George Ashdown"` search) — none found; this is a
+  single-item scan, not split across volumes.
+- George Ashdown Audsley, *The Organ of the Twentieth Century* (1919),
+  identifier `organoftwentieth00auds`.
+  https://archive.org/details/organoftwentieth00auds — wind-trunk sizing
+  guidance ("capacious and as short and direct as practicable," line
+  37507).
+- John W. Hinton (published as "Dick"), *Practical Organ-Building* (1881),
+  identifier `practicalorganbu00dick_0`.
+  https://archive.org/details/practicalorganbu00dick_0 — the voicing/
+  tuning chapter (lines 5642–6121: six-factor checklist, nicking,
+  wind-gauge/manometer, loud/soft troubleshooting), the bellows/trunk/
+  frame chapter (lines 3729–3995: reservoir/feeder sizing rules of thumb,
+  Cummins's reversed-rib construction, the spring-loaded safety-valve
+  mechanism), the 2-inch-wind cut-up example (line 7473), the wind-trunk
+  mitre-bend note (lines 4070–4078).
+- [Edwards], *Organs and Organ Building* (1881), identifier
+  `organsorganbuild00edwa`. https://archive.org/details/organsorganbuild00edwa
+  — the anemometer/wind-trunk chapter (lines 3955–4064: wind-trunk
+  shortness rule, a by-division wind-pressure table — flagged low-
+  confidence, OCR-garbled digits).
+
+Not mined this session (candidates for future work, deprioritized as
+title/metadata suggests terminology/history/bibliography over construction
+detail): `explanationoforg00lochiala`/`cu31924022420800` (1888, duplicate
+identifiers for the same stop-names book), `reforminorganbui00cassiala`
+(1888 lecture), `organwritingsoth00warmrich` (1898, a bibliography of
+organ literature), `cu31924022450831` (1900 dictionary of organ stops).
+
+OCR quality caveat (applies to every claim sourced to this section): all
+four transcripts have real scanning errors (misread fractions, dropped
+words, garbled digits). Every number cited in `09-historical-organ-
+building-literature.md` is cross-checked against either a second passage
+or our own `tools/pipe_scale/scale.py` physics, or explicitly flagged as
+too OCR-uncertain to use precisely (the by-division pressure table, one
+fraction in Robertson's worked example).
+
 ## Naming check (2026-12-31)
 Collision searches run before naming this repo: "Windwright" (taken, coding-
 education game, different field but same word-shape), "Grindwright" (taken,

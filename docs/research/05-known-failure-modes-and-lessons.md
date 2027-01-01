@@ -118,6 +118,23 @@ our own independent design decisions below.
     `03-wind-system-bellows-reservoir.md` is driven by worst-case simultaneous
     air demand specifically because of reports like this one, not just a
     guess at "probably enough."
+15a. **Concrete period troubleshooting for "too loud" / "too soft" pipes**
+    (John W. Hinton, *Practical Organ-Building*, 1881 — see
+    `docs/research/09-historical-organ-building-literature.md` §1): if a
+    wooden pipe speaks too loud, the period fix is to "plug the foot-hole
+    with neat flat plugs" — i.e. shrink the feed bore, not touch the mouth
+    or cut-up. If a pipe speaks too soft, check (in order) whether the foot
+    bore itself is undersized/malformed, whether "chips [are] left in the
+    throat of the pipe," and whether the stopper (for a stopped pipe) fits
+    well — "ill-fitting stoppers are a fruitful source of defects... refit
+    them in every case of doubt." **Our answer**: add these as explicit
+    branches in the tuning-jig troubleshooting flow alongside the existing
+    debris-check (item built from `07-builder-success-factors.md`) — loud
+    and soft each have a different most-likely first thing to check,
+    neither of which is "re-voice the mouth," which this project's
+    captive-leadscrew/rabbet-registered design makes less easy to casually
+    re-cut than a traditional freehand mouth anyway.
+
 15. **The organ's original designer himself, replying to a builder's measurement
     question, explicitly said he traded traditional airway proportions for
     compactness** — restricting/mazing the bass airway on purpose to keep the
