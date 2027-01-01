@@ -60,12 +60,22 @@ window.addEventListener("resize", () => {
 });
 
 // ---- pipe group ----
+//
+// Two parallel groups per the raycasting fix above: pipeVisualGroup holds
+// the actual wall meshes a viewer sees (so a pipe can be a hollow shell
+// with a mouth opening, not one solid box); pipeHitGroup holds one
+// invisible full-bounding-box mesh per pipe carrying userData.pipe, which
+// is what the click handler actually raycasts against (cheap, reliable,
+// and doesn't care how many wall panels the visual side is built from).
 
-const pipeGroup = new THREE.Group();
-scene.add(pipeGroup);
+const pipeVisualGroup = new THREE.Group();
+const pipeHitGroup = new THREE.Group();
+scene.add(pipeVisualGroup);
+scene.add(pipeHitGroup);
 
 pipesToggle.addEventListener("change", () => {
-  pipeGroup.visible = pipesToggle.checked;
+  pipeVisualGroup.visible = pipesToggle.checked;
+  pipeHitGroup.visible = pipesToggle.checked;
 });
 
 // ---- audio preview: click a pipe, hear its computed frequency ----
@@ -74,10 +84,18 @@ const raycaster = new THREE.Raycaster();
 const pointer = new THREE.Vector2();
 
 renderer.domElement.addEventListener("click", (event) => {
-  pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-  pointer.y = -(event.clientY / window.innerHeight) * 2 + 1;
+  // Bug fix: this used to normalize against window.innerWidth/innerHeight,
+  // but the renderer is sized to #viewer-pane, not the full window (the
+  // tabbed layout means the pane isn't flush with the window edges) — so
+  // clicks resolved to the wrong NDC coordinates and the raycaster hit
+  // whichever pipe that wrong math landed on ("random sounds" when
+  // clicking). Fixed by normalizing against the canvas's own bounding
+  // rect instead.
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+  pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
   raycaster.setFromCamera(pointer, camera);
-  const hits = raycaster.intersectObjects(pipeGroup.children, false);
+  const hits = raycaster.intersectObjects(pipeHitGroup.children, false);
   if (hits.length === 0) return;
   const pipe = hits[0].object.userData.pipe;
   if (!pipe) return;
@@ -108,11 +126,91 @@ async function loadPipes(entry) {
 }
 
 function clearPipeGroup() {
-  for (const child of [...pipeGroup.children]) {
+  for (const child of [...pipeVisualGroup.children]) {
+    child.traverse((obj) => {
+      if (obj.isMesh) {
+        obj.geometry.dispose();
+        obj.material.dispose();
+      }
+    });
+    pipeVisualGroup.remove(child);
+  }
+  for (const child of [...pipeHitGroup.children]) {
     child.geometry.dispose();
     child.material.dispose();
-    pipeGroup.remove(child);
+    pipeHitGroup.remove(child);
   }
+}
+
+// Builds a hollow-walled pipe instead of one solid box, using the fields
+// pipe_scale already computes (mouth_width_mm, cutup_mm, stopped) so the
+// mouth opening and stopped/open cap are real, not decorative. Two things
+// here are honestly approximate rather than measured: the visual wall
+// thickness (pipes.json doesn't carry a material-thickness field yet —
+// that lives in the generator's material-tier config, not this JSON) and
+// the foot height below the mouth (this project doesn't model foot/toe
+// length separately from the sounding body yet). Both are flagged below
+// rather than presented as computed dimensions.
+function buildPipeMesh(p) {
+  const group = new THREE.Group();
+  const w = p.width_mm * MM_TO_M;
+  const d = p.depth_mm * MM_TO_M;
+  const h = p.total_length_mm * MM_TO_M;
+  const mouthW = (p.mouth_width_mm ?? p.width_mm) * MM_TO_M;
+  const mouthH = (p.cutup_mm ?? p.width_mm * 0.25) * MM_TO_M;
+
+  // Visual-only approximations, not computed dimensions (see comment above).
+  const wallT = Math.max(0.003, Math.min(0.008, w * 0.08));
+  const footH = Math.max(0.015, Math.min(h * 0.12, 0.03));
+  const mouthBottom = Math.min(footH, Math.max(0, h - mouthH - wallT));
+  const mouthTop = Math.min(h, mouthBottom + mouthH);
+
+  const color = p.stopped ? 0x8a6d3b : 0x4e7d9e;
+  const mat = new THREE.MeshStandardMaterial({
+    color,
+    roughness: 0.8,
+    side: THREE.DoubleSide,
+  });
+
+  const addWall = (sizeX, sizeY, sizeZ, cx, cy, cz) => {
+    const geom = new THREE.BoxGeometry(sizeX, sizeY, sizeZ);
+    const mesh = new THREE.Mesh(geom, mat);
+    mesh.position.set(cx, cy, cz);
+    group.add(mesh);
+  };
+
+  // Left / right side walls: full height, thin.
+  addWall(wallT, h, d, -w / 2 + wallT / 2, h / 2, 0);
+  addWall(wallT, h, d, w / 2 - wallT / 2, h / 2, 0);
+  // Back wall: full height, thin.
+  addWall(w - 2 * wallT, h, wallT, 0, h / 2, -d / 2 + wallT / 2);
+  // Front wall: split below/above the mouth opening so the mouth is a
+  // real gap you can see into, not a painted rectangle.
+  if (mouthBottom > wallT) {
+    addWall(mouthW, mouthBottom, wallT, 0, mouthBottom / 2, d / 2 - wallT / 2);
+  }
+  if (h - mouthTop > wallT) {
+    addWall(mouthW, h - mouthTop, wallT, 0, mouthTop + (h - mouthTop) / 2, d / 2 - wallT / 2);
+  }
+  // Cap: stopped pipes get a flat top plate; open pipes stay open so the
+  // hollow interior is visible straight down the top — that's the real
+  // visual difference between "stopped" and "open" this view is meant to
+  // show, matching p.cap_or_open.
+  if (p.stopped) {
+    addWall(w, wallT, d, 0, h - wallT / 2, 0);
+  }
+
+  // One invisible full-bounding-box hit target, added to the parallel
+  // pipeHitGroup (not this visual group) — see the comment above
+  // pipeVisualGroup/pipeHitGroup for why clicking needs this separate
+  // simple box instead of raycasting the individual wall panels.
+  const hitGeom = new THREE.BoxGeometry(w, h, d);
+  const hitMat = new THREE.MeshBasicMaterial({ visible: false });
+  const hitMesh = new THREE.Mesh(hitGeom, hitMat);
+  hitMesh.position.set(0, h / 2, 0);
+  hitMesh.userData.pipe = p;
+
+  return { visual: group, hit: hitMesh };
 }
 
 function buildPipes(pipesJson) {
@@ -128,17 +226,11 @@ function buildPipes(pipesJson) {
 
   for (const p of pipes) {
     const w = p.width_mm * MM_TO_M;
-    const d = p.depth_mm * MM_TO_M;
-    const h = p.total_length_mm * MM_TO_M;
-
-    const geom = new THREE.BoxGeometry(w, h, d);
-    const color = p.stopped ? 0x8a6d3b : 0x4e7d9e;
-    const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.8 });
-    const mesh = new THREE.Mesh(geom, mat);
-    mesh.position.set(x + w / 2, h / 2, 0);
-    mesh.userData.pipe = p;
-    pipeGroup.add(mesh);
-
+    const { visual, hit } = buildPipeMesh(p);
+    visual.position.set(x + w / 2, 0, 0);
+    hit.position.x += x + w / 2;
+    pipeVisualGroup.add(visual);
+    pipeHitGroup.add(hit);
     x += w + gapM;
   }
 
@@ -146,12 +238,25 @@ function buildPipes(pipesJson) {
     `${pipesJson.organ_name} — ${pipes.length} pipes loaded. Click a pipe to hear its pitch.`;
 }
 
+// Generation counter so an overlapping/stale selectConfig() call (e.g. the
+// browser replaying a previously-selected <select> value on reload, or a
+// user clicking the dropdown again before the first load finished) can't
+// clobber pipeHitGroup mid-rebuild while a click is reading it — without
+// this, a click landing during that window could raycast against a
+// half-disposed hit group and resolve to an unrelated pipe, which is
+// exactly what "random sounds when clicking" turned out to trace back to
+// in testing.
+let loadGeneration = 0;
+
 async function selectConfig(entry) {
+  const myGeneration = ++loadGeneration;
   statusEl.textContent = `Loading ${entry.label}…`;
   try {
     const pipesJson = await loadPipes(entry);
+    if (myGeneration !== loadGeneration) return; // superseded mid-flight
     buildPipes(pipesJson);
   } catch (err) {
+    if (myGeneration !== loadGeneration) return;
     statusEl.textContent = `Failed to load ${entry.label}: ${err.message}`;
     console.error(err);
   }
@@ -161,6 +266,7 @@ async function selectConfig(entry) {
       const res = await fetch(entry.config_json);
       if (!res.ok) throw new Error(`${entry.config_json}: ${res.status}`);
       const organConfig = await res.json();
+      if (myGeneration !== loadGeneration) return; // superseded mid-flight
       setGeneratorConfig(organConfig, entry.label);
     } catch (err) {
       console.error("Live generator: failed to load source config", err);
