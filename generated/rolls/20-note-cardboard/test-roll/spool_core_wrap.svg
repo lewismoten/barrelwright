@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="186.78759594743863mm" height="154.0mm" viewBox="0 0 186.78759594743863 154.0">
+<rect x="2" y="12" width="182.78759594743863" height="140.0" fill="none" stroke="red" stroke-width="0.1"/>
+<line x1="174.78759594743863" y1="12" x2="174.78759594743863" y2="152.0" stroke="green" stroke-width="0.1" stroke-dasharray="2,1"/>
+<text x="2" y="8" font-size="2.4" font-family="sans-serif" fill="black">core wrap — roll to 55.0mm dia, glue the last 10mm overlap (or substitute a 55.0mm dowel)</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88.18mm" height="88.18mm" viewBox="0 0 88.18 88.18">
+<circle cx="44.09" cy="44.09" r="34.09" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="44.09" cy="44.09" r="3.0" fill="none" stroke="orange" stroke-width="0.15"/>
+<text x="44.09" y="70.18" font-size="3.4" font-family="sans-serif" fill="darkgreen" text-anchor="middle">20-note cardboard starter test roll</text>
+<text x="44.09" y="65.68" font-size="3.4" font-family="sans-serif" fill="darkgreen" text-anchor="middle">20-note / 140mm</text>
+<text x="2" y="86.18" font-size="2.0" font-family="sans-serif" fill="black">end disc — 68.18mm dia, 6.0mm spindle bore</text>
+</svg>

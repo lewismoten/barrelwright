@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="806.36mm" height="94.18mm" viewBox="0 0 806.36 94.18">
+<rect x="0.0" y="10" width="154.0" height="70.18" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="0.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">lid</text>
+<text x="77.0" y="42.84" font-size="3.0" font-family="sans-serif" fill="darkgreen" text-anchor="middle">20-note cardboard starter test roll</text>
+<text x="77.0" y="47.34" font-size="3.0" font-family="sans-serif" fill="darkgreen" text-anchor="middle">20-note / 140mm</text>
+<rect x="164.0" y="10" width="154.0" height="70.18" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="164.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">floor</text>
+<rect x="328.0" y="10" width="154.0" height="70.18" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="328.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">front</text>
+<rect x="492.0" y="10" width="154.0" height="70.18" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="492.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">back</text>
+<rect x="656.0" y="10" width="70.18" height="70.18" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="656.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">left</text>
+<rect x="736.1800000000001" y="10" width="70.18" height="70.18" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="736.1800000000001" y="7" font-size="2.4" font-family="sans-serif" fill="black">right</text>
+<text x="2" y="92.18" font-size="2.0" font-family="sans-serif" fill="black">Joint style: straight (butt) cut</text>
+</svg>

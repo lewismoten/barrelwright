@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170.0mm" height="442.0mm" viewBox="0 0 170.0 442.0">
+<rect x="0" y="15.0" width="140.0" height="412.0" fill="none" stroke="black" stroke-width="0.1"/>
+<text x="2" y="8" font-size="3.0" font-family="sans-serif" fill="black">20-note cardboard starter test roll — 140.0mm roll, 4.0mm holes</text>
+<line x1="0" y1="55.0" x2="4" y2="55.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="56.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">A3</text>
+<line x1="0" y1="69.0" x2="4" y2="69.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="70.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">B3</text>
+<line x1="0" y1="83.0" x2="4" y2="83.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="84.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">C4</text>
+<line x1="0" y1="97.0" x2="4" y2="97.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="98.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">D4</text>
+<line x1="0" y1="111.0" x2="4" y2="111.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="112.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">E4</text>
+<line x1="0" y1="125.0" x2="4" y2="125.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="126.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">F4</text>
+<line x1="0" y1="139.0" x2="4" y2="139.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="140.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">G4</text>
+<line x1="0" y1="153.0" x2="4" y2="153.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="154.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">A4</text>
+<line x1="0" y1="167.0" x2="4" y2="167.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="168.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">B4</text>
+<line x1="0" y1="181.0" x2="4" y2="181.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="182.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">C5</text>
+<line x1="0" y1="195.0" x2="4" y2="195.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="196.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">D5</text>
+<line x1="0" y1="209.0" x2="4" y2="209.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="210.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">E5</text>
+<line x1="0" y1="223.0" x2="4" y2="223.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="224.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">F5</text>
+<line x1="0" y1="237.0" x2="4" y2="237.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="238.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">G5</text>
+<line x1="0" y1="251.0" x2="4" y2="251.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="252.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">A5</text>
+<line x1="0" y1="265.0" x2="4" y2="265.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="266.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">B5</text>
+<line x1="0" y1="279.0" x2="4" y2="279.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="280.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">C6</text>
+<line x1="0" y1="293.0" x2="4" y2="293.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="294.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">D6</text>
+<line x1="0" y1="307.0" x2="4" y2="307.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="308.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">E6</text>
+<line x1="0" y1="321.0" x2="4" y2="321.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="322.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">F6</text>
+<line x1="0" y1="345.0" x2="4" y2="345.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="346.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">A3+D5</text>
+<line x1="0" y1="359.0" x2="4" y2="359.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="360.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">A3+D5+F6</text>
+<line x1="0" y1="373.0" x2="4" y2="373.0" stroke="gray" stroke-width="0.1"/>
+<text x="142.0" y="374.0" font-size="2.2" font-family="sans-serif" fill="darkgreen">F4+D5+B5</text>
+<circle cx="10.0" cy="55.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="16.315789473684212" cy="69.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="22.63157894736842" cy="83.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="28.94736842105263" cy="97.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="35.26315789473684" cy="111.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="41.578947368421055" cy="125.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="47.89473684210526" cy="139.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="54.21052631578947" cy="153.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="60.526315789473685" cy="167.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="66.84210526315789" cy="181.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="73.15789473684211" cy="195.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="79.47368421052632" cy="209.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="85.78947368421052" cy="223.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="92.10526315789474" cy="237.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="98.42105263157895" cy="251.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="104.73684210526316" cy="265.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="111.05263157894737" cy="279.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="117.36842105263158" cy="293.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="123.6842105263158" cy="307.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="130.0" cy="321.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="10.0" cy="345.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="73.15789473684211" cy="345.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="10.0" cy="359.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="73.15789473684211" cy="359.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="130.0" cy="359.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="41.578947368421055" cy="373.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="73.15789473684211" cy="373.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+<circle cx="104.73684210526316" cy="373.0" r="2.0" fill="none" stroke="red" stroke-width="0.15"/>
+</svg>

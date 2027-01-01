@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="809.86mm" height="95.93mm" viewBox="0 0 809.86 95.93">
+<rect x="0.0" y="10" width="154.0" height="71.93" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="0.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">lid</text>
+<text x="77.0" y="41.465" font-size="3.0" font-family="sans-serif" fill="darkgreen" text-anchor="middle">Twinkle Twinkle Little Star ("Ah! vous dirai-je, maman")</text>
+<text x="77.0" y="45.965" font-size="3.0" font-family="sans-serif" fill="darkgreen" text-anchor="middle">0:29</text>
+<text x="77.0" y="50.465" font-size="3.0" font-family="sans-serif" fill="darkgreen" text-anchor="middle">20-note / 140mm</text>
+<rect x="164.0" y="10" width="154.0" height="71.93" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="164.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">floor</text>
+<rect x="328.0" y="10" width="154.0" height="71.93" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="328.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">front</text>
+<rect x="492.0" y="10" width="154.0" height="71.93" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="492.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">back</text>
+<rect x="656.0" y="10" width="71.93" height="71.93" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="656.0" y="7" font-size="2.4" font-family="sans-serif" fill="black">left</text>
+<rect x="737.9300000000001" y="10" width="71.93" height="71.93" fill="none" stroke="red" stroke-width="0.1"/>
+<text x="737.9300000000001" y="7" font-size="2.4" font-family="sans-serif" fill="black">right</text>
+<text x="2" y="93.93" font-size="2.0" font-family="sans-serif" fill="black">Joint style: straight (butt) cut</text>
+</svg>

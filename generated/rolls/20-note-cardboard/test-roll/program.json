@@ -1,0 +1,218 @@
+{
+  "title": "20-note cardboard starter test roll",
+  "roll_width_mm": 140.0,
+  "roll_length_mm": 412.0,
+  "notes": [
+    57,
+    59,
+    60,
+    62,
+    64,
+    65,
+    67,
+    69,
+    71,
+    72,
+    74,
+    76,
+    77,
+    79,
+    81,
+    83,
+    84,
+    86,
+    88,
+    89
+  ],
+  "events": [
+    {
+      "position_mm": 40.0,
+      "notes": [
+        57
+      ],
+      "label": "A3",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 54.0,
+      "notes": [
+        59
+      ],
+      "label": "B3",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 68.0,
+      "notes": [
+        60
+      ],
+      "label": "C4",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 82.0,
+      "notes": [
+        62
+      ],
+      "label": "D4",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 96.0,
+      "notes": [
+        64
+      ],
+      "label": "E4",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 110.0,
+      "notes": [
+        65
+      ],
+      "label": "F4",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 124.0,
+      "notes": [
+        67
+      ],
+      "label": "G4",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 138.0,
+      "notes": [
+        69
+      ],
+      "label": "A4",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 152.0,
+      "notes": [
+        71
+      ],
+      "label": "B4",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 166.0,
+      "notes": [
+        72
+      ],
+      "label": "C5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 180.0,
+      "notes": [
+        74
+      ],
+      "label": "D5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 194.0,
+      "notes": [
+        76
+      ],
+      "label": "E5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 208.0,
+      "notes": [
+        77
+      ],
+      "label": "F5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 222.0,
+      "notes": [
+        79
+      ],
+      "label": "G5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 236.0,
+      "notes": [
+        81
+      ],
+      "label": "A5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 250.0,
+      "notes": [
+        83
+      ],
+      "label": "B5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 264.0,
+      "notes": [
+        84
+      ],
+      "label": "C6",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 278.0,
+      "notes": [
+        86
+      ],
+      "label": "D6",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 292.0,
+      "notes": [
+        88
+      ],
+      "label": "E6",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 306.0,
+      "notes": [
+        89
+      ],
+      "label": "F6",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 330.0,
+      "notes": [
+        57,
+        74
+      ],
+      "label": "A3+D5",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 344.0,
+      "notes": [
+        57,
+        74,
+        89
+      ],
+      "label": "A3+D5+F6",
+      "beats": 1.0
+    },
+    {
+      "position_mm": 358.0,
+      "notes": [
+        65,
+        74,
+        83
+      ],
+      "label": "F4+D5+B5",
+      "beats": 1.0
+    }
+  ]
+}

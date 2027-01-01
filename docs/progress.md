@@ -393,6 +393,56 @@ Updated as work actually lands — not a roadmap, a status.
       generator (would need bellows-stroke geometry from the wind-system
       stage as an input — flagged as a real follow-on, not done here).
 
+- [x] Program-reader/roll generator (`tools/program_reader/roll.py` +
+      `spool_box.py` + `cli.py`) — the standardized test-roll/booklet
+      generator, the manual hole-punch template, and the parametric
+      spool+box, per `docs/design/05-program-readers-and-roll-options.md`.
+      Every roll-geometry dimension is a `RollConfig` field; the default
+      is the documented 140mm-wide/4mm-hole John-Smith-Busker-compatible
+      preset (sourced from a freely-posted gamma/layout text file, not the
+      paid plans — `docs/research/sources.md`), never hardcoded downstream
+      of the config. `build_test_program` emits every configured note once
+      in pitch order plus a few generically-picked chords; `hole_pattern_svg`
+      is the cuttable pattern and `punch_guide_svg` (ruler + crosshairs) is
+      the manual-punch-tier template itself, per `05-...md`'s "the template
+      *is* the generated file." Spool sizing (`spool_box.py`) derives the
+      wound-roll diameter from the standard rolled-stock area relationship
+      and checks the core diameter against the roll material's own
+      configured minimum bend radius (warns, doesn't silently clamp);
+      box dimensions reuse that same wound diameter; both reuse
+      `tools/pipe_scale/svg_export.py`'s existing text/line/rect helpers
+      and finger-joint geometry (`_finger_panel_outline`, `_joint_note`)
+      directly rather than a second implementation, and engrave title/
+      duration/note-count+scale labels on the end disc and box lid.
+      **Verified this session**: `tools/program_reader/tests/test_roll.py`
+      (16/16) and `test_spool_box.py` (14/14) — no-overlap/track-spacing
+      checks on both the documented preset and a deliberately-too-narrow
+      roll, the wound-diameter formula checked against its own closed-form
+      area relationship, the box's real interior (after wall thickness)
+      checked ≥ the wound diameter, and the makerspace-tier box SVG
+      asserted to actually contain the shared finger-joint polyline output
+      (not a silent straight-cut fallback). CLI run against both existing
+      example configs — `generated/rolls/20-note-cardboard/test-roll/`
+      (23 events/28 holes/412mm, 0 warnings), `generated/rolls/20-note-
+      cardboard/twinkle-twinkle/` (trash tier), and `generated/rolls/
+      20-note-laser-plywood/twinkle-twinkle/` (makerspace tier — hand-
+      confirmed the generated `roll_box.svg` actually contains finger-joint
+      `<polyline>` geometry, not a fallback). One real example tune added
+      end to end: `tools/program_reader/tunes/twinkle_twinkle_little_star.json`
+      ("Twinkle, Twinkle, Little Star" / "Ah! vous dirai-je, maman," melody
+      first published 1761, composer unknown — public domain, license
+      verified against Britannica + IMSLP + a detailed print-history blog
+      before adding, sources recorded in `docs/research/sources.md`; the
+      MIDI note sequence is this project's own transcription of the tune's
+      scale-degree pattern, not copied from any one modern edition). Full
+      writeup in `docs/design/12-program-reader-generator.md`, including
+      what's explicitly NOT in scope (the website roll composer, a curated
+      multi-tune library, the semi-automated punch device, real 3D spool/
+      core geometry — all still future work). **Explicitly deferred, not
+      forgotten**: wiring this into `viewer/` (a sibling agent was
+      concurrently editing `viewer/app.js` this session, so this task's
+      scope stayed in `tools/`, `docs/`, `generated/` per the task brief).
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -400,38 +450,29 @@ Updated as work actually lands — not a roadmap, a status.
 
 ## Not started
 
-- [ ] Roll material/spool/box design: plastic roll stock (mylar/PETG, not
-      paper) as the standard rather than premium material, parametric spool
-      (end discs + core, sized to a minimum bend radius check) and roll-box
-      plans with engraved title/duration/scale labeling, and a duration-
-      budget UI in the composer (below) showing running roll length against
-      a target as songs are added — design written up in
-      `docs/design/05-program-readers-and-roll-options.md`, not yet built.
 - [ ] Website roll composer: pick public-domain songs (or upload a MIDI),
       see running length against the roll's physical budget, preview the
       whole arrangement in-browser (not just one pipe), then generate the
       punch file + matching spool/box plans — the natural successor to the
-      existing single-pipe browser generator in `viewer/`, not yet built.
+      existing single-pipe browser generator in `viewer/`, depends on the
+      now-built `tools/program_reader` generator (done, see above) but the
+      web UI itself is not yet built.
 - [ ] Full tune/roll preview player in the viewer (plays an entire
       sequence of notes with timing, not just one pipe at a time on
       click) — the "preview before cut" feature itself, per
-      `docs/design/05-program-readers-and-roll-options.md`. Depends on the
-      roll/barrel/MIDI program generator below existing first (there's no
-      program/sequence data to preview yet, only individual pipe pitches).
+      `docs/design/05-program-readers-and-roll-options.md`. The underlying
+      program/sequence data now exists (`tools/program_reader`, above);
+      this item is specifically the in-viewer playback UI, not yet built.
 - [ ] STL export for 3D-printed pipe/stopper parts (SVG only so far).
 - [ ] Centrifugal/flyball speed-governor part (documented upgrade path in
       `docs/design/10-drivetrain-generator.md`/US Patent 648,193, not
       designed or built) and a connecting-rod-length/hose-barb generator
       (needs bellows-stroke geometry from the wind-system stage wired in
       as an input).
-- [ ] Roll/barrel/MIDI program generator (the "swappable program reader"
-      design is written up; no generator exists yet) — including the
-      standardized test-roll/booklet generator and the manual hole-punch
-      template, both specced in `docs/design/05-program-readers-and-roll-
-      options.md` but not yet built.
-- [ ] A curated set of public-domain example tunes with source+license
-      recorded per file (policy written, no files added yet — see
-      `docs/design/05-program-readers-and-roll-options.md`).
+- [ ] A curated set of *several* public-domain example tunes (only one
+      exists so far — see the program-reader entry above; the sourcing
+      policy from `docs/design/05-program-readers-and-roll-options.md`
+      applies to any future additions the same way).
 - [ ] Name confirmation with Lewis ("Barrelwright" is a working codename,
       collision-checked but not signed off).
 - [ ] A physical prototype of even one pipe, to validate the voicing margin

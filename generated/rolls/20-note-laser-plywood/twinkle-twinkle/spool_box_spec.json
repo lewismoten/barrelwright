@@ -1,0 +1,21 @@
+{
+  "spool": {
+    "core_diameter_mm": 55.0,
+    "end_disc_diameter_mm": 69.93,
+    "spindle_bore_mm": 6.0,
+    "roll_width_mm": 140.0,
+    "wound_diameter_mm": 57.93
+  },
+  "box": {
+    "length_mm": 154.0,
+    "width_mm": 71.93,
+    "height_mm": 71.93,
+    "wall_thickness_mm": 3
+  },
+  "tier": "makerspace",
+  "labels": [
+    "Twinkle Twinkle Little Star (\"Ah! vous dirai-je, maman\")",
+    "0:29",
+    "20-note / 140mm"
+  ]
+}

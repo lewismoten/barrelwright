@@ -1,0 +1,20 @@
+{
+  "spool": {
+    "core_diameter_mm": 55.0,
+    "end_disc_diameter_mm": 68.18,
+    "spindle_bore_mm": 6.0,
+    "roll_width_mm": 140.0,
+    "wound_diameter_mm": 56.18
+  },
+  "box": {
+    "length_mm": 154.0,
+    "width_mm": 70.18,
+    "height_mm": 70.18,
+    "wall_thickness_mm": 3.0
+  },
+  "tier": "trash",
+  "labels": [
+    "20-note cardboard starter test roll",
+    "20-note / 140mm"
+  ]
+}

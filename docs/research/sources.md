@@ -346,6 +346,59 @@ repo, going forward:
   basis as the other melright.com citations already in this file.
   http://melright.com/busker/jsart67.htm
 
+## Program-reader generator: roll geometry preset + example tune (2026-12-31)
+- Wallace Venable, "Smith-20.gam" — a freely-posted Noteur/MIDIBoek gamma
+  (scale/layout) text file, comment: "Layout uses a 140 mm wide roll with
+  4 mm holes." Basis for `tools/program_reader/roll.py`'s
+  `JOHN_SMITH_BUSKER_COMPATIBLE_PRESET` default (140mm roll width, 4mm
+  hole diameter) — a single freely-published dimension pair, not the
+  paid plans themselves and not the actual tracker-bar hole-position
+  table (which this generator does not reproduce; track positions are
+  computed fresh, evenly spaced across the configured width). Consistent
+  with the existing IP policy below: the fact "this format uses 140mm
+  paper and 4mm holes" is public technical commentary, same category as
+  everything else already cited in this file.
+  http://www.wallace-venable.name/mechanical-music/Smith-20-gam.txt
+- Mechanical Music Digest, "20-note Organ Music Roll Dimensions"
+  (2010.04.30.03, Wallace Venable) — general confirmation that 20-note
+  roll dimensions vary by manufacturer/format (110mm/3mm "standard 20er"
+  vs. 140mm/4mm John Smith/Busker format), used only to confirm the
+  140mm/4mm pairing is a real, documented format and not a single typo'd
+  source. https://www.mmdigest.com/archives/Digests/201004/2010.04.30.03.html
+- Paul Senger, "Building the John Smith Organ" (already cited above) —
+  independently confirms the 4mm tracker-hole size (with a larger 6mm
+  variant historically used for the three bass notes, later revised back
+  to 4mm with a slotted hole) for the same John Smith/Busker format.
+
+### Example tune: "Twinkle, Twinkle, Little Star" / "Ah! vous dirai-je, maman"
+Public-domain status verified before adding `tools/program_reader/tunes/
+twinkle_twinkle_little_star.json`, per the sourcing policy in
+`docs/design/05-program-readers-and-roll-options.md`:
+- Britannica, "Ah, vous dirai-je, Maman" — melody first published without
+  words in 1761 in *Les Amusements d'une Heure et Demy* (attributed to
+  Boüin); composer unknown/anonymous.
+  https://www.britannica.com/topic/Ah-vous-dirai-je-Maman
+- Britannica, "Did Mozart Write 'Twinkle, Twinkle, Little Star'?" —
+  explicitly confirms Mozart's K.265/300e variations (c.1780–82) are
+  variations on a pre-existing folk tune, not its composition.
+  https://www.britannica.com/story/did-mozart-write-twinkle-twinkle-little-star
+- IMSLP, "12 Variations on 'Ah, vous dirai-je maman', K.265/300e (Mozart,
+  Wolfgang Amadeus)" — the variations themselves, public domain (Mozart
+  d. 1791).
+  https://imslp.org/wiki/12_Variations_on_%27Ah,_vous_dirai-je_maman%27,_K.265/300e_(Mozart,_Wolfgang_Amadeus)
+- Rebekah Maxner, "Twinkle, Twinkle, Little Star Part III/V" — detailed
+  print-history timeline (1761 first instrumental print, 1774 first print
+  with lyrics as "La Confidence naïve"), cross-checking the Britannica
+  dates.
+  https://rebekah.maxner.ca/2022/04/18/twinkle-twinkle-little-star-part-iii-the-ultimate-guide-to-this-tune-in-our-culture-printables
+- The MIDI note sequence in the tune JSON is this project's own
+  transcription of the tune's well-known scale-degree pattern (transposed
+  to C major, natural notes only, to fit the existing example configs
+  without accidentals) — not copied from any single modern typeset
+  edition's engraving, per `05-...md`'s caution that an *arrangement* of a
+  public-domain tune can carry its own separate copyright even when the
+  tune's age can't.
+
 ## Naming check (2026-12-31)
 Collision searches run before naming this repo: "Windwright" (taken, coding-
 education game, different field but same word-shape), "Grindwright" (taken,

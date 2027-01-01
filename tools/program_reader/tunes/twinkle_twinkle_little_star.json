@@ -1,0 +1,26 @@
+{
+  "title": "Twinkle Twinkle Little Star (\"Ah! vous dirai-je, maman\")",
+  "tempo_bpm": 100,
+  "source": "Melody first published (without words) in 1761 in Les Amusements d'une Heure et Demy, a French garden-party instrumental collection attributed to Bou\u00efn; composer unknown/anonymous. The tune was later used by Mozart for 12 Variations, K.265/300e (c.1781-82) and, in English, became \"Twinkle, Twinkle, Little Star.\"",
+  "license": "Public domain. The melody is a centuries-old anonymous French folk tune (first print 1761) -- no living or identifiable author, and more than 260 years past any possible copyright term under any jurisdiction. This project's own note-for-note MIDI transcription below is a plain mechanical transcription of the well-known tune structure (scale-degree pattern, not copied from any single modern edition/arrangement's engraving), kept in C major with only natural notes so it fits the existing 20-note-cardboard example config without any accidentals.",
+  "sources_checked": [
+    "https://www.britannica.com/topic/Ah-vous-dirai-je-Maman (melody first published 1761, composer unknown)",
+    "https://www.britannica.com/story/did-mozart-write-twinkle-twinkle-little-star (confirms Mozart did not compose the original tune, only variations on it)",
+    "https://imslp.org/wiki/12_Variations_on_'Ah,_vous_dirai-je_maman',_K.265/300e_(Mozart,_Wolfgang_Amadeus) (Mozart's own variations, c.1780-82, public domain)",
+    "https://rebekah.maxner.ca/2022/04/18/twinkle-twinkle-little-star-part-iii-the-ultimate-guide-to-this-tune-in-our-culture-printables (detailed print-history timeline: 1761 first instrumental print, 1774 first print with lyrics)"
+  ],
+  "notes": [
+    {"midi": 60, "beats": 1}, {"midi": 60, "beats": 1}, {"midi": 67, "beats": 1}, {"midi": 67, "beats": 1},
+    {"midi": 69, "beats": 1}, {"midi": 69, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 65, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1},
+    {"midi": 62, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 60, "beats": 2},
+    {"midi": 67, "beats": 1}, {"midi": 67, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 65, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 62, "beats": 2},
+    {"midi": 67, "beats": 1}, {"midi": 67, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 65, "beats": 1},
+    {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 62, "beats": 2},
+    {"midi": 60, "beats": 1}, {"midi": 60, "beats": 1}, {"midi": 67, "beats": 1}, {"midi": 67, "beats": 1},
+    {"midi": 69, "beats": 1}, {"midi": 69, "beats": 1}, {"midi": 67, "beats": 2},
+    {"midi": 65, "beats": 1}, {"midi": 65, "beats": 1}, {"midi": 64, "beats": 1}, {"midi": 64, "beats": 1},
+    {"midi": 62, "beats": 1}, {"midi": 62, "beats": 1}, {"midi": 60, "beats": 2}
+  ]
+}
