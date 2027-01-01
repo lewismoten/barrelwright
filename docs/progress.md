@@ -631,6 +631,51 @@ Updated as work actually lands — not a roadmap, a status.
       already-independently-derived value, a documented-but-unbuilt future
       option, or explicitly flagged as too uncertain/out-of-scale to use.
 
+- [x] **The Barrelwright Manual — remaining 13 book chapters written**
+      (`book/chapters/history-and-precedents.md` through
+      `book/chapters/index.md`, all already listed in
+      `book/manifest.json`'s pre-existing placeholder slots, no manifest
+      edit needed): history/precedents (the paid-plans problem, real
+      historical precedent, the newly-added Audsley-era literature
+      research, narrative not a research dump); a plain-language
+      conceptual-overview chapter (air+pipe=pitch, roll/tracker reading,
+      the crank's three simultaneous jobs); materials and tiers (the
+      three build tiers with real tradeoffs, referencing
+      `book/print-room/` for decoration); one chapter each for the pipes,
+      wind system, drivetrain, case/base, and music subsystems, each
+      citing the real tested generator tools
+      (`tools/pipe_scale`/`wind_system`/`drivetrain`/`case_layout`/
+      `program_reader`) and their actual formulas, flagging unverified
+      physics (bent-pipe pitch correction, nozzle angle, flywheel-weight
+      tradeoff, lip-material cut-up adjustment) exactly as honestly as
+      the project's own design docs do — no formula invented or
+      softened for the book; tuning and verification (the pressure-test
+      jig, the mic-based tuner's own described procedure, the test-roll
+      concept); builder success factors (the real research findings:
+      voicing-before-full-case build order, bellows valve gasket
+      material tradeoffs, household QC checks); an appendix on scales
+      and note layouts (the standard Busker 20-note scale, the real
+      68.1%/44.9% vs. 75.2%/49.9% note-optimization findings, offered
+      only as an alternative, with the methodology's real limits stated);
+      an appendix of further reading, organized by topic, pulling only
+      from `docs/research/sources.md`'s real citations (no invented
+      sources); and a 25-term manual index with chapter cross-references.
+      Every chapter references at least one real figure id from
+      `book/images/NEEDED-IMAGES.md` with standard Markdown image syntax.
+      **Verified this session**: `python3 book/build.py --md-only` shows
+      **0** `[MISSING CHAPTER]` blocks (all 15 non-front-matter chapters
+      present, matching every id in `book/manifest.json`) and 16
+      `[MISSING FIGURE]` placeholders rendering correctly (no real PNGs
+      exist yet, exactly as expected — no broken paths); `python3
+      book/build.py` (full PDF path, `pandoc`+`xelatex`) builds
+      `book/build/barrelwright-book.pdf` successfully end to end, with
+      only non-fatal missing-glyph warnings for a few Unicode math
+      symbols (≈, ρ, ω, π, τ) in monospace code blocks, not a build
+      failure. Every technical claim in the new chapters traces to an
+      existing `docs/research/*.md` or `docs/design/*.md` file already
+      cited in `docs/research/sources.md` — no new research was
+      performed and no new source was invented for the book itself.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
