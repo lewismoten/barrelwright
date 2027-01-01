@@ -17,8 +17,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # allow `from p
 
 from pipe_scale.scale import ScaleConfig, compute_rank, rank_to_dicts, check_monotonic_cutup
 from pipe_scale.svg_export import (
-    pipe_panels_svg, windway_shim_svg, hose_collar_svg, EngraveOptions, JointOptions,
+    pipe_panels_svg, pipe_net_svg, windway_shim_svg, hose_collar_svg, EngraveOptions, JointOptions,
 )
+
+
+def body_tier_for_pipe(pipe, materials: dict) -> str:
+    """Which material-tier key applies to this pipe's body panels.
+
+    docs/design/03-materials-matrix.md gives pipe body a separate
+    treble/bass row (`pipe_body_treble` / `pipe_body_bass`) since bass
+    pipes are usually laminated corrugated even when treble pipes are
+    thin cereal-box board; stopped pipes are the bass-register ones in
+    this generator's convention (see scale.py's stop_below split), so use
+    `pipe_body_bass` for stopped pipes and `pipe_body_treble` for open
+    ones. Defaults to "trash" (the folded-net layout) if unconfigured.
+    """
+    key = "pipe_body_bass" if pipe.stopped else "pipe_body_treble"
+    return materials.get(key, "trash")
 
 
 def validate_config(cfg: dict) -> list[str]:
@@ -116,14 +131,23 @@ def main() -> int:
 
     parts_dir = args.out / "parts"
     parts_dir.mkdir(exist_ok=True)
+    materials = cfg.get("materials", {})
+    net_count = 0
     for p in rank:
-        svg = pipe_panels_svg(p, kerf_mm=kerf, engrave=engrave, joints=joints)
+        tier = body_tier_for_pipe(p, materials)
+        if tier == "trash":
+            svg = pipe_net_svg(p, engrave=engrave)
+            net_count += 1
+        else:
+            svg = pipe_panels_svg(p, kerf_mm=kerf, engrave=engrave, joints=joints)
         (svg_dir / f"{p.midi_note:03d}_{p.note_name}.svg").write_text(svg)
         (parts_dir / f"{p.midi_note:03d}_{p.note_name}_windway_shim.svg").write_text(windway_shim_svg(p))
         (parts_dir / f"{p.midi_note:03d}_{p.note_name}_hose_collar.svg").write_text(hose_collar_svg(p))
 
     print(f"Wrote {len(rank)} pipes to {args.out}")
     print(f"  pipes.json, cutlist.csv, svg/*.svg ({len(rank)} files), parts/*_windway_shim.svg + *_hose_collar.svg")
+    if net_count:
+        print(f"  {net_count}/{len(rank)} pipe(s) used the cardboard folded-net layout (trash-tier body material).")
     if joint_style == "finger" and not is_makerspace:
         print("Note: finger joints requested but no part uses the makerspace material tier — falling back to straight cuts.")
     if warnings:

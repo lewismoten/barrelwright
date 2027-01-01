@@ -18,6 +18,24 @@ python3 -m http.server 8077
 
 Then open `http://localhost:8077/viewer/`.
 
+## Layout: three tabs, not one long scroll
+
+The page is a tabbed app shell (header + a 3-tab nav), not a single
+scrolling page — **3D Viewer**, **Part Generator**, and **Tuner** are each
+their own section, exactly one visible at a time. This replaced an earlier
+layout that stacked all three vertically with no visual separation (3D
+view, then the generator controls, then the tuner at the very bottom with
+no heading hierarchy to tell them apart). Switching tabs is a pure CSS
+`display` toggle driven by a small inline script — nothing is removed from
+the DOM, so every control keeps its state across tab switches: the
+generator's last-picked note/material/SVG preview stays rendered, and the
+tuner keeps listening (if started) even while its tab isn't the active one.
+The one thing that needs explicit handling is the 3D pane's canvas sizing
+(it reads its own `clientWidth`/`clientHeight`, which is 0 while its tab is
+hidden) — switching back to the 3D Viewer tab dispatches a `resize` event
+so `app.js`'s existing resize handler recomputes the canvas/camera
+correctly.
+
 ## What it does
 
 - Reads `viewer/manifest.json` (a list of the generated configs under
@@ -36,8 +54,8 @@ Then open `http://localhost:8077/viewer/`.
   train) — those stages have no cut-file generator yet
   (`tools/pipe_scale` only emits pipes so far), so the viewer deliberately
   shows nothing for them rather than faking placeholder geometry.
-- A **live in-browser single-pipe SVG generator** (the "Live pipe SVG
-  generator" panel below the 3D view): pick a note, a body material, and a
+- A **live in-browser single-pipe SVG generator** (the "Part Generator"
+  tab): pick a note, a body material, and a
   separate lip/languid-edge material, and get an instantly-regenerated
   cuttable SVG with a download button — no server round-trip. This ports
   the physics/panel-layout logic to JS (`viewer/pipe_scale.js`,
@@ -47,6 +65,13 @@ Then open `http://localhost:8077/viewer/`.
   the lip-material cut-up adjustment, which is a labeled rough assumption,
   not a sourced constant). The Python CLI (`tools/pipe_scale/cli.py`) is
   unaffected and remains the batch/offline path for a whole rank at once.
+  Picking the **cardboard/trash body-material tier** switches the
+  generated SVG to a folded-net layout (`pipeNetSvg`/`netLayout` in
+  `viewer/svg_export.js`) instead of the rigid multi-panel layout used by
+  the hardware/makerspace tiers — one piece with fold lines, a single
+  glue/tape seam, and fold-in base flaps, matching how cardboard is
+  actually built (see `docs/design/03-materials-matrix.md` and
+  `tools/pipe_scale/svg_export.py`'s matching Python implementation).
 - A **browser-based tuner** (`viewer/tuner.js`): a "Play reference tone"
   button plus a mic-based live pitch detector (dependency-free
   autocorrelation on an `AnalyserNode` buffer), displaying detected Hz,

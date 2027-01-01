@@ -229,6 +229,161 @@ function jointMarksSvg(panelX) {
   return out;
 }
 
+// --- Cardboard/trash-tier folded net layout ---------------------------------
+// Same reasoning as tools/pipe_scale/svg_export.py's net_layout/pipe_net_svg
+// — a real cardboard builder doesn't cut 4 separate panels + a separate
+// foot block + a separate cap and seal every resulting edge; cardboard is
+// flexible sheet stock, so it's made as a single flat net: front/right/
+// back/left faces in a row, fold lines between them (not joints — one
+// continuous piece), ONE glued/taped seam tab closing the loop, and a
+// base-flap strip below that folds in to close the bottom. Used only for
+// the trash/cardboard body-material tier (see generator.js's tier check);
+// hardware/makerspace keep pipePanelsSvg above, where rigid separate
+// panels + finger joints/rabbets already make sense.
+const NET_FACE_ORDER = ["front", "right", "back", "left"];
+
+export function netLayout(pipe, tabMm) {
+  const w = pipe.width_mm;
+  const d = pipe.depth_mm;
+  const faces = [["front", w], ["right", d], ["back", w], ["left", d]];
+  const faceX = {};
+  const faceW = {};
+  const foldX = [];
+  let x = 0.0;
+  for (const [name, fw] of faces) {
+    faceX[name] = x;
+    faceW[name] = fw;
+    x += fw;
+    foldX.push(x);
+  }
+  const seamX = x;
+  const totalWidth = x + tabMm;
+  const flapH = Math.min(w, d) * 0.5;
+  const bodyH = pipe.total_length_mm;
+  const totalHeight = bodyH + flapH;
+  return { faceX, faceW, foldX, seamX, seamTabMm: tabMm, bodyH, flapH, totalWidth, totalHeight };
+}
+
+/**
+ * One SVG containing the cardboard-tier folded net for a single pipe —
+ * browser port of tools/pipe_scale/svg_export.py's pipe_net_svg. The
+ * foot-label (Helmholtz note) and feed-bore/languid-rabbet features move
+ * onto the back face's base flap (the unfolded region that corresponds to
+ * "bottom and back" once folded) instead of a separate foot panel. Always
+ * renders the mandatory "seal the inside" note, since cardboard is porous
+ * regardless of seam count. Stopped pipes still get a separate cap panel
+ * drawn alongside the net.
+ */
+export function pipeNetSvg(pipe, engrave = {}, tabMm = BODY_MATERIALS.trash.tab_mm) {
+  const eng = { ...DEFAULT_ENGRAVE_OPTIONS, ...engrave };
+  const layout = netLayout(pipe, tabMm);
+  const topMargin = 10.0;
+  const bottomMargin = 14.0;
+  const totalWidth = layout.totalWidth + 20;
+  const totalHeight = topMargin + layout.totalHeight + bottomMargin;
+
+  const svg = [svgHeader(totalWidth, totalHeight)];
+
+  svg.push(rect(0, topMargin, layout.totalWidth, layout.totalHeight));
+  svg.push(text(2, topMargin - 3, `${pipe.note_name} (${pipe.midi_note}) — cardboard folded net, ONE seam`));
+
+  for (const fx of layout.foldX.slice(0, -1)) {
+    svg.push(line(fx, topMargin, fx, topMargin + layout.bodyH, "blue", 0.1, "2,1"));
+  }
+  const seamX = layout.seamX;
+  svg.push(line(seamX, topMargin, seamX, topMargin + layout.totalHeight, "green", 0.1, "3,1"));
+
+  for (const name of NET_FACE_ORDER) {
+    svg.push(text(layout.faceX[name] + 2, topMargin + 5, name, 2.6));
+  }
+
+  const frontX = layout.faceX.front;
+  const frontW = layout.faceW.front;
+  const bodyH = layout.bodyH;
+  const mouthY = topMargin + bodyH - pipe.cutup_mm;
+  svg.push(line(frontX, mouthY, frontX + frontW, mouthY, "blue", 0.1, "2,1"));
+  svg.push(text(frontX + 1, mouthY - 1, `cut-up ${pipe.cutup_mm}mm`, 2.2));
+  const windwayY = topMargin + bodyH - 2;
+  svg.push(line(frontX, windwayY, frontX + frontW, windwayY, "green", 0.1, "1,1"));
+  svg.push(text(frontX + 1, windwayY + 4, "windway gap — set with shim, see jigs/tuning-jig.md", 1.8));
+
+  const backX = layout.faceX.back;
+  const backW = layout.faceW.back;
+  if (eng.backId) {
+    svg.push(
+      text(backX + 2, topMargin + bodyH / 2,
+        `${pipe.note_name}  MIDI ${pipe.midi_note}  ${pipe.frequency_hz} Hz  ${pipe.cap_or_open}`,
+        3.0, "darkgreen")
+    );
+  }
+
+  const flapY = topMargin + bodyH;
+  const flapH = layout.flapH;
+  svg.push(line(0, flapY, layout.seamX, flapY, "green", 0.1, "1.5,1"));
+  for (const name of NET_FACE_ORDER) {
+    const fx = layout.faceX[name];
+    const fw = layout.faceW[name];
+    svg.push(rect(fx, flapY, fw, flapH, "purple"));
+    svg.push(text(fx + 1, flapY + flapH - 1, "fold in + glue/tape", 1.8));
+  }
+
+  const bore = pipe.foot_bore_mm;
+  const boreX = backX + backW / 2 - bore / 2;
+  const boreY = flapY + flapH / 2 - bore / 2;
+  svg.push(rect(boreX, boreY, bore, bore, "orange"));
+  svg.push(text(backX + 2, flapY + flapH / 2 - bore / 2 - 2, `feed bore ${bore}mm`, 2.0));
+
+  const languidRabbetH = pipe.languid_thickness_mm || 0;
+  if (languidRabbetH > 0) {
+    const rabbetY = flapY + 1.5;
+    svg.push(line(backX, rabbetY, backX + backW, rabbetY, "green", 0.1, "1.5,1"));
+    svg.push(rect(backX, rabbetY, backW, languidRabbetH, "green"));
+  }
+
+  if (eng.footNote) {
+    const dotLabel = helmholtzDotLabel(pipe.note_name);
+    svg.push(text(backX + backW / 2, flapY + flapH + 4, dotLabel, 6, "darkgreen", "middle"));
+  }
+
+  const tabW = layout.seamTabMm;
+  svg.push(rect(seamX, topMargin, tabW, layout.totalHeight, "red"));
+  svg.push(
+    text(seamX + tabW / 2, topMargin + bodyH / 2,
+      "glue/tape tab — the ONE seam; fold over and glue/tape to the front face's inside edge",
+      1.6, "black", "middle")
+  );
+  if (eng.jointMarks) {
+    svg.push(text(seamX + 1, topMargin + 4, "S", 3.0, "brown"));
+    svg.push(text(frontX + 1, topMargin + 4, "S", 3.0, "brown"));
+  }
+
+  svg.push(
+    text(2, totalHeight - 8,
+      "SEAL THE INSIDE before folding: cardboard is porous at any seam count — " +
+        "coat the inside face with thinned white glue (1:1 water) or leftover latex " +
+        "paint. See docs/design/03-materials-matrix.md \"Air-tightness and bore-size " +
+        "notes that apply across every tier.\"",
+      2.0, "darkred")
+  );
+  svg.push(
+    text(2, totalHeight - 2,
+      `Cardboard folded net: ${BODY_MATERIALS.trash.thickness_mm}mm stock, ` +
+        `${tabMm}mm glue tab (rough hand-glue allowance, see svg_export.js comments)`,
+      2.0)
+  );
+
+  if (pipe.stopped) {
+    const capW = pipe.width_mm + 4;
+    const capH = pipe.depth_mm + 4;
+    const capX = layout.totalWidth + 10;
+    svg.push(rect(capX, topMargin, capW, capH));
+    svg.push(text(capX, topMargin - 3, `${pipe.note_name} (${pipe.midi_note}) — cap`));
+  }
+
+  svg.push("</svg>\n");
+  return svg.join("");
+}
+
 /**
  * One SVG containing all flat panels for a single pipe, extended with a
  * body-material joint allowance, a lip-material cut-up adjustment, the

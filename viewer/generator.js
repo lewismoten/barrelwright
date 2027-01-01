@@ -10,7 +10,7 @@
 // path for generating a whole rank of pipes at once.
 
 import { computePipe } from "./pipe_scale.js";
-import { pipePanelsSvg, BODY_MATERIALS, LIP_MATERIALS, windwayShimSvg, hoseCollarSvg } from "./svg_export.js";
+import { pipePanelsSvg, pipeNetSvg, BODY_MATERIALS, LIP_MATERIALS, windwayShimSvg, hoseCollarSvg } from "./svg_export.js";
 import { setCurrentTarget } from "./target_pipe.js";
 
 const noteSelect = document.getElementById("gen-note-select");
@@ -101,8 +101,15 @@ function regenerate() {
     backId: engraveBackId.checked,
     jointMarks: engraveJointMarks.checked,
   };
+  // Cardboard/trash tier gets the folded-net layout (one seam, fold-in
+  // base flaps) instead of the rigid multi-panel layout — see
+  // docs/design/03-materials-matrix.md and svg_export.js's netLayout/
+  // pipeNetSvg header comment for why.
+  const isNetLayout = bodyKey === "trash";
   const joints = { style: jointSelect.value || "straight" };
-  const svg = pipePanelsSvg(pipe, bodyKey, lipKey, engrave, joints);
+  const svg = isNetLayout
+    ? pipeNetSvg(pipe, engrave)
+    : pipePanelsSvg(pipe, bodyKey, lipKey, engrave, joints);
 
   currentSvg = svg;
   currentFilename = `${String(pipe.midi_note).padStart(3, "0")}_${pipe.note_name}_${bodyKey}_${lipKey}.svg`;

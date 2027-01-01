@@ -12,6 +12,7 @@ from pipe_scale.scale import (
 from pipe_scale.svg_export import (
     helmholtz_dot_label, finger_count_for_edge, finger_edge_path, JointOptions,
     pipe_panels_svg, EngraveOptions, windway_shim_svg, hose_collar_svg,
+    net_layout, pipe_net_svg, CARDBOARD_TAB_MM,
 )
 
 
@@ -145,6 +146,82 @@ def test_windway_shim_and_hose_collar_svgs_reference_pipe_values():
     collar = hose_collar_svg(p)
     assert f"bore {p.foot_bore_mm}mm" in collar
     assert "STL exporter" in collar  # honestly flags the 3D-geometry gap
+
+
+# --- Cardboard folded-net layout (trash tier) -------------------------------
+
+def test_net_layout_total_width_is_four_faces_plus_one_seam_tab():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)  # square cross-section: width == depth
+    layout = net_layout(p, tab_mm=3.0)
+    # front + right + back + left + the single seam tab, no per-panel
+    # overlap/joint allowance anywhere else (that's the whole point: one
+    # seam, not four).
+    expected_width = p.width_mm + p.depth_mm + p.width_mm + p.depth_mm + 3.0
+    assert abs(layout["total_width"] - expected_width) < 1e-9
+
+
+def test_net_layout_total_height_is_full_pipe_length_plus_base_flap():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    layout = net_layout(p, tab_mm=3.0)
+    expected_flap_h = min(p.width_mm, p.depth_mm) * 0.5
+    assert abs(layout["flap_h"] - expected_flap_h) < 1e-9
+    assert abs(layout["body_h"] - p.total_length_mm) < 1e-9
+    assert abs(layout["total_height"] - (p.total_length_mm + expected_flap_h)) < 1e-9
+
+
+def test_net_layout_fold_line_positions_match_face_boundaries():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(72, [60, 72], cfg)
+    layout = net_layout(p, tab_mm=3.0)
+    w, d = p.width_mm, p.depth_mm
+    # front|right, right|back, back|left, left|seam-tab
+    expected = [w, w + d, w + d + w, w + d + w + d]
+    for actual, exp in zip(layout["fold_x"], expected):
+        assert abs(actual - exp) < 1e-9
+    # the last fold line is also where the seam tab starts
+    assert abs(layout["seam_x"] - layout["fold_x"][-1]) < 1e-9
+
+
+def test_net_layout_single_seam_tab_size_is_passed_through():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    layout = net_layout(p, tab_mm=CARDBOARD_TAB_MM)
+    assert layout["seam_tab_mm"] == CARDBOARD_TAB_MM
+    # exactly one seam's worth of extra material in the whole net — not
+    # four joint allowances like the rigid multi-panel layout would add.
+    bare_perimeter = p.width_mm + p.depth_mm + p.width_mm + p.depth_mm
+    assert abs(layout["total_width"] - bare_perimeter - CARDBOARD_TAB_MM) < 1e-9
+
+
+def test_net_svg_has_exactly_one_seam_and_no_abcd_joint_letters():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    svg = pipe_net_svg(p)
+    assert svg.count('fill="brown"') == 2  # one "S" mark at each side of the one seam
+    assert "ONE seam" in svg
+
+
+def test_net_svg_always_includes_seal_the_inside_note():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    svg = pipe_net_svg(p)
+    assert "SEAL THE INSIDE" in svg
+    assert "docs/design/03-materials-matrix.md" in svg
+
+
+def test_net_svg_foot_note_and_back_id_move_to_back_face_flap():
+    cfg = ScaleConfig(base_width_mm=70, halving_interval_semitones=10)
+    p = compute_pipe(60, [60], cfg)
+    svg_on = pipe_net_svg(p, engrave=EngraveOptions(foot_note=True, back_id=True))
+    svg_off = pipe_net_svg(p, engrave=EngraveOptions(foot_note=False, back_id=False))
+    dot_label = helmholtz_dot_label(p.note_name)
+    assert f">{dot_label}<" in svg_on
+    assert f">{dot_label}<" not in svg_off
+    assert "MIDI" in svg_on and "MIDI" not in svg_off
+    # no separate "foot" panel rectangle/label exists in this layout
+    assert "foot" not in svg_on.lower().replace("windway", "").replace("footprint", "")
 
 
 if __name__ == "__main__":

@@ -4,139 +4,205 @@
 <meta charset="utf-8">
 <title>Barrelwright viewer</title>
 <style>
-  html, body { margin: 0; background: #1b1d22; color: #eee; font-family: system-ui, sans-serif; }
-  #viewer-pane { position: relative; height: 70vh; min-height: 320px; overflow: hidden; }
-  #ui {
-    position: absolute; top: 0; left: 0; z-index: 10; padding: 10px 14px;
-    background: rgba(20,21,26,0.85); border-bottom-right-radius: 8px;
-    max-width: 320px; max-height: 100%; overflow-y: auto;
+  :root {
+    --bg: #1b1d22;
+    --panel-bg: #14151a;
+    --panel-bg-alt: #101114;
+    --border: #333;
+    --text: #eee;
+    --text-dim: #9aa;
+    --accent: #d9a441;
+    --accent-2: #4e7d9e;
   }
-  #ui h1 { font-size: 15px; margin: 0 0 8px; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; height: 100%; }
+  * { box-sizing: border-box; }
+
+  /* ---- App shell: header + tab nav + one visible panel at a time ---- */
+  #app { display: flex; flex-direction: column; min-height: 100vh; }
+
+  #app-header {
+    padding: 14px 20px 10px; border-bottom: 1px solid var(--border);
+    background: var(--panel-bg);
+  }
+  #app-header h1 { font-size: 18px; margin: 0 0 2px; letter-spacing: 0.2px; }
+  #app-header p { font-size: 12px; color: var(--text-dim); margin: 0; max-width: 80ch; }
+
+  #tabs {
+    display: flex; gap: 2px; padding: 0 20px; background: var(--panel-bg);
+    border-bottom: 1px solid var(--border);
+  }
+  #tabs button {
+    appearance: none; border: none; background: transparent; color: var(--text-dim);
+    font-size: 13px; font-weight: 600; padding: 10px 16px; cursor: pointer;
+    border-bottom: 2px solid transparent; border-radius: 0;
+  }
+  #tabs button:hover { color: var(--text); }
+  #tabs button.active { color: var(--text); border-bottom-color: var(--accent); }
+  #tabs button .tab-sub { display: block; font-size: 10px; font-weight: 400; color: var(--text-dim); margin-top: 1px; }
+
+  main { flex: 1; min-height: 0; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .panel-intro {
+    padding: 14px 20px 0;
+  }
+  .panel-intro h2 { font-size: 16px; margin: 0 0 4px; }
+  .panel-intro .experimental { font-size: 11px; color: var(--accent); font-weight: normal; }
+  .panel-intro p { font-size: 12px; color: var(--text-dim); max-width: 74ch; margin: 0 0 10px; }
+
+  /* ---- 3D Viewer tab ---- */
+  #viewer-pane { position: relative; height: 72vh; min-height: 360px; overflow: hidden; }
+  #ui {
+    position: absolute; top: 12px; left: 12px; z-index: 10; padding: 12px 16px;
+    background: rgba(20,21,26,0.9); border-radius: 8px; border: 1px solid var(--border);
+    max-width: 320px; max-height: calc(100% - 24px); overflow-y: auto;
+  }
+  #ui h3 { font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-dim); }
   #ui label { display: block; font-size: 13px; margin: 4px 0; }
   #ui select { width: 100%; margin-bottom: 8px; }
   #stage-toggles { border-top: 1px solid #444; margin-top: 8px; padding-top: 8px; }
   #stage-toggles .todo { opacity: 0.45; }
-  #hint { font-size: 11px; color: #9aa; margin-top: 8px; }
-  #status { position: absolute; bottom: 8px; left: 10px; font-size: 12px; color: #9aa; z-index: 10; }
+  #hint { font-size: 11px; color: var(--text-dim); margin-top: 8px; }
+  #status { position: absolute; bottom: 8px; left: 12px; font-size: 12px; color: var(--text-dim); z-index: 10; }
   canvas { display: block; }
-  #generator-panel {
-    position: relative; z-index: 5; background: #14151a; padding: 14px 18px 24px;
-    border-top: 1px solid #333;
-  }
-  #generator-panel h2 { font-size: 16px; margin: 0 0 6px; }
-  #generator-panel .experimental { font-size: 11px; color: #d9a441; font-weight: normal; }
-  #generator-panel .gen-sub { font-size: 12px; color: #9aa; max-width: 70ch; margin: 0 0 10px; }
+
+  /* ---- Part generator tab ---- */
+  #generator-panel { padding: 0 20px 24px; }
   .gen-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 10px; }
   .gen-controls label { font-size: 12px; display: flex; flex-direction: column; gap: 4px; min-width: 180px; }
   .gen-controls select, .gen-controls input { font-size: 13px; padding: 4px; }
   #gen-download { align-self: center; padding: 6px 14px; cursor: pointer; }
   #gen-download:disabled { opacity: 0.5; cursor: default; }
   #gen-summary { font-size: 12px; color: #cdd; margin-bottom: 8px; }
-  #gen-preview { background: #0d0e11; overflow: auto; max-height: 420px; border: 1px solid #333; }
+  #gen-preview { background: #0d0e11; overflow: auto; max-height: 460px; border: 1px solid var(--border); }
   #gen-preview svg { display: block; max-width: 100%; height: auto; }
-  #tuner-panel {
-    position: relative; z-index: 5; background: #101114; padding: 14px 18px 24px;
-    border-top: 1px solid #333;
-  }
-  #tuner-panel h2 { font-size: 16px; margin: 0 0 6px; }
-  #tuner-panel .gen-sub { font-size: 12px; color: #9aa; max-width: 70ch; margin: 0 0 10px; }
+
+  /* ---- Tuner tab ---- */
+  #tuner-panel { padding: 0 20px 24px; }
   .tuner-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
   .tuner-controls button { font-size: 13px; padding: 7px 14px; cursor: pointer; }
   #tuner-target { font-size: 12px; color: #cdd; margin-bottom: 10px; }
   #tuner-readout { display: flex; gap: 28px; align-items: baseline; margin-bottom: 10px; }
   #tuner-readout .big { font-size: 28px; font-weight: 600; }
-  #tuner-readout .label { font-size: 11px; color: #9aa; display: block; }
-  #tuner-meter { position: relative; height: 24px; background: #0d0e11; border: 1px solid #333; margin-bottom: 8px; }
+  #tuner-readout .label { font-size: 11px; color: var(--text-dim); display: block; }
+  #tuner-meter { position: relative; height: 24px; background: #0d0e11; border: 1px solid var(--border); margin-bottom: 8px; max-width: 480px; }
   #tuner-meter::before {
-    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #4e7d9e;
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--accent-2);
   }
   #tuner-needle {
-    position: absolute; left: 50%; top: 2px; bottom: 2px; width: 3px; background: #d9a441;
+    position: absolute; left: 50%; top: 2px; bottom: 2px; width: 3px; background: var(--accent);
     transition: transform 0.08s linear;
   }
-  #tuner-status { font-size: 12px; color: #9aa; }
+  #tuner-status { font-size: 12px; color: var(--text-dim); }
 </style>
 </head>
 <body>
-<div id="viewer-pane">
-<div id="ui">
-  <h1>Barrelwright viewer</h1>
-  <label for="config-select">Config
-    <select id="config-select"></select>
-  </label>
-  <div id="stage-toggles">
-    <label><input type="checkbox" id="stage-pipes" checked> Pipes (real geometry)</label>
-    <label class="todo"><input type="checkbox" disabled> Pressure box — TODO (no generator yet)</label>
-    <label class="todo"><input type="checkbox" disabled> Bellows / reservoir — TODO (no generator yet)</label>
-    <label class="todo"><input type="checkbox" disabled> Case / panels — TODO (no generator yet)</label>
-    <label class="todo"><input type="checkbox" disabled> Crank / drive train — TODO (no generator yet)</label>
-  </div>
-  <div id="hint">Drag to orbit, scroll to zoom, right-drag/two-finger to pan.
-  Click a pipe to hear its computed pitch.</div>
-</div>
-<div id="status">Loading…</div>
-</div>
+<div id="app">
+  <header id="app-header">
+    <h1>Barrelwright viewer</h1>
+    <p>Three tools for one build: look at the generated pipe geometry, generate a cuttable
+    part on demand, and tune a real pipe against its computed pitch.</p>
+  </header>
 
-<div id="generator-panel">
-  <h2>Live pipe SVG generator <span class="experimental">(experimental)</span></h2>
-  <p class="gen-sub">Config: <span id="gen-config-label">—</span>. Regenerates
-  instantly as you change any control below — this is the browser-based
-  "preview before you cut" path; <code>tools/pipe_scale/cli.py</code> is the
-  separate offline batch path for generating a whole rank at once.</p>
-  <div class="gen-controls">
-    <label>Note (from this config)
-      <select id="gen-note-select"></select>
-    </label>
-    <label>...or free MIDI number (overrides the dropdown)
-      <input type="number" id="gen-free-midi" placeholder="e.g. 60">
-    </label>
-    <label>Body material
-      <select id="gen-body-material"></select>
-    </label>
-    <label>Lip / languid edge material <em>(distinct from body material — see
-      docs/design/03-materials-matrix.md)</em>
-      <select id="gen-lip-material"></select>
-    </label>
-    <label>Joint style <em>(finger/box joint only applies at the makerspace
-      body-material tier — see docs/design/08-engraving-joints-and-voicing-
-      registration.md)</em>
-      <select id="gen-joint-style">
-        <option value="straight" selected>Straight (butt) cut</option>
-        <option value="finger">Finger / box joint (makerspace only)</option>
-      </select>
-    </label>
-    <button id="gen-download" disabled>Download SVG (+ shim + collar)</button>
-  </div>
-  <div class="gen-controls">
-    <label><input type="checkbox" id="gen-engrave-foot-note" checked> Foot: note+octave (Helmholtz dot notation)</label>
-    <label><input type="checkbox" id="gen-engrave-flourish"> Front: decorative flourish (optional, cosmetic)</label>
-    <label><input type="checkbox" id="gen-engrave-back-id" checked> Back: full ID (note/MIDI/frequency/open-or-stopped)</label>
-    <label><input type="checkbox" id="gen-engrave-joint-marks" checked> Inside edges: joint index marks (A/B/C/D)</label>
-  </div>
-  <div id="gen-summary"></div>
-  <div id="gen-preview"></div>
-</div>
+  <nav id="tabs">
+    <button type="button" data-tab="tab-viewer" class="active">3D Viewer<span class="tab-sub">orbit / inspect</span></button>
+    <button type="button" data-tab="tab-generator">Part Generator<span class="tab-sub">pipe SVG, live</span></button>
+    <button type="button" data-tab="tab-tuner">Tuner<span class="tab-sub">mic + reference tone</span></button>
+  </nav>
 
-<div id="tuner-panel">
-  <h2>Tuner</h2>
-  <p class="gen-sub">Implements the pitch-verification procedure in
-  <code>docs/design/04-tuning-and-verification.md</code> and
-  <code>jigs/tuning-jig.md</code> — compare the real pipe (mic input) against
-  a reference pitch, trim a little, retest. Mic access is only requested
-  when you click "Start tuner" below, never on page load.</p>
-  <div id="tuner-target">Target: none selected yet — click a pipe in the 3D
-  view or pick a note in the generator panel above.</div>
-  <div class="tuner-controls">
-    <button id="tuner-play-ref">Play reference tone</button>
-    <button id="tuner-start">Start tuner / enable microphone</button>
-  </div>
-  <div id="tuner-readout">
-    <div><span class="label">Detected pitch</span><span class="big" id="tuner-freq">—</span></div>
-    <div><span class="label">Nearest note</span><span class="big" id="tuner-note">—</span></div>
-    <div><span class="label">Offset from target</span><span class="big" id="tuner-cents">—</span></div>
-  </div>
-  <div id="tuner-meter"><div id="tuner-needle"></div></div>
-  <div id="tuner-status">Idle — click "Start tuner" to begin.</div>
+  <main>
+    <section id="tab-viewer" class="tab-panel active">
+      <div id="viewer-pane">
+        <div id="ui">
+          <h3>Config &amp; stages</h3>
+          <label for="config-select">Config
+            <select id="config-select"></select>
+          </label>
+          <div id="stage-toggles">
+            <label><input type="checkbox" id="stage-pipes" checked> Pipes (real geometry)</label>
+            <label class="todo"><input type="checkbox" disabled> Pressure box — TODO (no generator yet)</label>
+            <label class="todo"><input type="checkbox" disabled> Bellows / reservoir — TODO (no generator yet)</label>
+            <label class="todo"><input type="checkbox" disabled> Case / panels — TODO (no generator yet)</label>
+            <label class="todo"><input type="checkbox" disabled> Crank / drive train — TODO (no generator yet)</label>
+          </div>
+          <div id="hint">Drag to orbit, scroll to zoom, right-drag/two-finger to pan.
+          Click a pipe to hear its computed pitch.</div>
+        </div>
+        <div id="status">Loading…</div>
+      </div>
+    </section>
+
+    <section id="tab-generator" class="tab-panel">
+      <div class="panel-intro">
+        <h2>Live pipe SVG generator <span class="experimental">(experimental)</span></h2>
+        <p>Config: <span id="gen-config-label">—</span>. Regenerates
+        instantly as you change any control below — this is the browser-based
+        "preview before you cut" path; <code>tools/pipe_scale/cli.py</code> is the
+        separate offline batch path for generating a whole rank at once.</p>
+      </div>
+      <div id="generator-panel">
+        <div class="gen-controls">
+          <label>Note (from this config)
+            <select id="gen-note-select"></select>
+          </label>
+          <label>...or free MIDI number (overrides the dropdown)
+            <input type="number" id="gen-free-midi" placeholder="e.g. 60">
+          </label>
+          <label>Body material
+            <select id="gen-body-material"></select>
+          </label>
+          <label>Lip / languid edge material <em>(distinct from body material — see
+            docs/design/03-materials-matrix.md)</em>
+            <select id="gen-lip-material"></select>
+          </label>
+          <label>Joint style <em>(finger/box joint only applies at the makerspace
+            body-material tier — see docs/design/08-engraving-joints-and-voicing-
+            registration.md)</em>
+            <select id="gen-joint-style">
+              <option value="straight" selected>Straight (butt) cut</option>
+              <option value="finger">Finger / box joint (makerspace only)</option>
+            </select>
+          </label>
+          <button id="gen-download" disabled>Download SVG (+ shim + collar)</button>
+        </div>
+        <div class="gen-controls">
+          <label><input type="checkbox" id="gen-engrave-foot-note" checked> Foot: note+octave (Helmholtz dot notation)</label>
+          <label><input type="checkbox" id="gen-engrave-flourish"> Front: decorative flourish (optional, cosmetic)</label>
+          <label><input type="checkbox" id="gen-engrave-back-id" checked> Back: full ID (note/MIDI/frequency/open-or-stopped)</label>
+          <label><input type="checkbox" id="gen-engrave-joint-marks" checked> Inside edges / seam: joint index marks</label>
+        </div>
+        <div id="gen-summary"></div>
+        <div id="gen-preview"></div>
+      </div>
+    </section>
+
+    <section id="tab-tuner" class="tab-panel">
+      <div class="panel-intro">
+        <h2>Tuner</h2>
+        <p>Implements the pitch-verification procedure in
+        <code>docs/design/04-tuning-and-verification.md</code> and
+        <code>jigs/tuning-jig.md</code> — compare the real pipe (mic input) against
+        a reference pitch, trim a little, retest. Mic access is only requested
+        when you click "Start tuner" below, never on page load.</p>
+      </div>
+      <div id="tuner-panel">
+        <div id="tuner-target">Target: none selected yet — click a pipe in the 3D
+        view or pick a note in the generator panel.</div>
+        <div class="tuner-controls">
+          <button id="tuner-play-ref">Play reference tone</button>
+          <button id="tuner-start">Start tuner / enable microphone</button>
+        </div>
+        <div id="tuner-readout">
+          <div><span class="label">Detected pitch</span><span class="big" id="tuner-freq">—</span></div>
+          <div><span class="label">Nearest note</span><span class="big" id="tuner-note">—</span></div>
+          <div><span class="label">Offset from target</span><span class="big" id="tuner-cents">—</span></div>
+        </div>
+        <div id="tuner-meter"><div id="tuner-needle"></div></div>
+        <div id="tuner-status">Idle — click "Start tuner" to begin.</div>
+      </div>
+    </section>
+  </main>
 </div>
 
 <script type="importmap">
@@ -150,5 +216,30 @@
 <script type="module" src="generator.js"></script>
 <script type="module" src="tuner.js"></script>
 <script type="module" src="app.js"></script>
+<script>
+  // Tab switching — plain script (no module deps) so it works regardless of
+  // load order with the module scripts above; every control those scripts
+  // bind to stays in the DOM at all times (just hidden via CSS), so no
+  // state is lost switching tabs: the 3D scene keeps running, the
+  // generator's last SVG stays rendered, the tuner's mic session (if
+  // started) keeps listening in the background tab.
+  (function () {
+    const buttons = Array.from(document.querySelectorAll("#tabs button"));
+    const panels = Array.from(document.querySelectorAll(".tab-panel"));
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.tab;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        panels.forEach((p) => p.classList.toggle("active", p.id === targetId));
+        if (targetId === "tab-viewer") {
+          // The 3D pane is sized from its own clientWidth/clientHeight at
+          // render time; while its tab is hidden that's 0, so force a
+          // resize recompute the moment it becomes visible again.
+          window.dispatchEvent(new Event("resize"));
+        }
+      });
+    });
+  })();
+</script>
 </body>
 </html>

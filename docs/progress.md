@@ -443,6 +443,100 @@ Updated as work actually lands — not a roadmap, a status.
       concurrently editing `viewer/app.js` this session, so this task's
       scope stayed in `tools/`, `docs/`, `generated/` per the task brief).
 
+- [x] Cardboard/trash-tier folded-net pipe-body layout (`tools/pipe_scale/
+      svg_export.py`'s `net_layout`/`pipe_net_svg`, `viewer/svg_export.js`'s
+      `netLayout`/`pipeNetSvg`, wired into `tools/pipe_scale/cli.py` and
+      `viewer/generator.js`) — a real fix for Lewis's build feedback that
+      generating 4 separate rectangular side panels + a separate foot +
+      a separate cap for cardboard is wrong (it demands sealing every
+      resulting edge/corner); a real cardboard builder folds a single net
+      with one glued/taped seam, the way cardboard ducts/boxes are
+      actually made. Layout: front/right/back/left faces laid out in a
+      row (widths from the pipe's own `width_mm`/`depth_mm`), blue dashed
+      fold lines between them (not joints — one continuous piece), a
+      single glue/tape seam tab (`tab_mm` = 2x the cardboard tier's
+      1.5mm stock, matching the existing `BODY_MATERIALS.trash` rule of
+      thumb) closing the loop, and one continuous base-flap strip below
+      the whole row (half the narrower of width/depth) that folds in to
+      close the bottom — replacing the separate foot block entirely. The
+      foot-label (Helmholtz dot note) and the feed-bore/languid-rabbet
+      features that used to live on that separate foot panel now render
+      on the back face's base flap (the unfolded region that corresponds
+      to "bottom and back" once folded); back-ID stays on the back face,
+      unchanged. Only the single seam gets an index mark ("S" on both
+      sides), not the four A/B/C/D joint letters the rigid multi-panel
+      layout needs. A mandatory "SEAL THE INSIDE" note is always rendered
+      on the net itself (not just in docs), cross-referencing
+      `docs/design/03-materials-matrix.md`'s existing air-tightness
+      section, since cardboard is porous regardless of seam count.
+      Hardware/makerspace tiers are completely unaffected — they keep
+      `pipe_panels_svg`/`pipePanelsSvg`'s existing multi-panel layout,
+      where rigid separate panels + finger joints/rabbets genuinely make
+      sense and are what `docs/design/08-...md` assumes. Per-pipe tier
+      selection in `cli.py` (`body_tier_for_pipe`) reads
+      `materials.pipe_body_bass` for stopped pipes and
+      `materials.pipe_body_treble` for open ones (per the materials
+      matrix's separate treble/bass body rows), defaulting to "trash";
+      in the viewer, the existing body-material dropdown itself picks the
+      layout (`generator.js` routes to `pipeNetSvg` when the selected
+      body tier is "trash"). **Verified this session**: 7 new unit tests
+      (`tools/pipe_scale/tests/test_scale.py`, 23/23 passing total) cover
+      the net-layout math directly (total net width = 4 faces + 1 seam
+      tab, total height = full pipe length + base-flap height, each fold
+      line's x position, the seam tab's size) and the rendered SVG (no
+      A/B/C/D joint letters, exactly 2 "S" seam marks, the seal-inside
+      note always present, foot-note/back-ID correctly on the back
+      face's flap/body). Regenerated the real `20-note-cardboard.json`
+      example with `cli.py` — all 20 pipes (100% trash-tier pipe body in
+      that config) routed to the net layout, confirmed via the CLI's own
+      "20/20 pipe(s) used the cardboard folded-net layout" summary line;
+      hand-inspected `060_C4.svg`'s markup (one outer cut rect, 4 fold
+      lines, front mouth/windway on the front face, back ID on the back
+      face, 4 base-flap rectangles, feed bore + languid rabbet + "C" foot
+      note on the back face's flap, single seam tab + 2 "S" marks, the
+      seal-inside text, a separate cap panel since C4 is stopped in this
+      config) — every number and placement checked by hand against the
+      pipe's own `pipes.json` values. Regenerated the laser-plywood
+      example too (100% makerspace-tier pipe body) and confirmed it still
+      produces the old finger-jointed multi-panel SVGs unchanged, proving
+      the tier gating doesn't affect non-cardboard builds. Cross-checked
+      the JS port directly in Node (`netLayout`/`pipeNetSvg` against the
+      same pipe values) and in a real browser (viewer's generator panel,
+      body material defaulted to the cardboard config's trash tier,
+      `gen-preview`'s live SVG markup inspected and matches the Python
+      output's geometry).
+
+- [x] Viewer UI restructure (`viewer/index.html`) — fixed Lewis's "very,
+      very confusing... we've got a tuner at the bottom?" feedback: the
+      page was one long undifferentiated scroll (3D viewer, then pipe SVG
+      generator, then tuner, stacked with no visual separation). Replaced
+      with a tabbed app shell: a header, a 3-tab nav (3D Viewer / Part
+      Generator / Tuner, each with a one-line subtitle), and one visible
+      section at a time via a plain `display:none`/`display:block` CSS
+      toggle driven by a small inline script (no framework, no build
+      step). Every existing control, element ID, and piece of
+      functionality is preserved exactly — orbit/zoom/pan, the config
+      dropdown, stage-visibility toggles, note/material/joint-style/
+      engrave-layer controls, the download button, and the tuner's
+      play-reference/start-tuner/readout controls all still work, since
+      `app.js`/`generator.js`/`tuner.js` bind to the same element IDs and
+      nothing is removed from the DOM (just hidden), so switching tabs
+      never loses generator or tuner state. The one real risk of this
+      approach — the 3D pane being sized from its own `clientWidth`/
+      `clientHeight`, which is 0 while its tab is hidden — is handled by
+      dispatching a `resize` event the moment the 3D Viewer tab becomes
+      active again. **Verified this session in a real browser**: loaded
+      the restructured page (screenshot inspected), switched to Part
+      Generator (body material, note, and the live SVG preview all
+      carried over correctly, screenshot confirmed the folded-net preview
+      rendering, not 4 flat rectangles), switched to Tuner (correctly
+      showed the generator panel's last-picked pipe, A3/MIDI 57/220 Hz,
+      as the target — state genuinely shared across tabs, not reset),
+      then switched back to 3D Viewer and confirmed via CDP mouse-drag +
+      screenshot that OrbitControls still rotates the scene correctly
+      after the tab round-trip (no broken canvas sizing, no stuck/blank
+      render). `viewer/README.md` updated to describe the tabbed layout.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next

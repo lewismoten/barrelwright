@@ -172,6 +172,235 @@ def _flourish_svg(x_cursor, top_y, w, h):
 JOINT_LETTERS = ["A", "B", "C", "D"]  # front-right, right-back, back-left, left-front
 
 
+# --- Cardboard/trash-tier folded net layout ---------------------------------
+# Per Lewis's real-world build feedback: a cardboard builder does not cut 4
+# separate rectangles + a separate foot block + a separate cap and then seal
+# every resulting edge — that's how a *rigid-panel* (hardware/makerspace)
+# build is assembled, where separate pieces genuinely make sense because the
+# material is stiff enough to hold its own corners and the joints are
+# engineered (finger/box joints, docs/design/08-...md). Cardboard is the
+# opposite: it's flexible sheet stock, so the way builders actually make
+# cardboard ducts/boxes is a single flat net — one piece, scored at fold
+# lines, wrapped around into a tube, closed with exactly ONE glued/taped
+# seam, with integrated flaps folded in to close the bottom. This section
+# is that layout, used only for the trash/cardboard material tier (see
+# cli.py's per-pipe material-tier selection and docs/design/03-materials-
+# matrix.md). Hardware and makerspace tiers keep the existing multi-panel
+# layout above, where rigid separate panels + finger joints/rabbets already
+# make sense and are assumed by docs/design/08-...md.
+CARDBOARD_THICKNESS_MM = 1.5  # matches viewer/svg_export.js's BODY_MATERIALS.trash
+CARDBOARD_TAB_MM = CARDBOARD_THICKNESS_MM * 2.0  # same "2x material thickness" rule of
+# thumb as the multi-panel layout's glued-overlap tab — see viewer/svg_export.js's
+# header comment; not a sourced constant, just a sane hand-glue-by-hand allowance.
+
+NET_FACE_ORDER = ["front", "right", "back", "left"]  # order the net wraps around
+
+
+def net_layout(pipe: PipeSpec, tab_mm: float = CARDBOARD_TAB_MM) -> dict:
+    """
+    Pure geometry for the cardboard folded-net layout — kept separate from
+    SVG string-building so it's directly unit-testable (see
+    tests/test_scale.py's net-layout tests).
+
+    Four faces (front, right, back, left) laid out left to right in a single
+    row, each face's width taken from the pipe's own width/depth (square
+    cross-section, so front/back use width_mm and left/right use depth_mm —
+    this generalizes correctly even if that ever stops being true). A single
+    glue/tape seam tab of width `tab_mm` closes the loop after the last
+    face (wraps around to meet the front face's inside edge). Below the
+    full row, one continuous base-flap strip of height `flap_h` (half the
+    narrower of width/depth, a sane fold-in-and-overlap allowance) folds in
+    from every face to close the bottom, in place of a separate foot block.
+
+    Returns a dict with:
+      face_x: {name: x_offset_mm} — left edge of each face
+      face_w: {name: width_mm}
+      fold_x: [x, x, x, x] — the 4 vertical fold-line x positions (the last
+               one is also the seam boundary, where the face meets the tab)
+      seam_x: x position where the glue tab starts (== fold_x[-1])
+      seam_tab_mm: the tab's own width
+      body_h: height of the 4 side faces (the full pipe length — no
+               separate foot block in this layout)
+      flap_h: height of the base-flap strip below the faces
+      total_width / total_height: the net's full bounding box (mm), not
+               counting margins — callers add their own label margin
+    """
+    w = pipe.width_mm
+    d = pipe.depth_mm
+    faces = [("front", w), ("right", d), ("back", w), ("left", d)]
+    face_x: dict[str, float] = {}
+    face_w: dict[str, float] = {}
+    fold_x: list[float] = []
+    x = 0.0
+    for name, fw in faces:
+        face_x[name] = x
+        face_w[name] = fw
+        x += fw
+        fold_x.append(x)
+    seam_x = x
+    total_width = x + tab_mm
+    flap_h = min(w, d) * 0.5
+    body_h = pipe.total_length_mm
+    total_height = body_h + flap_h
+    return {
+        "face_x": face_x,
+        "face_w": face_w,
+        "fold_x": fold_x,
+        "seam_x": seam_x,
+        "seam_tab_mm": tab_mm,
+        "body_h": body_h,
+        "flap_h": flap_h,
+        "total_width": total_width,
+        "total_height": total_height,
+    }
+
+
+def pipe_net_svg(
+    pipe: PipeSpec,
+    engrave: EngraveOptions | None = None,
+    tab_mm: float = CARDBOARD_TAB_MM,
+) -> str:
+    """
+    One SVG containing the cardboard-tier folded net for a single pipe:
+    front/right/back/left faces in a row (fold lines between them, dashed
+    blue/green), one glue/tape seam tab closing the loop, and a base-flap
+    strip below the whole row that folds in to close the bottom (replacing
+    the separate foot block the rigid-panel layout uses). The foot-label
+    (Helmholtz note) and feed-bore/languid-rabbet features that used to
+    live on a separate "foot" panel move to the back face's base flap — the
+    unfolded face/region that corresponds to "bottom and back" once folded
+    — per the task's instruction to keep them on a sensible face rather
+    than scattering them across 4 separate rectangles. A mandatory "seal
+    the inside" note is always rendered (cardboard is porous regardless of
+    how many seams it has — docs/design/03-materials-matrix.md already
+    covers this generally; this cross-references it directly on the part
+    itself). Stopped pipes still get a separate cap panel drawn alongside
+    the net (a cap closes the top, not something a single side-wall net
+    can fold to produce).
+    """
+    engrave = engrave or EngraveOptions()
+    layout = net_layout(pipe, tab_mm)
+    top_margin = 10.0
+    bottom_margin = 14.0  # room for the seal-inside note + joint-style note
+    total_width = layout["total_width"] + 20  # spacing if a cap panel follows
+    total_height = top_margin + layout["total_height"] + bottom_margin
+
+    svg = [_svg_header(total_width, total_height)]
+
+    # Outer cut outline: one rectangle, cut once around the whole net
+    # (the flaps' true outline is stepped in a real box net; cutting one
+    # rectangle and folding/trimming the corners by eye is the deliberately
+    # simple hand-cut-with-scissors version of this, consistent with the
+    # trash tier's tools).
+    svg.append(_rect(0, top_margin, layout["total_width"], layout["total_height"]))
+
+    svg.append(_text(2, top_margin - 3,
+                      f"{pipe.note_name} ({pipe.midi_note}) — cardboard folded net, ONE seam"))
+
+    # Fold lines between the 4 faces (blue dashed) — NOT joints, since this
+    # is one continuous piece; nothing glues here, it just folds.
+    for i, fx in enumerate(layout["fold_x"][:-1]):
+        svg.append(_line(fx, top_margin, fx, top_margin + layout["body_h"], stroke="blue", dash="2,1"))
+    # The last fold line doubles as the seam boundary — mark it distinctly.
+    seam_x = layout["seam_x"]
+    svg.append(_line(seam_x, top_margin, seam_x, top_margin + layout["total_height"], stroke="green", dash="3,1"))
+
+    # Face name labels.
+    for name in NET_FACE_ORDER:
+        fx = layout["face_x"][name]
+        svg.append(_text(fx + 2, top_margin + 5, name, size=2.6))
+
+    # Front face: mouth cut-up line + windway gap marker (same convention
+    # as the rigid-panel layout, just measured against this face's own
+    # body_h instead of a separate panel height).
+    front_x = layout["face_x"]["front"]
+    front_w = layout["face_w"]["front"]
+    body_h = layout["body_h"]
+    mouth_y = top_margin + body_h - pipe.cutup_mm
+    svg.append(_line(front_x, mouth_y, front_x + front_w, mouth_y, stroke="blue", dash="2,1"))
+    svg.append(_text(front_x + 1, mouth_y - 1, f"cut-up {pipe.cutup_mm}mm", size=2.2))
+    windway_y = top_margin + body_h - 2
+    svg.append(_line(front_x, windway_y, front_x + front_w, windway_y, stroke="green", dash="1,1"))
+    svg.append(_text(front_x + 1, windway_y + 4, "windway gap — set with shim, see jigs/tuning-jig.md", size=1.8))
+
+    # Back face: full ID (engrave layer 3), unchanged face/concept — this
+    # is already "the face that corresponds to back" in the net.
+    back_x = layout["face_x"]["back"]
+    back_w = layout["face_w"]["back"]
+    if engrave.back_id:
+        svg.append(_text(back_x + 2, top_margin + body_h / 2,
+                          f"{pipe.note_name}  MIDI {pipe.midi_note}  {pipe.frequency_hz} Hz  {pipe.cap_or_open}",
+                          size=3.0, stroke="darkgreen"))
+
+    # Base-flap strip: one continuous dashed horizontal fold line under the
+    # whole row, then each face's own flap rectangle below it.
+    flap_y = top_margin + body_h
+    flap_h = layout["flap_h"]
+    svg.append(_line(0, flap_y, layout["seam_x"], flap_y, stroke="green", dash="1.5,1"))
+    for name in NET_FACE_ORDER:
+        fx = layout["face_x"][name]
+        fw = layout["face_w"][name]
+        svg.append(_rect(fx, flap_y, fw, flap_h, stroke="purple"))
+        svg.append(_text(fx + 1, flap_y + flap_h - 1, "fold in + glue/tape", size=1.8))
+
+    # Feed bore + languid-register rabbet + foot-label (Helmholtz note) all
+    # move onto the back face's base flap — the unfolded region that
+    # corresponds to "bottom and back" once this net is folded, per the
+    # task's instruction (replaces the old separate "foot" panel).
+    bore = pipe.foot_bore_mm
+    bore_x = back_x + back_w / 2 - bore / 2
+    bore_y = flap_y + flap_h / 2 - bore / 2
+    svg.append(_rect(bore_x, bore_y, bore, bore, stroke="orange"))
+    svg.append(_text(back_x + 2, flap_y + flap_h / 2 - bore / 2 - 2, f"feed bore {bore}mm", size=2.0))
+
+    languid_rabbet_h = getattr(pipe, "languid_thickness_mm", 0.0) or 0.0
+    if languid_rabbet_h > 0:
+        rabbet_y = flap_y + 1.5
+        svg.append(_line(back_x, rabbet_y, back_x + back_w, rabbet_y, stroke="green", dash="1.5,1"))
+        svg.append(_rect(back_x, rabbet_y, back_w, languid_rabbet_h, stroke="green"))
+
+    if engrave.foot_note:
+        dot_label = helmholtz_dot_label(pipe.note_name)
+        svg.append(_text(back_x + back_w / 2, flap_y + flap_h + 4, dot_label,
+                          size=6, stroke="darkgreen", anchor="middle"))
+
+    # Seam tab: the ONE glued/taped seam that closes the loop — replaces
+    # the 4 joint-index-letter marks the rigid-panel layout needs (A/B/C/D
+    # for 4 separate joints); a folded net only ever has this one seam.
+    tab_w = layout["seam_tab_mm"]
+    svg.append(_rect(seam_x, top_margin, tab_w, layout["total_height"], stroke="red"))
+    svg.append(_text(seam_x + tab_w / 2, top_margin + body_h / 2,
+                      "glue/tape tab — the ONE seam; fold over and glue/tape to the front face's inside edge",
+                      size=1.6, anchor="middle"))
+    if engrave.joint_marks:
+        svg.append(_text(seam_x + 1, top_margin + 4, "S", size=3.0, stroke="brown"))
+        svg.append(_text(front_x + 1, top_margin + 4, "S", size=3.0, stroke="brown"))
+
+    # Mandatory cardboard seal-the-inside note — cross-references
+    # docs/design/03-materials-matrix.md's air-tightness section, since
+    # cardboard is porous regardless of seam count (one seam or four).
+    svg.append(_text(2, total_height - 8,
+                      "SEAL THE INSIDE before folding: cardboard is porous at any seam count — "
+                      "coat the inside face with thinned white glue (1:1 water) or leftover latex "
+                      "paint. See docs/design/03-materials-matrix.md \"Air-tightness and bore-size "
+                      "notes that apply across every tier.\"",
+                      size=2.0, stroke="darkred"))
+    svg.append(_text(2, total_height - 2,
+                      f"Cardboard folded net: {CARDBOARD_THICKNESS_MM}mm stock, "
+                      f"{tab_mm}mm glue tab (rough hand-glue allowance, see svg_export.py comments)",
+                      size=2.0))
+
+    if pipe.stopped:
+        cap_w = pipe.width_mm + 4
+        cap_h = pipe.depth_mm + 4
+        cap_x = layout["total_width"] + 10
+        svg.append(_rect(cap_x, top_margin, cap_w, cap_h))
+        svg.append(_text(cap_x, top_margin - 3, f"{pipe.note_name} ({pipe.midi_note}) — cap"))
+
+    svg.append("</svg>\n")
+    return "".join(svg)
+
+
 def pipe_panels_svg(
     pipe: PipeSpec,
     kerf_mm: float = 0.0,
