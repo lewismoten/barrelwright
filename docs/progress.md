@@ -676,6 +676,75 @@ Updated as work actually lands — not a roadmap, a status.
       cited in `docs/research/sources.md` — no new research was
       performed and no new source was invented for the book itself.
 
+## Done (built, run, and verified this session)
+
+- [x] **Full tune/roll preview player in the viewer** (`viewer/app.js` +
+      `viewer/library.js`) — the item previously listed below under "Not
+      started." Extends rather than replaces the melodic-preview feature
+      bbd88cc added: each Library-tab catalog entry with a real `tune_file`
+      now has a second button, "▶ Play full tune in 3D viewer," alongside
+      the existing "▶ Preview melody." Clicking it switches to the 3D
+      Viewer tab and plays the entire note sequence with real inter-note
+      timing (`tempo_bpm`/`beats`, not just one pipe at a time on click),
+      using each note's REAL per-pipe frequency from the currently loaded
+      config's `pipes.json` (`app.js`'s new `getPipeFrequency`, reading
+      `tools/pipe_scale`'s actual acoustics-derived `frequency_hz` — not a
+      generic equal-tempered formula) when that MIDI note has a matching
+      pipe, and visually highlights that pipe's real mesh (material
+      color/emissive flash via the new `highlightPipe` export, reverted
+      when the note ends) so the currently-sounding pipe is visible, not
+      just audible. When a tune's note has **no** matching pipe in the
+      loaded config (not every catalog tune fits the 20-note Busker scale
+      — see the note-optimization findings above), it falls back to an
+      equal-tempered frequency and says so plainly in the status line
+      rather than silently mis-highlighting or skipping the note. A
+      running status line (`app.js`'s `setStatusLine`, reusing the 3D
+      view's existing `#status` element) shows `note i/N: <name> (real
+      pipe, X Hz)` or the fallback wording live, and a final summary states
+      how many of the tune's notes actually had a real pipe
+      (`"every note matched"` vs. `"N of M notes had no matching pipe"`).
+      Stop/restart is clean (clicking either button again, or a second
+      entry's button, cancels the in-flight sequence's remaining timers
+      and un-highlights the currently-lit pipe rather than stacking
+      playback or leaving a pipe stuck highlighted). **Verified this
+      session in a real browser** (local HTTP server, not `file://`):
+      zero console errors across every test below; "Twinkle, Twinkle,
+      Little Star" (all 42 notes fit the loaded 20-note-cardboard config)
+      played end to end with the gold highlight visibly tracking from
+      pipe to pipe in a screenshot, finishing with "every note matched a
+      real pipe"; "The Entertainer" (789 notes, 11 of its MIDI notes fall
+      outside this config's 20-note scale) correctly hit the fallback
+      wording at notes 18 and 27 (`D#4`/`D#6`, no pipe, equal-tempered
+      Hz shown) while every other note still used the real pipe frequency,
+      and mid-playback Stop correctly cancelled the remaining ~750 notes
+      with no stuck highlight and no console error; "London Bridge Is
+      Falling Down" played and highlighted correctly too (second
+      screenshot, different pipe lit); directly clicking a pipe in the 3D
+      view afterward still worked correctly (`E4 (MIDI 64) — 329.628 Hz`,
+      matching its real `pipes.json` entry), confirming this didn't
+      regress the existing single-pipe click-to-play feature. **Verified
+      2332b9d's two fixes still hold** before building on them this
+      session: loaded `viewer/index.html` fresh with a console-error
+      collector attached before any script ran — zero errors on load, zero
+      after every interaction above; clicking individual pipes resolved to
+      the correct pipe every time (no "random sounds"); pipe meshes
+      rendered as the existing hollow-wall/mouth-opening geometry, not
+      solid blocks, confirmed visually in every screenshot taken this
+      session. **Honest scope limits, not hidden**: only catalog entries
+      with a real `tune_file` get a playable button (8 of the 22 catalog
+      entries' note sets are a full subset of the default 20-note-cardboard
+      config's pipes — Twinkle Twinkle, Camptown Races, London Bridge, Mary
+      Had a Little Lamb, Oh! Susanna, Pop Goes the Weasel, When the Saints
+      Go Marching In, Yankee Doodle — and the other 7 transcribed entries
+      play with some notes falling back to equal temperament, honestly
+      flagged per-note rather than silently mis-pitched); the 7 catalog
+      entries still flagged "not yet transcribed" (no `tune_file`) have no
+      play button at all, same as before; this is still a **monophonic
+      sine-tone preview**, not a simulation of the finished organ's real
+      timbre/registers — same honesty caveat `viewer/LIBRARY.md` already
+      states for the single-note preview, now also true of the full-tune
+      player. `viewer/LIBRARY.md` updated to describe the new button.
+
 ## Active
 
 - Nothing currently in progress between sessions — picking back up here next
@@ -699,13 +768,13 @@ Updated as work actually lands — not a roadmap, a status.
       punch file + matching spool/box plans — the natural successor to the
       existing single-pipe browser generator in `viewer/`, depends on the
       now-built `tools/program_reader` generator (done, see above) but the
-      web UI itself is not yet built.
-- [ ] Full tune/roll preview player in the viewer (plays an entire
-      sequence of notes with timing, not just one pipe at a time on
-      click) — the "preview before cut" feature itself, per
-      `docs/design/05-program-readers-and-roll-options.md`. The underlying
-      program/sequence data now exists (`tools/program_reader`, above);
-      this item is specifically the in-viewer playback UI, not yet built.
+      web UI itself is not yet built. **Partially addressed this session**:
+      the in-browser full-tune preview half of this (play the whole
+      arrangement with real timing/pitch/visual highlight) is now built,
+      see "Full tune/roll preview player" above — still not built: picking
+      a song to generate an actual punch file/roll length budget/spool-box
+      plan from inside the viewer (that part still only exists as the
+      separate `tools/program_reader` CLI).
 - [ ] STL export for 3D-printed pipe/stopper parts (SVG only so far).
 - [ ] Centrifugal/flyball speed-governor part (documented upgrade path in
       `docs/design/10-drivetrain-generator.md`/US Patent 648,193, not

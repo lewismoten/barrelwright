@@ -73,6 +73,19 @@ const pipeHitGroup = new THREE.Group();
 scene.add(pipeVisualGroup);
 scene.add(pipeHitGroup);
 
+// ---- tune/roll preview player support ----
+//
+// Keyed by midi_note for the currently-loaded config only (rebuilt every
+// selectConfig()/buildPipes() call). pipeMatByMidi lets library.js (the
+// tune player) flash the real pipe mesh's material while its note sounds;
+// pipeDataByMidi lets it use the pipe's own real computed frequency_hz
+// (from tools/pipe_scale's acoustics, not a generic equal-tempered
+// formula) instead of guessing. Exported below as getPipeFrequency/
+// highlightPipe/hasPipe/switchToViewerTab/setStatusLine — the tune player
+// never reaches into three.js objects directly.
+const pipeMatByMidi = new Map();
+const pipeDataByMidi = new Map();
+
 pipesToggle.addEventListener("change", () => {
   pipeVisualGroup.visible = pipesToggle.checked;
   pipeHitGroup.visible = pipesToggle.checked;
@@ -140,6 +153,8 @@ function clearPipeGroup() {
     child.material.dispose();
     pipeHitGroup.remove(child);
   }
+  pipeMatByMidi.clear();
+  pipeDataByMidi.clear();
 }
 
 // Builds a hollow-walled pipe instead of one solid box, using the fields
@@ -210,7 +225,7 @@ function buildPipeMesh(p) {
   hitMesh.position.set(0, h / 2, 0);
   hitMesh.userData.pipe = p;
 
-  return { visual: group, hit: hitMesh };
+  return { visual: group, hit: hitMesh, mat };
 }
 
 function buildPipes(pipesJson) {
@@ -226,11 +241,13 @@ function buildPipes(pipesJson) {
 
   for (const p of pipes) {
     const w = p.width_mm * MM_TO_M;
-    const { visual, hit } = buildPipeMesh(p);
+    const { visual, hit, mat } = buildPipeMesh(p);
     visual.position.set(x + w / 2, 0, 0);
     hit.position.x += x + w / 2;
     pipeVisualGroup.add(visual);
     pipeHitGroup.add(hit);
+    pipeMatByMidi.set(p.midi_note, mat);
+    pipeDataByMidi.set(p.midi_note, p);
     x += w + gapM;
   }
 
@@ -310,6 +327,57 @@ async function init() {
 }
 
 init();
+
+// ---- exports for the tune/roll preview player (viewer/library.js) ----
+//
+// This viewer already had "click one pipe, hear its pitch" (above). The
+// full tune/roll player lives in library.js because that's where the
+// catalog's real note-sequence data already loads (bbd88cc); rather than
+// re-fetch pipes.json a second time there, library.js asks THIS module
+// for the real per-pipe frequency of the config currently loaded here and
+// drives a highlight on the real mesh, so "3D Viewer" and "Library" stay
+// in sync without a second copy of the pipe data.
+
+// Real pipe frequency for a MIDI note in the CURRENTLY LOADED config, or
+// null if that note has no pipe in this config (per docs/progress.md's
+// honest coverage note — not every catalog tune's notes fit every scale).
+export function getPipeFrequency(midiNote) {
+  const p = pipeDataByMidi.get(midiNote);
+  return p ? p.frequency_hz : null;
+}
+
+export function hasPipe(midiNote) {
+  return pipeDataByMidi.has(midiNote);
+}
+
+// Flashes (on=true) or restores (on=false) the real pipe mesh's material
+// so the currently-sounding note is visible in the 3D view, not just
+// audible. No-op (returns false) if this config has no pipe for that note.
+export function highlightPipe(midiNote, on) {
+  const mat = pipeMatByMidi.get(midiNote);
+  if (!mat) return false;
+  if (on) {
+    if (mat.userData._origColorHex === undefined) {
+      mat.userData._origColorHex = mat.color.getHex();
+    }
+    mat.color.setHex(0xffd34d);
+    mat.emissive.setHex(0x553300);
+  } else {
+    if (mat.userData._origColorHex !== undefined) {
+      mat.color.setHex(mat.userData._origColorHex);
+    }
+    mat.emissive.setHex(0x000000);
+  }
+  return true;
+}
+
+export function switchToViewerTab() {
+  document.querySelector('#tabs button[data-tab="tab-viewer"]')?.click();
+}
+
+export function setStatusLine(text) {
+  statusEl.textContent = text;
+}
 
 function animate() {
   requestAnimationFrame(animate);

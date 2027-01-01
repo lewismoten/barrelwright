@@ -5,6 +5,13 @@
 // not a barrel organ simulation).
 
 import { playTone } from "./audio_preview.js";
+import {
+  getPipeFrequency,
+  hasPipe,
+  highlightPipe,
+  switchToViewerTab,
+  setStatusLine,
+} from "./app.js";
 
 const listEl = document.getElementById("catalog-list");
 const statusEl = document.getElementById("library-status");
@@ -23,21 +30,82 @@ function midiToFreq(midi) {
 // {tempo_bpm, notes:[{midi,beats}]}) as a simple monophonic preview.
 // Returns a stop() function so a second click can cancel an in-progress
 // playback instead of stacking notes.
-function playSequence(tuneData, onDone) {
+//
+// opts.withPipes (the full tune/roll player, not just the melodic
+// preview above this) additionally: looks up each note's REAL pipe
+// frequency from the config currently loaded in the 3D Viewer tab
+// (app.js's getPipeFrequency — the actual acoustics-derived frequency_hz
+// from tools/pipe_scale, not a generic equal-tempered formula) when that
+// note has a matching pipe, falls back to equal temperament and says so
+// plainly when it doesn't (not every catalog tune fits every note set —
+// see docs/progress.md), flashes the real pipe mesh in the 3D view while
+// each note sounds, and posts a running status line there.
+function playSequence(tuneData, onDone, opts = {}) {
   const beatSeconds = 60 / (tuneData.tempo_bpm || 100);
+  const withPipes = !!opts.withPipes;
+  const title = opts.title || tuneData.title || "tune";
   let t = 0;
   const timers = [];
-  for (const n of tuneData.notes) {
+  const totalNotes = tuneData.notes.length;
+  let missingCount = 0;
+  let lastMidiHighlighted = null;
+
+  tuneData.notes.forEach((n, i) => {
     const durS = n.beats * beatSeconds;
-    const freq = midiToFreq(n.midi);
-    const timer = setTimeout(() => playTone(freq, durS * 0.92), t * 1000);
-    timers.push(timer);
+    const noteStart = t;
+    const onTimer = setTimeout(() => {
+      let freq = midiToFreq(n.midi);
+      let usedRealPipe = false;
+      if (withPipes) {
+        const realFreq = getPipeFrequency(n.midi);
+        if (realFreq) {
+          freq = realFreq;
+          usedRealPipe = true;
+          highlightPipe(n.midi, true);
+          lastMidiHighlighted = n.midi;
+        } else {
+          missingCount++;
+        }
+        setStatusLine(
+          `Playing "${title}" — note ${i + 1}/${totalNotes}: ` +
+            `${noteNameFromMidi(n.midi)} ` +
+            (usedRealPipe
+              ? `(real pipe, ${freq.toFixed(2)} Hz)`
+              : `(no pipe for this note in the current config — ` +
+                `equal-tempered fallback ${freq.toFixed(1)} Hz, not a real pipe)`)
+        );
+      }
+      playTone(freq, durS * 0.92);
+    }, noteStart * 1000);
+    timers.push(onTimer);
+    if (withPipes) {
+      const offTimer = setTimeout(() => {
+        highlightPipe(n.midi, false);
+      }, (noteStart + durS * 0.92) * 1000);
+      timers.push(offTimer);
+    }
     t += durS;
-  }
-  const doneTimer = setTimeout(onDone, t * 1000 + 50);
+  });
+
+  const cleanup = () => {
+    if (withPipes && lastMidiHighlighted !== null) highlightPipe(lastMidiHighlighted, false);
+  };
+  const doneTimer = setTimeout(() => {
+    cleanup();
+    if (withPipes) {
+      setStatusLine(
+        missingCount > 0
+          ? `Finished "${title}" — ${missingCount} of ${totalNotes} notes had ` +
+              `no matching pipe in the current config (equal-tempered fallback used).`
+          : `Finished "${title}" — every note matched a real pipe in the current config.`
+      );
+    }
+    onDone();
+  }, t * 1000 + 50);
   timers.push(doneTimer);
   return () => {
     for (const timer of timers) clearTimeout(timer);
+    cleanup();
     onDone();
   };
 }
@@ -85,16 +153,47 @@ function renderEntry(entry, tuneDataByFile) {
       if (activeStop) {
         activeStop();
         activeStop = null;
-        btn.textContent = "▶ Preview melody";
+        resetButtons();
         return;
       }
       btn.textContent = "■ Stop";
       activeStop = playSequence(tuneDataByFile[entry.tune_file], () => {
-        btn.textContent = "▶ Preview melody";
+        resetButtons();
         activeStop = null;
       });
     });
     controls.appendChild(btn);
+
+    const pipeBtn = document.createElement("button");
+    pipeBtn.textContent = "▶ Play full tune in 3D viewer";
+    pipeBtn.title =
+      "Plays the whole sequence with real timing using the currently " +
+      "loaded config's actual pipe frequencies, and highlights the " +
+      "sounding pipe in the 3D Viewer tab — switches you there.";
+    pipeBtn.addEventListener("click", () => {
+      if (activeStop) {
+        activeStop();
+        activeStop = null;
+        resetButtons();
+        return;
+      }
+      switchToViewerTab();
+      pipeBtn.textContent = "■ Stop";
+      activeStop = playSequence(
+        tuneDataByFile[entry.tune_file],
+        () => {
+          resetButtons();
+          activeStop = null;
+        },
+        { withPipes: true, title: entry.title }
+      );
+    });
+    controls.appendChild(pipeBtn);
+
+    function resetButtons() {
+      btn.textContent = "▶ Preview melody";
+      pipeBtn.textContent = "▶ Play full tune in 3D viewer";
+    }
 
     const note = document.createElement("span");
     note.className = "catalog-transcription-basis";
