@@ -127,6 +127,15 @@ option; everyone else keeps the default that plays existing rolls.
 - **Seven more catalogued tunes have no transcription yet** (see *The
   Music*) and are correctly excluded from every number above — a smaller
   honest sample beats a larger fake one.
+- **See also**: the sibling Forgotten Staves project applied this exact
+  same melodic/harmonic-coverage method to its own, much larger 39-piece
+  transcribed corpus (51,898 note events, 12,264 chords) and got closely
+  comparable aggregate numbers (68.06% melodic / 39.43% harmonic) — a
+  useful independent cross-check of this methodology on a different
+  sample. Full per-piece ranking and qualitative organ-arrangement
+  scoring (echo/octave-jump motifs, held-chord/drone fraction, key-sig
+  complexity, oom-pah bass fraction) at
+  `forgotten-staves/docs/research/organ-suitability.md` in that repo.
 - **The gain, on this sample, is real but modest**, concentrated almost
   entirely in the ragtime repertoire — the repertoire least historically
   associated with this instrument family's actual original use case
