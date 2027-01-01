@@ -95,6 +95,22 @@
     transition: transform 0.08s linear;
   }
   #tuner-status { font-size: 12px; color: var(--text-dim); }
+
+  /* ---- Library tab ---- */
+  #library-panel { padding: 0 20px 24px; }
+  #library-status { font-size: 12px; color: var(--text-dim); margin-bottom: 10px; }
+  #library-downloads { margin-bottom: 16px; }
+  #library-downloads a { color: var(--accent); }
+  #catalog-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .catalog-entry { border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; background: var(--panel-bg-alt); }
+  .catalog-title { font-size: 14px; font-weight: 600; }
+  .catalog-meta { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+  .catalog-license { font-size: 11px; color: var(--text-dim); margin-top: 4px; max-width: 70ch; }
+  .catalog-source-link { font-size: 11px; margin-left: 8px; }
+  .catalog-controls { margin-top: 8px; display: flex; align-items: center; gap: 10px; }
+  .catalog-controls button { font-size: 12px; padding: 5px 12px; cursor: pointer; }
+  .catalog-transcription-basis { font-size: 11px; color: var(--text-dim); }
+  .catalog-not-transcribed { font-size: 12px; color: var(--text-dim); font-style: italic; }
 </style>
 </head>
 <body>
@@ -109,6 +125,7 @@
     <button type="button" data-tab="tab-viewer" class="active">3D Viewer<span class="tab-sub">orbit / inspect</span></button>
     <button type="button" data-tab="tab-generator">Part Generator<span class="tab-sub">pipe SVG, live</span></button>
     <button type="button" data-tab="tab-tuner">Tuner<span class="tab-sub">mic + reference tone</span></button>
+    <button type="button" data-tab="tab-library">Library<span class="tab-sub">book + tune catalog</span></button>
   </nav>
 
   <main>
@@ -202,6 +219,26 @@
         <div id="tuner-status">Idle — click "Start tuner" to begin.</div>
       </div>
     </section>
+
+    <section id="tab-library" class="tab-panel">
+      <div class="panel-intro">
+        <h2>Library <span class="experimental">(melodic preview only)</span></h2>
+        <p>The project book and the public-domain accompaniment catalog
+        (<code>accompaniments/catalog.json</code>), in one place. Previews here
+        play a real transcription back as simple WebAudio sine tones — one
+        monophonic line, no registers or percussion, no instrument timbre —
+        just enough to tell if a tune is interesting before you'd bother
+        generating a roll for it. See <code>viewer/LIBRARY.md</code> for the
+        full honesty note.</p>
+      </div>
+      <div id="library-panel">
+        <div id="library-downloads">
+          <a href="downloads/barrelwright-manual.pdf">Download The Barrelwright Manual (PDF)</a>
+        </div>
+        <div id="library-status">Loading…</div>
+        <ul id="catalog-list"></ul>
+      </div>
+    </section>
   </main>
 </div>
 
@@ -215,6 +252,7 @@
 </script>
 <script type="module" src="generator.js"></script>
 <script type="module" src="tuner.js"></script>
+<script type="module" src="library.js"></script>
 <script type="module" src="app.js"></script>
 <script>
   // Tab switching — plain script (no module deps) so it works regardless of
