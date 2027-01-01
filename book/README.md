@@ -38,6 +38,20 @@ the Barrelwright project, built from plain Markdown chapter files.
 3. Run `python3 book/build.py --md-only` and check the combined file reads
    right, then `python3 book/build.py` for a full PDF rebuild.
 
+## The print-room toolkit
+
+`print-room/` is a separate vector illustration/print toolkit ("the Organ
+Print Room") contributed directly as real, editable SVG: title pages,
+chapter openers with illuminated capitals, decorative borders/corners/
+rosettes/flourishes, case and pipe ornament families, through-cut grille
+patterns, and a pipe-label generator — MIT/OFL-licensed, credited sources
+in its own `print-room/README.md` and mirrored in
+`docs/research/sources.md`. Open `print-room/Organ-Print-Room.html`
+locally to use it (no install, no network). It covers **decoration**; it
+explicitly does not cover labeled mechanical/technical diagrams (pipe
+cross-sections, bellows cutaways, exploded views) — those still go through
+`images/NEEDED-IMAGES.csv`/`.md`.
+
 ## Requesting an illustration
 
 Add a row to `images/NEEDED-IMAGES.csv` (and the matching entry in

@@ -550,3 +550,31 @@ GitHub dev-tooling project, same general field — rejected), "Pipewright"
 2013 Steam game + a wind-siting SaaS, different field), **"Barrelwright"**
 (a small oak-barware storefront at barrelwright.com, different field, no
 software/GitHub/organ hit) — selected as the working codename.
+
+## Print/illustration toolkit (2027-01-01)
+`book/print-room/` — "Organ-Print-Room," a vector illustration and print
+toolkit Lewis built separately and contributed to this project: title
+pages, chapter openers with illuminated capitals, borders/corners/
+rosettes/flourishes, case and pipe ornament families, through-cut grille
+patterns, and a pipe-label generator, all as editable SVG with OFL-licensed
+fonts (Bodoni Moda, Cormorant Garamond). Its own README states the artwork
+is original — not museum-photo reproductions or construction-plan
+facsimiles — and credits:
+- Smithsonian, Dumont-Noirtin barrel organ —
+  https://americanhistory.si.edu/collections/object/nmah_605769
+- Smithsonian, numbered roll 4067 (Celestina/Mandolina) —
+  https://www.si.edu/es/object/celestina-or-mandolina-music-roll-4067%3Anmah_607722
+- John Moran Auctioneers, hand-crank organ with fretwork and floral
+  marquetry — https://www.johnmoran.com/auction-lot/a-hand-crank-barrel-organ_ACB468E880
+- Melvyn Wright, *Music Roll and Organ Book Editor* instruction manual
+  (scale/register configuration reference, not a construction plan) —
+  https://melright.com/busker/editor/InstructionManual.pdf — confirmed
+  live and publicly hosted 2027-01-01; this is the free manual for
+  Wright's roll-editing software, unrelated to any paid plan or roll
+  purchase.
+
+See `book/print-room/README.md` for the toolkit's own full usage notes,
+including explicit honesty caveats (openings are illustrative only, not
+acoustically tested; pipe marks use a placeholder scale ID and a
+deliberately incomplete example; case ornaments are a composition study,
+not a drilling guide).

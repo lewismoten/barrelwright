@@ -1,11 +1,26 @@
 # Needed illustrations for The Barrelwright Manual
 
-Ten figures, styled to match the engraved line-drawing plates common in
-organ-building literature of the 1870s–1910s (Audsley's *The Art of
-Organ-Building*, 1905, is the visual reference point — black-and-white,
-fine cross-hatched shading, labeled leader lines, no color, no modern
-rendering). Each entry below matches a row in `NEEDED-IMAGES.csv` — same
-id, same prompt text, just readable without a spreadsheet.
+**Update 2027-01-01:** the `book/print-room/` toolkit (Lewis's
+"Organ-Print-Room", MIT/OFL-licensed, credited to Smithsonian object pages,
+a John Moran auction listing, and Melvyn Wright's roll-editor manual — see
+`book/print-room/README.md`) already supplies real, editable vector
+**decoration**: title pages, chapter openers with framed illuminated
+capitals, borders/corners/rosettes/flourishes, case and pipe ornament
+families, through-cut grille patterns, and a pipe-label generator. Two
+rows below (`fig-title-plate`, `fig-chapter-opener`) are now marked
+**covered** by that toolkit instead of needing an AI-generated raster
+image — see `NEEDED-IMAGES.csv`'s `status`/`toolkit_asset` columns.
+
+What the toolkit does **not** provide — its own README says so directly —
+are labeled mechanical/technical diagrams (a pipe's cross-section, a
+bellows cutaway, an exploded case view). The remaining eight figures below
+are still genuinely needed, styled to match the engraved line-drawing
+plates common in organ-building literature of the 1870s–1910s (Audsley's
+*The Art of Organ-Building*, 1905, is the visual reference point —
+black-and-white, fine cross-hatched shading, labeled leader lines, no
+color, no modern rendering). Each entry below matches a row in
+`NEEDED-IMAGES.csv` — same id, same prompt text, just readable without a
+spreadsheet.
 
 Send the prompt text to an image generator (ChatGPT's image tool does this
 style well), save the result as `book/images/<id>.png`, and the book build
@@ -126,15 +141,12 @@ hand pump or bucket
 > leader lines, antique engraving line quality, cream background, no
 > color.
 
-## fig-title-plate — *front-matter*
-**Caption:** Decorative title-page plate: an ornate barrel organ on a
-strap, in period engraving style
-**Aspect ratio:** 3:4
+## fig-title-plate — *front-matter* — **COVERED, not needed**
+Superseded by `book/print-room/svg/manual/01-title.svg` plus the case,
+engravings and silhouette ornament sets already in `book/print-room/`.
+No AI generation needed for this one.
 
-> A black-and-white decorative engraved frontispiece plate in the style of
-> an 1890s technical treatise title page, showing a compact strap-carried
-> barrel organ with visible pipes in a row, a hand crank, and a decorative
-> engraved border with scrollwork corners. No modern elements, no color,
-> fine line engraving and stipple shading, antique aged-paper look,
-> title-plate composition with generous margin for a printed title
-> beneath it.
+## fig-chapter-opener — *preface* — **COVERED, not needed**
+Superseded by `book/print-room/svg/manual/02-chapter.svg` and the 26
+framed-capital initials in `book/print-room/svg/initials/`. No AI
+generation needed for this one.
